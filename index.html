@@ -48,6 +48,10 @@ button,select{font:inherit;color:inherit}
 .side-foot .mes{height:6px;border-radius:999px;background:rgba(255,255,255,.2);margin:9px 0 8px;overflow:hidden}
 .side-foot .mes i{display:block;height:100%;background:var(--turq);border-radius:999px}
 .side-foot span{display:block;font-weight:300;color:rgba(255,255,255,.75)}
+.reinicio{margin-top:12px;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:none;color:#fff;font-size:13px;cursor:pointer}
+.reinicio:hover{background:rgba(255,255,255,.12)}
+.cerrado{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 28px;background:var(--ink);color:#fff}
+.cerrado b{font-weight:700}
 .main{display:flex;flex-direction:column;min-width:0;height:100%}
 .topbar{display:none;align-items:center;gap:10px;height:54px;padding:0 14px;background:var(--deep);color:#fff;flex:none}
 .topbar button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.12);cursor:pointer}
@@ -64,6 +68,12 @@ button,select{font:inherit;color:inherit}
   .side.open{transform:none}
   .backdrop.open{display:block;position:fixed;inset:0;z-index:20;background:rgba(10,27,69,.45)}
   .wrap{padding:18px 16px 44px;gap:16px}
+  .cerrado{padding:10px 16px}
+}
+@media print{
+  html,body{height:auto}.app{display:block;height:auto}.main{height:auto}.page{overflow:visible}
+  .side,.topbar,.backdrop,.ctrl,.cerrado,.no-print,.chk .btn,.chk .lnk,.liq button{display:none!important}
+  .wrap{max-width:none;padding:0}.card,.liq{break-inside:avoid}
 }
 </style>
 <div class="app">
@@ -74,7 +84,7 @@ button,select{font:inherit;color:inherit}
       <a href="#tablero" data-v="tablero"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>Tablero del mes</a>
       <a href="#avance" data-v="avance"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Avance por persona</a>
       <a href="#carga" data-v="carga"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Carga de ventas</a>
-      <a href="#articulos" data-v="articulos"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6a1.5 1.5 0 0 1 1 .4l6.5 6.5a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L3.9 13.6a1.5 1.5 0 0 1-.4-1z"/><circle cx="8" cy="8" r="1.2"/></svg>Artículos nuevos<span class="n">7</span></a>
+      <a href="#articulos" data-v="articulos"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6a1.5 1.5 0 0 1 1 .4l6.5 6.5a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L3.9 13.6a1.5 1.5 0 0 1-.4-1z"/><circle cx="8" cy="8" r="1.2"/></svg>Artículos nuevos<span class="n" id="n-art"></span></a>
       <a href="#reglas" data-v="reglas"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Objetivos y reglas</a>
       <a href="#cierre" data-v="cierre"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Cierre del mes</a>
     </nav>
@@ -83,6 +93,7 @@ button,select{font:inherit;color:inherit}
       <div class="mes"><i id="f-bar"></i></div>
       <span id="f-dia"></span>
       <span id="f-corte"></span>
+      <button type="button" class="reinicio" data-a="reiniciar">Reiniciar el ejemplo</button>
     </div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
@@ -94,13 +105,14 @@ button,select{font:inherit;color:inherit}
       <b>Comisiones</b>
     </header>
     <main class="page" id="page">
+      <div class="cerrado" id="cerrado" hidden><span><b id="cerrado-txt"></b> Los datos y las reglas quedan fijos.</span><button type="button" class="btn s" data-a="reabrir">Reabrir el mes</button></div>
 
 <!-- ===================== Avance por persona ===================== -->
 <style>
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
 .head-id{min-width:0}
 .crumb{color:var(--muted);font-size:13px}
-.head h1,.soon h1{font:900 30px/1.02 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px;text-wrap:balance}
+.head h1{font:900 30px/1.02 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px;text-wrap:balance}
 .head p{font-weight:300;font-size:16px;color:var(--muted);margin-top:8px;max-width:60ch}
 .ctrl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
 .field label,.field .lab{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
@@ -111,7 +123,7 @@ button,select{font:inherit;color:inherit}
 .ejemplo{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px dashed #9AA8C7;border-radius:999px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .band{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:20px;align-items:stretch}
 @media (max-width:1120px){.band{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.head h1,.soon h1{font-size:25px}.field select{min-width:0;width:100%}.ctrl,.field{width:100%}.seg{width:100%}.seg button{flex:1;padding:0 6px}}
+@media (max-width:900px){.head h1{font-size:25px}.field select{min-width:0;width:100%}.ctrl,.field{width:100%}.seg{width:100%}.seg button{flex:1;padding:0 6px}}
 </style>
 <section class="view" id="v-avance">
   <div class="wrap">
@@ -326,63 +338,404 @@ button,select{font:inherit;color:inherit}
   </div>
 </section>
 
-<!-- ===================== Pantallas en armado ===================== -->
+<!-- ===================== Piezas compartidas por las otras pantallas ===================== -->
 <style>
-.soon .wrap{max-width:820px}
-.soon .tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700}
-.soon .lead{font-weight:300;font-size:18px;color:var(--muted);max-width:62ch;margin-top:10px}
-.soon ul{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 24px}
-.soon li{padding:16px 0;border-bottom:1px solid #EDF1F8}
-.soon li:last-child{border-bottom:0}
-.soon li b{display:block;font-size:15.5px;font-weight:700}
-.soon li span{display:block;color:var(--muted);margin-top:2px;max-width:70ch}
-.soon a{color:var(--blue);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:0}
+.card-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:20px 26px 0}
+.card-h h2{font-size:16px;font-weight:700}
+.card-h .nota{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn:hover{border-color:#AEBBD8}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#0E49DB;border-color:#0E49DB}
+.btn.s{height:34px;padding:0 12px;font-size:13.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.st{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st.ok{background:var(--turq);color:var(--deep)}
+.st.mid{background:var(--track);color:var(--ink)}
+.st.no{background:var(--ink);color:#fff}
+.lnk{color:var(--blue);font-weight:700;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.in{height:36px;width:100%;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:inherit}
+select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1B45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;cursor:pointer}
+.in:disabled{background:var(--paper);color:var(--muted);cursor:not-allowed}
+.acc{display:flex;flex-wrap:wrap;gap:10px}
+.filas>li:first-child,.filas>.fila:first-child{border-top:0}
+@media (max-width:900px){.card-h{padding:18px 18px 0}}
 </style>
-<section class="view soon" id="v-tablero" hidden><div class="wrap">
-  <div><span class="tag">En armado</span><h1>Tablero del mes</h1><p class="lead">Todas las personas que se liquidan, en una sola tabla, para ver de un vistazo quién viene bien y quién necesita atención.</p></div>
-  <ul>
-    <li><b>Una fila por sucursal, preventista y corredor</b><span>Cumplimiento a la fecha, proyección al cierre y total a cobrar, con acceso al detalle de cada uno.</span></li>
-    <li><b>Totales del mes</b><span>Venta neta, kilos y el costo total de comisiones proyectado.</span></li>
-    <li><b>Avisos</b><span>Artículos sin categoría, objetivos sin cargar y envíos pendientes.</span></li>
-  </ul>
-  <p><a href="#avance">Ir al avance por persona</a></p>
-</div></section>
-<section class="view soon" id="v-carga" hidden><div class="wrap">
-  <div><span class="tag">En armado</span><h1>Carga de ventas</h1><p class="lead">Se sube el mismo Excel que hoy se exporta de Flexxus y el panel hace el resto. En una segunda etapa la venta entra sola por la conexión con Flexxus.</p></div>
-  <ul>
-    <li><b>Subir el archivo de cada sistema</b><span>El panel reconoce las columnas, descarta los remitos duplicados y suma las notas de crédito.</span></li>
-    <li><b>Control antes de procesar</b><span>Cantidad de líneas, período, vendedores encontrados y artículos nuevos.</span></li>
-    <li><b>Un solo paso</b><span>Al procesar se actualizan kilos, cobertura, avance y liquidación de todas las personas.</span></li>
-  </ul>
-  <p><a href="#avance">Ir al avance por persona</a></p>
-</div></section>
-<section class="view soon" id="v-articulos" hidden><div class="wrap">
-  <div><span class="tag">En armado</span><h1>Artículos nuevos</h1><p class="lead">Los artículos nuevos dejan de aparecer como error en la planilla: el panel los lista y propone dónde van.</p></div>
-  <ul>
-    <li><b>Lista de artículos nuevos</b><span>Con la categoría sugerida para panadería y para fiambres, y los kilos por unidad.</span></li>
-    <li><b>Aceptar o corregir</b><span>Se confirma una vez y queda guardado para todos los meses.</span></li>
-    <li><b>Dos categorizaciones</b><span>El mismo producto puede tener una categoría para las sucursales y otra para preventa.</span></li>
-  </ul>
-  <p><a href="#avance">Ir al avance por persona</a></p>
-</div></section>
-<section class="view soon" id="v-reglas" hidden><div class="wrap">
-  <div><span class="tag">En armado</span><h1>Objetivos y reglas</h1><p class="lead">Todo lo que hoy vive en fórmulas pasa a tablas que se editan sin tocar el cálculo.</p></div>
-  <ul>
-    <li><b>Objetivos del mes</b><span>Kilos por categoría y por persona, cobertura de clientes y objetivo en pesos.</span></li>
-    <li><b>Esquemas</b><span>Básico, parte variable, peso de cada categoría, topes y porcentajes de comisión por grupo de categorías.</span></li>
-    <li><b>Excepciones con registro</b><span>Cuando se decide pagar distinto a la regla, queda anotado quién lo aprobó y por qué.</span></li>
-  </ul>
-  <p><a href="#avance">Ir al avance por persona</a></p>
-</div></section>
-<section class="view soon" id="v-cierre" hidden><div class="wrap">
-  <div><span class="tag">En armado</span><h1>Cierre del mes</h1><p class="lead">El paso de avance a liquidación definitiva, con control y sin copiar a mano.</p></div>
-  <ul>
-    <li><b>Lista de control</b><span>Venta completa cargada, artículos categorizados, cobranza e incentivos confirmados.</span></li>
-    <li><b>Liquidación final</b><span>Una tabla con el detalle por persona, lista para pasar a sueldos en Excel o PDF.</span></li>
-    <li><b>Historial</b><span>Cada mes cerrado queda guardado con los datos y las reglas que se usaron.</span></li>
-  </ul>
-  <p><a href="#avance">Ir al avance por persona</a></p>
-</div></section>
+
+<!-- ===================== Tablero del mes ===================== -->
+<style>
+.avisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:4px 26px}
+.avisos li{position:relative;padding:16px 22px 16px 18px}
+.avisos li::before{content:"";position:absolute;left:0;top:23px;width:8px;height:8px;border-radius:50%;background:var(--turq)}
+.avisos li.no::before{background:var(--ink)}
+.avisos li.mid::before{background:#9AA8C7}
+.avisos b{display:block;font-weight:700;font-size:15px}
+.avisos span{display:block;color:var(--muted);font-size:13.5px;margin:2px 0 6px;max-width:44ch}
+.pers{overflow:hidden}
+.ph,.pr{display:grid;grid-template-columns:minmax(160px,1.2fr) minmax(200px,2fr) minmax(150px,1fr) 132px 150px 12px;gap:0 18px;align-items:center;padding-left:26px;padding-right:26px}
+.ph{margin-top:14px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.ph .r,.pr .r{text-align:right}
+.p-grupo{padding:14px 26px 2px;font-size:12.5px;color:var(--muted)}
+.pr{padding-top:13px;padding-bottom:13px;border-bottom:1px solid #EDF1F8;color:inherit;text-decoration:none}
+.pr:hover{background:#F6F8FD}
+.pr:focus-visible{outline-offset:-2px}
+.p-nom b{display:block;font-weight:700;font-size:15px}
+.p-nom span{display:block;font-size:12.5px;color:var(--muted)}
+.p-bar{display:flex;align-items:center;gap:10px;min-width:0}
+.p-bar .pc{flex:none;width:62px;text-align:right;font-weight:700}
+.bar.b120 u{left:83.333%}
+.pr.bien .b-hoy{background:var(--turq)}
+.pr.bien .b-cierre{background:repeating-linear-gradient(115deg,rgba(8,234,165,.75) 0 5px,rgba(8,234,165,.4) 5px 10px)}
+.p-vta b{display:block;font-weight:700}
+.p-vta span{font-size:12.5px;color:var(--muted)}
+.p-tot{font-weight:700;font-size:15px;white-space:nowrap}
+.p-go{color:#9AA8C7;font-size:18px;line-height:1}
+.t-pie{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;padding:20px 26px;color:#fff;background:radial-gradient(90% 170% at 104% 130%,#1357F9 0%,rgba(19,87,249,0) 60%),var(--deep)}
+.t-pie b{display:block;font-weight:700;font-size:15px}
+.t-pie span{display:block;font-weight:300;font-size:13.5px;color:rgba(255,255,255,.78)}
+.t-pie .tt{text-align:right}
+.t-pie .tt b{font:900 34px/1 var(--display);letter-spacing:-.01em;margin-top:4px;white-space:nowrap}
+.t-pie .tt b small{font-size:.55em}
+@media (max-width:900px){
+  .avisos{grid-template-columns:minmax(0,1fr);padding:2px 18px}
+  .avisos li+li{border-top:1px solid #EDF1F8}
+  .ph{display:none}
+  .pr{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 18px}
+  .p-nom{grid-area:1/1}.p-est{grid-area:1/2;justify-self:end}.p-bar{grid-area:2/1/3/3}.p-vta{grid-area:3/1}.p-tot{grid-area:3/2;align-self:end}.p-go{display:none}
+  .p-grupo{padding:14px 18px 2px}
+  .pers .filas{border-top:1px solid var(--line);margin-top:14px}
+  .t-pie{padding:18px}.t-pie .tt{text-align:left}.t-pie .tt b{font-size:29px}
+}
+@media (min-width:901px){.avisos li+li{border-left:1px solid var(--line);padding-left:40px}.avisos li+li::before{left:22px}}
+</style>
+<section class="view" id="v-tablero" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="t-crumb"></div>
+        <h1>Tablero del mes</h1>
+        <p>Todas las personas que se liquidan, para ver de un vistazo quién viene bien y quién necesita atención.</p>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <span class="lab" id="lab-tmodo">Cálculo</span>
+          <div class="seg" role="group" aria-labelledby="lab-tmodo">
+            <button type="button" data-modo="hoy" aria-pressed="false">A la fecha</button>
+            <button type="button" data-modo="cierre" aria-pressed="true">Cierre proyectado</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab" id="lab-torden">Orden</span>
+          <div class="seg" role="group" aria-labelledby="lab-torden">
+            <button type="button" data-torden="grupo" aria-pressed="true">Por grupo</button>
+            <button type="button" data-torden="avance" aria-pressed="false">Menor avance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="card avisos" id="t-avisos" aria-label="Para revisar"></ul>
+    <section class="card pers" aria-labelledby="h-pers">
+      <div class="card-h"><h2 id="h-pers">Personas</h2><span class="ejemplo">Datos de ejemplo</span></div>
+      <div class="ph" aria-hidden="true"><span>Persona</span><span>Cumplimiento en kilos (la marca es el objetivo)</span><span>Venta en pesos</span><span class="r">A cobrar</span><span>Estado</span><span></span></div>
+      <ul class="filas" id="t-lista"></ul>
+      <div class="t-pie" id="t-pie"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== Carga de ventas ===================== -->
+<style>
+.paso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;padding:22px 26px}
+.paso-n{font:900 30px/1 var(--display);color:var(--blue);width:24px}
+.paso h2{font-size:16px;font-weight:700}
+.paso .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:70ch}
+.g-arch{margin-top:12px}
+.g-arch li{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.6fr) auto;gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid #EDF1F8}
+.g-id b,.g-file b{display:block;font-weight:700}
+.g-id span,.g-file span{display:block;font-size:13px;color:var(--muted)}
+.g-file b{overflow-wrap:anywhere}
+.g-tab{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),minmax(84px,auto));gap:0 18px}
+.g-tab>*{padding:9px 0;border-top:1px solid #EDF1F8}
+.g-tab .h{border-top:0;padding-top:0;font-size:12.5px;color:var(--muted)}
+.g-tab .r{text-align:right}
+.g-tab .c span{display:block;font-size:12.5px;color:var(--muted)}
+.g-tab .t{font-weight:700}
+.g-pro{margin-top:12px}
+.g-ok p{margin-top:6px;max-width:68ch}
+.g-ok .acc{margin-top:14px}
+.g-hist{margin-top:12px}
+.g-hist li{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr auto;gap:4px 18px;padding:12px 26px;border-top:1px solid #EDF1F8}
+.g-hist li:first-child{border-top-color:var(--line)}
+.g-hist b{font-weight:700}
+.g-hist span{color:var(--muted)}
+@media (max-width:900px){
+  .paso{display:block;padding:18px}
+  .paso-n{float:left;width:auto;margin-right:10px;font-size:22px;line-height:22px}
+  .g-arch li{grid-template-columns:minmax(0,1fr)}
+  .g-arch .btn,.g-arch .st{justify-self:start}
+  .g-tab{grid-template-columns:minmax(0,1fr) repeat(var(--n),minmax(54px,auto));gap:0 10px;font-size:13px}
+  .g-hist li{grid-template-columns:minmax(0,1fr) auto;padding:12px 18px}
+}
+</style>
+<section class="view" id="v-carga" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="g-crumb"></div>
+        <h1>Carga de ventas</h1>
+        <p>Se sube el mismo Excel que hoy se exporta del sistema de gestión, uno por sistema. El panel hace el resto.</p>
+      </div>
+      <span class="ejemplo">Datos de ejemplo</span>
+    </div>
+    <section class="card paso" aria-labelledby="h-g1">
+      <div class="paso-n" aria-hidden="true">1</div>
+      <div>
+        <h2 id="h-g1">Archivos del día</h2>
+        <p class="sub">En este prototipo se usan dos archivos de ejemplo con el cierre del mes. Nada se sube a ningún servidor.</p>
+        <ul class="g-arch" id="g-archivos"></ul>
+      </div>
+    </section>
+    <section class="card paso" aria-labelledby="h-g2">
+      <div class="paso-n" aria-hidden="true">2</div>
+      <div>
+        <h2 id="h-g2">Control antes de procesar</h2>
+        <p class="sub" id="g-ctxt"></p>
+        <div class="g-tab" id="g-tabla"></div>
+      </div>
+    </section>
+    <section class="card paso" aria-labelledby="h-g3">
+      <div class="paso-n" aria-hidden="true">3</div>
+      <div>
+        <h2 id="h-g3">Procesar</h2>
+        <p class="sub" id="g-txt"></p>
+        <div class="g-pro"><button type="button" class="btn pri" id="g-btn" data-a="procesar">Procesar la carga</button></div>
+        <div class="g-ok" id="g-ok" hidden></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-g4">
+      <div class="card-h"><h2 id="h-g4">Cargas del mes</h2><span class="nota">Cada carga reemplaza a la anterior</span></div>
+      <ul class="g-hist" id="g-hist"></ul>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== Artículos nuevos ===================== -->
+<style>
+.arts ul{margin-top:10px}
+.art{display:grid;grid-template-columns:minmax(200px,1.5fr) 112px minmax(140px,1fr) minmax(140px,1fr) minmax(104px,.8fr) auto;gap:8px 16px;align-items:end;padding:16px 26px;border-top:1px solid #EDF1F8}
+.a-nom{align-self:center}
+.a-nom b{display:block;font-weight:700;font-size:15px}
+.a-nom span{display:block;font-size:12.5px;color:var(--muted)}
+.a-f span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.a-kg b{display:block;font-weight:700}
+.a-kg span{display:block;font-size:12.5px;color:var(--muted)}
+.a-por{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.a-por b{color:var(--ink);font-weight:700}
+.artc{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(0,2fr) minmax(104px,.8fr) auto;gap:6px 16px;align-items:center;padding:14px 26px;border-top:1px solid #EDF1F8}
+.a-cat{font-size:14px}
+.a-cat span{color:var(--muted)}
+.vacio-p{padding:22px 26px 24px;color:var(--muted);max-width:70ch}
+@media (max-width:900px){
+  .art{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 18px}
+  .art .a-nom{grid-area:1/1/2/3}.art .f-u{grid-area:2/1}.art .a-kg{grid-area:2/2}.art .f-pan{grid-area:3/1/4/3}.art .f-fia{grid-area:4/1/5/3}.art .a-por{grid-area:5/1/6/3}.art .btn{grid-area:6/1/7/3;justify-self:start}
+  .artc{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
+  .artc .a-nom,.artc .a-cat{grid-column:1/-1}
+  .vacio-p{padding:18px}
+}
+</style>
+<section class="view" id="v-articulos" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb">Categorización</div>
+        <h1>Artículos nuevos</h1>
+        <p id="r-desc"></p>
+      </div>
+      <div class="ctrl"><button type="button" class="btn pri" id="r-todos" data-a="confirmar-todos"></button></div>
+    </div>
+    <section class="card arts" id="r-pend" aria-labelledby="h-r1">
+      <div class="card-h"><h2 id="h-r1">Sin categoría</h2><span class="ejemplo">Datos de ejemplo</span></div>
+      <ul class="filas" id="r-lista"></ul>
+    </section>
+    <section class="card arts" id="r-vacio" hidden><p class="vacio-p">No quedan artículos sin categoría. Cuando una carga traiga artículos que el sistema no conoce, van a aparecer acá con la categoría sugerida.</p></section>
+    <section class="card arts" id="r-confc" aria-labelledby="h-r2" hidden>
+      <div class="card-h"><h2 id="h-r2">Confirmados</h2><span class="nota">Quedan guardados para todos los meses</span></div>
+      <ul class="filas" id="r-conf"></ul>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== Objetivos y reglas ===================== -->
+<style>
+.esq-f{padding:6px 26px 16px}
+.rf{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid #EDF1F8}
+.rf:first-child{border-top:0}
+.rf b{display:block;font-weight:700}
+.rf .h{display:block;font-size:13px;color:var(--muted)}
+.num{display:flex;align-items:center;gap:8px}
+.num .in{text-align:right}
+.num i{flex:none;min-width:40px;font-style:normal;font-size:13px;color:var(--muted);white-space:nowrap}
+.rf .sw{justify-self:end}
+.pe-h,.pe{display:grid;grid-template-columns:minmax(160px,1.4fr) 110px repeat(2,minmax(130px,1fr));gap:0 18px;align-items:center;padding-left:26px;padding-right:26px}
+.pe-h{margin-top:14px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pe{padding-top:7px;padding-bottom:7px;border-bottom:1px solid #EDF1F8}
+.pe:last-child{border-bottom:0;padding-bottom:14px}
+.pe b{font-weight:700}
+.pe .num{max-width:190px}
+.pf .m{display:none}
+.exc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;padding:14px 26px;border-top:1px solid #EDF1F8}
+.exc li b{display:block;font-weight:700}
+.exc li span{display:block;font-size:13.5px;color:var(--muted)}
+.exc ul{margin-top:10px}
+.exc .vacio-p{padding:14px 26px}
+.exc form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px 14px;align-items:end;padding:18px 26px 22px;border-top:1px solid var(--line);background:#FAFBFE;border-radius:0 0 15px 15px}
+.exc form label span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.exc form .msg{grid-column:1/-1;font-size:13px;color:var(--muted);min-height:18px}
+@media (max-width:900px){
+  .esq-f{padding:4px 18px 12px}
+  .rf{grid-template-columns:minmax(0,1fr) 124px}
+  .pe-h{display:none}
+  .pe{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 18px}
+  .pe>b{grid-column:1/-1}
+  .pe .num{gap:5px}.pe .num i{min-width:0}.pe .in{padding:0 8px}
+  .pf .m{display:block;font-size:12px;color:var(--muted);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pesos .filas{border-top:1px solid var(--line);margin-top:14px}
+  .exc li{padding:14px 18px}
+  .exc form{grid-template-columns:minmax(0,1fr);padding:16px 18px 20px}
+  .exc form .btn{justify-self:start}
+}
+</style>
+<section class="view" id="v-reglas" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="e-crumb"></div>
+        <h1>Objetivos y reglas</h1>
+        <p>Todo lo que hoy vive en fórmulas, en tablas que se editan sin tocar el cálculo. Cada cambio recalcula al instante.</p>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <span class="lab" id="lab-esq">Esquema</span>
+          <div class="seg" role="group" aria-labelledby="lab-esq">
+            <button type="button" data-esq="sucursal" aria-pressed="true">Sucursales</button>
+            <button type="button" data-esq="preventa" aria-pressed="false">Preventa</button>
+            <button type="button" data-esq="corredor" aria-pressed="false">Corredores</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <section class="card" aria-labelledby="e-tit">
+        <div class="card-h"><h2 id="e-tit"></h2><span class="ejemplo">Datos de ejemplo</span></div>
+        <div class="esq-f" id="e-campos"></div>
+      </section>
+      <aside class="liq" aria-labelledby="h-e2">
+        <h2 id="h-e2">Efecto en la liquidación</h2>
+        <div class="liq-sub" id="e-sub"></div>
+        <ul class="lineas" id="e-lineas"></ul>
+        <div class="total"><span>Diferencia</span><b id="e-dif"></b></div>
+        <p class="liq-pie" id="e-pie"></p>
+        <button type="button" id="e-reset" data-a="reset-reglas">Volver a las reglas del mes</button>
+      </aside>
+    </div>
+    <section class="card pesos" aria-labelledby="h-e3">
+      <div class="card-h"><h2 id="h-e3">Pesos y objetivos por categoría</h2><span id="e-suma"></span></div>
+      <div class="pe-h" id="e-cab" aria-hidden="true"></div>
+      <ul class="filas" id="e-cats"></ul>
+    </section>
+    <section class="card exc" aria-labelledby="h-e4">
+      <div class="card-h"><h2 id="h-e4">Excepciones con registro</h2><span class="nota">Cuando se paga distinto a la regla, queda quién lo aprobó y por qué</span></div>
+      <ul class="filas" id="e-exc"></ul>
+      <form id="e-form" autocomplete="off">
+        <label><span>Persona</span><select class="in" id="x-persona"></select></label>
+        <label><span>Qué cambia</span><select class="in" id="x-tipo"></select></label>
+        <label><span>Motivo</span><input class="in" id="x-motivo" maxlength="120"></label>
+        <label><span>Quién lo aprobó</span><input class="in" id="x-aprobo" maxlength="60"></label>
+        <button type="submit" class="btn" id="x-btn">Registrar excepción</button>
+        <div class="msg" id="x-msg" role="status"></div>
+      </form>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== Cierre del mes ===================== -->
+<style>
+.chk ul{padding:6px 26px 12px}
+.chk li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 0;border-top:1px solid #EDF1F8}
+.chk li:first-child{border-top:0}
+.chk .ic{width:22px;height:22px;border-radius:50%;border:2px solid #B9C4DC}
+.chk li.ok .ic{border-color:var(--turq);background:var(--turq) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B3AA8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.chk b{display:block;font-weight:700}
+.chk span{display:block;font-size:13.5px;color:var(--muted)}
+.liq button.go{background:var(--turq);border-color:var(--turq);color:var(--deep)}
+.liq button.go:hover{background:#3CF0B9}
+.liq button[disabled]{opacity:.5;cursor:not-allowed}
+.lt-h,.lt{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(4,minmax(104px,1fr)) minmax(130px,1.1fr);gap:0 18px;align-items:center;padding-left:26px;padding-right:26px}
+.lt-h{margin-top:14px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.lt-h .r,.lt .r{text-align:right}
+.lt{padding-top:12px;padding-bottom:12px;border-bottom:1px solid #EDF1F8}
+.lt .n b{display:block;font-weight:700}
+.lt .n span{display:block;font-size:12.5px;color:var(--muted)}
+.lt .x small{display:block;font-size:12.5px;color:var(--muted)}
+.m-lab2{display:none}
+.lt .tt{font-weight:700;white-space:nowrap}
+.lt.tot{border-bottom:0;font-weight:700;padding-bottom:16px}
+.z-hist{margin-top:12px}
+.z-hist li{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 1fr auto;gap:4px 18px;align-items:center;padding:12px 26px;border-top:1px solid #EDF1F8}
+.z-hist li:first-child{border-top-color:var(--line)}
+.z-hist b{font-weight:700}
+.z-hist span{color:var(--muted)}
+@media (max-width:900px){
+  .chk ul{padding:4px 18px 10px}
+  .chk li{grid-template-columns:24px minmax(0,1fr)}
+  .chk li .btn,.chk li .lnk{grid-column:2;justify-self:start;margin-top:6px}
+  .lt-h{display:none}
+  .lt{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:14px 18px}
+  .lt .n{grid-area:1/1}.lt .tt{grid-area:1/2;align-self:start}
+  .lt .r{text-align:left}.lt .tt.r{text-align:right}
+  .lt{align-items:start}
+  .m-lab2{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+  .liqt .filas{border-top:1px solid var(--line);margin-top:14px}
+  .z-hist li{grid-template-columns:minmax(0,1fr) auto;padding:12px 18px}
+}
+</style>
+<section class="view" id="v-cierre" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="z-crumb"></div>
+        <h1>Cierre del mes</h1>
+        <p>El paso de avance a liquidación definitiva, con control y sin copiar a mano.</p>
+      </div>
+      <span class="ejemplo">Datos de ejemplo</span>
+    </div>
+    <div class="band">
+      <section class="card chk" aria-labelledby="h-z1">
+        <div class="card-h"><h2 id="h-z1">Lista de control</h2><span class="nota" id="z-cuenta"></span></div>
+        <ul id="z-checks"></ul>
+      </section>
+      <aside class="liq" aria-labelledby="h-z2">
+        <h2 id="h-z2"></h2>
+        <div class="liq-sub" id="z-sub"></div>
+        <ul class="lineas" id="z-grupos"></ul>
+        <div class="total"><span>Total a liquidar</span><b id="z-total"></b></div>
+        <p class="liq-pie" id="z-pie"></p>
+        <button type="button" id="z-cerrar"></button>
+      </aside>
+    </div>
+    <section class="card liqt" aria-labelledby="z-tit">
+      <div class="card-h"><h2 id="z-tit"></h2><div class="acc no-print"><button type="button" class="btn s" data-a="csv">Descargar para sueldos (CSV)</button><button type="button" class="btn s" data-a="pdf">Imprimir o guardar en PDF</button></div></div>
+      <div class="lt-h" aria-hidden="true"><span>Persona</span><span class="r">Básico</span><span class="r">Objetivo en kilos</span><span class="r">Comisiones</span><span class="r">Cobranza e incentivos</span><span class="r">Total</span></div>
+      <ul class="filas" id="z-lista"></ul>
+    </section>
+    <section class="card no-print" aria-labelledby="h-z4">
+      <div class="card-h"><h2 id="h-z4">Historial</h2><span class="nota">Cada mes cerrado queda guardado con los datos y las reglas que se usaron</span></div>
+      <ul class="z-hist" id="z-hist"></ul>
+    </section>
+  </div>
+</section>
 
     </main>
   </div>
@@ -416,119 +769,239 @@ dialog::backdrop{background:rgba(10,27,69,.5)}
 
 <script>
 /* ===== Datos de ejemplo y motor de cálculo =====
-   Personas y empresa de ejemplo. Las reglas de cada esquema están en ESQUEMAS y se cambian ahí. */
+   Todo lo que hay acá es inventado: personas, zonas, kilos, clientes e importes. No corresponde a ninguna empresa ni persona real.
+   Las reglas de cada esquema están en ESQUEMAS y se cambian ahí (o desde la pantalla «Objetivos y reglas»). */
 
-const PERIODO = { mes: "Noviembre 2026", diasTrab: 22, diasHab: 25, corte: "jueves 26/11 a las 12:55" };
+const PERIODO_INI = { mes: "Noviembre 2026", diasTrab: 22, diasHab: 25, corte: "jueves 26/11 a las 8:40" };
+const PERIODO = { ...PERIODO_INI };
 
 const ESQUEMAS = {
   sucursal: {
-    nombre: "Sucursal",
+    nombre: "Sucursal", resumen: "Kilos de panadería",
     mide: "Kilos por categoría de panadería",
     basico: 0.17, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: false,
     comisiones: [
-      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
-      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 },
-      { id: "fiambres", label: "Comisión 1 % sobre fiambres", tasa: 0.01 }
+      { id: "g1", label: "Comisión 1 % sobre venta", grupo: "Grupo 1 de categorías", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", grupo: "Grupo 2 de categorías", tasa: 0.02 },
+      { id: "fiambres", label: "Comisión 1 % sobre fiambres", grupo: "Fiambres", tasa: 0.01 }
     ]
   },
   preventa: {
-    nombre: "Preventa de fiambres",
+    nombre: "Preventa de fiambres", resumen: "Kilos de fiambres y cobertura",
     mide: "Kilos por categoría de fiambres y cobertura de clientes",
     basico: 0.20, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: true,
     comisiones: [
-      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
-      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 }
+      { id: "g1", label: "Comisión 1 % sobre venta", grupo: "Grupo 1 de categorías", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", grupo: "Grupo 2 de categorías", tasa: 0.02 }
     ]
   },
   corredor: {
-    nombre: "Corredor de zona",
+    nombre: "Corredor de zona", resumen: "Kilos de panadería y cobertura",
     mide: "Kilos por categoría de panadería y cobertura de clientes",
     basico: 0.20, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: true,
     comisiones: [
-      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
-      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 }
+      { id: "g1", label: "Comisión 1 % sobre venta", grupo: "Grupo 1 de categorías", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", grupo: "Grupo 2 de categorías", tasa: 0.02 }
     ]
   }
 };
+const ESQUEMAS_INI = JSON.parse(JSON.stringify(ESQUEMAS));
 
 /* categoría: [nombre, objetivo kg, vendido kg, peso %, clientes objetivo, clientes que compraron] */
-const PANADERIA_SUC = [
-  ["Aditivos", 250, 111, 10], ["Azúcares y sales", 1635, 323.25, 2], ["Cereales y almidón", 130, 65, 3],
-  ["Chocolates y cacao", 198, 95.3, 3], ["Cremas", 400, 255, 3], ["Descartables", 200, 67, 2],
-  ["Dulces y mermeladas", 150, 34.23, 3], ["Emulsionantes y conservantes", 36, 36, 1],
-  ["Esencias y colorantes", 55, 28.77, 2], ["Especias y semillas", 50, 35.4, 1], ["Frutas", 130, 53.4, 1],
-  ["Grasas", 200, 103, 8], ["Harinas de trigo", 5000, 453, 8], ["Jalea", 80, 10, 3], ["Levadura", 450, 79.1, 12],
-  ["Maquinarias", 1, 0, 0], ["Margarinas especiales", 720, 40.27, 8], ["Margarinas hojaldre", 700, 0, 5],
-  ["Margarinas masas", 50, 0, 5], ["Otros", 30, 0, 1], ["Polvo para hornear", 19, 11.4, 1],
-  ["Premezclas", 220, 79, 5], ["Repostería", 35, 5.35, 4], ["Ropa y utensilios", 49, 62, 5],
-  ["Salsas", 115, 60, 2], ["Salvado", 380, 28, 2]
+const CATS_SUC_A = [
+  ["Aditivos", 210, 111.2, 10], ["Azúcares y sales", 1800, 359.2, 2], ["Cereales y almidón", 140, 90, 3], ["Chocolates y cacao", 160, 74.7, 3],
+  ["Cremas", 390, 311.8, 3], ["Descartables", 170, 40.4, 2], ["Dulces y mermeladas", 120, 24.4, 3], ["Emulsionantes y conservantes", 35, 25.1, 1],
+  ["Esencias y colorantes", 45, 24, 2], ["Especias y semillas", 50, 43.9, 1], ["Frutas", 150, 80.7, 1], ["Grasas y aceites", 160, 61, 8],
+  ["Harinas de trigo", 5200, 389.3, 8], ["Jalea", 65, 4.9, 3], ["Levadura", 570, 86.8, 12], ["Maquinarias", 1, 0, 0],
+  ["Margarinas especiales", 640, 55.4, 8], ["Margarinas hojaldre", 600, 7.4, 5], ["Margarinas masas", 65, 0, 5], ["Otros", 35, 0.9, 1],
+  ["Polvo para hornear", 20, 12.6, 1], ["Premezclas", 270, 85.2, 5], ["Repostería", 30, 4.5, 4], ["Ropa y utensilios", 55, 49.6, 5],
+  ["Salsas", 130, 53.3, 2], ["Salvado", 420, 29, 2]
 ];
 
-const FIAMBRES_PREV = [
-  ["Cremas", 200, 167.28, 4, 25, 17], ["Crudos", 15, 0, 4, 15, 0], ["Fiambres", 20, 0, 0, 17, 0],
-  ["Encurtidos", 200, 0, 4, 6, 0], ["Jamones", 155, 55.07, 4, 12, 5], ["Levaduras", 130, 85.55, 4, 26, 25],
-  ["Manteca y margarinas", 400, 107, 4, 37, 23], ["Mortadelas", 300, 87.7, 7, 26, 8], ["Otros", 3100, 82, 4, 17, 4],
-  ["Paletas", 150, 30.2, 8, 26, 2], ["Quesos blandos", 1900, 1048.68, 20, 48, 37], ["Quesos duros", 190, 90.45, 5, 10, 11],
-  ["Quesos semiduros", 2700, 682.22, 10, 48, 22], ["Salames", 99, 32.06, 10, 32, 9], ["Salchichas", 300, 237.6, 5, 16, 21],
-  ["Untables", 700, 467, 7, 34, 16]
+const CATS_SUC_B = [
+  ["Aditivos", 210, 266.8, 10], ["Azúcares y sales", 1700, 663.3, 2], ["Cereales y almidón", 130, 129.1, 3], ["Chocolates y cacao", 170, 147, 3],
+  ["Cremas", 440, 693.5, 3], ["Descartables", 210, 122.4, 2], ["Dulces y mermeladas", 140, 59, 3], ["Emulsionantes y conservantes", 30, 65.3, 1],
+  ["Esencias y colorantes", 65, 56.8, 2], ["Especias y semillas", 60, 104.3, 1], ["Frutas", 110, 102.8, 1], ["Grasas y aceites", 250, 209.3, 8],
+  ["Harinas de trigo", 4800, 1369.3, 8], ["Jalea", 90, 30.1, 3], ["Levadura", 410, 119.7, 12], ["Maquinarias", 1, 0, 0],
+  ["Margarinas especiales", 880, 105.7, 8], ["Margarinas hojaldre", 560, 233.1, 5], ["Margarinas masas", 55, 35.4, 5], ["Otros", 30, 0, 1],
+  ["Polvo para hornear", 25, 32.5, 1], ["Premezclas", 220, 220.9, 5], ["Repostería", 40, 16.6, 4], ["Ropa y utensilios", 60, 138, 5],
+  ["Salsas", 95, 110.8, 2], ["Salvado", 470, 92.1, 2]
 ];
 
-const PANADERIA_CORR = [
-  ["Aditivos", 1300, 609.4, 10, 20, 8], ["Azúcares y sales", 5500, 3682.8, 2, 30, 14], ["Cereales y almidón", 500, 277.2, 3, 0, 0],
-  ["Chocolates y cacao", 480, 411.4, 3, 20, 9], ["Cremas", 212, 99, 3, 13, 7], ["Descartables", 100, 4.4, 2, 0, 0],
-  ["Dulces y mermeladas", 800, 418, 3, 30, 8], ["Emulsionantes y conservantes", 100, 90.2, 1, 0, 0],
-  ["Esencias y colorantes", 300, 110, 2, 22, 9], ["Especias y semillas", 94, 59.4, 1, 12, 8], ["Frutas", 835, 170.1, 1, 0, 0],
-  ["Grasas y aceites", 5500, 7524, 8, 19, 14], ["Harinas de trigo", 5000, 393.8, 8, 19, 3], ["Jalea", 580, 495, 3, 26, 9],
-  ["Levadura", 3200, 1963.5, 12, 46, 25], ["Maquinarias", 1, 0, 0, 0, 0], ["Margarinas especiales", 4300, 3718, 8, 40, 15],
-  ["Margarinas hojaldre", 1800, 660, 5, 24, 9], ["Margarinas masas", 1100, 132, 5, 8, 2], ["Otros", 50, 22, 1, 0, 0],
-  ["Polvo para hornear", 70, 22, 1, 13, 4], ["Premezclas", 1500, 1137.4, 5, 13, 12], ["Repostería", 73, 6.6, 4, 0, 0],
-  ["Ropa y utensilios", 80, 79.2, 5, 0, 0], ["Salsas", 250, 132, 2, 7, 5], ["Salvado", 600, 266.2, 2, 21, 7]
+const CATS_PREV_1 = [
+  ["Cremas", 250, 263.2, 4, 26, 17], ["Crudos", 17, 0, 4, 13, 0], ["Fiambres", 1, 0, 0, 17, 0], ["Encurtidos", 250, 2.2, 4, 6, 0],
+  ["Jamones", 150, 64.9, 4, 15, 6], ["Levaduras", 120, 97.4, 4, 21, 17], ["Manteca y margarinas", 420, 143, 4, 46, 32],
+  ["Mortadelas", 290, 75.3, 7, 32, 12], ["Otros", 2650, 15.6, 4, 20, 6], ["Paletas", 150, 44.5, 8, 32, 2], ["Quesos blandos", 2000, 1089.6, 20, 54, 46],
+  ["Quesos duros", 210, 136, 5, 12, 14], ["Quesos semiduros", 2300, 732.9, 10, 50, 21], ["Salames", 120, 39.3, 10, 35, 12],
+  ["Salchichas", 240, 263.1, 5, 13, 15], ["Untables", 610, 441.3, 7, 39, 23]
+];
+
+const CATS_PREV_2 = [
+  ["Cremas", 190, 303.1, 4, 22, 16], ["Crudos", 16, 3, 4, 14, 0], ["Fiambres", 1, 0, 0, 16, 0], ["Encurtidos", 230, 64.2, 4, 7, 0],
+  ["Jamones", 160, 90.2, 4, 11, 5], ["Levaduras", 160, 184.4, 4, 30, 27], ["Manteca y margarinas", 390, 167.9, 4, 41, 31],
+  ["Mortadelas", 280, 169.4, 7, 26, 8], ["Otros", 3600, 262.4, 4, 19, 4], ["Paletas", 150, 61.4, 8, 27, 2], ["Quesos blandos", 1550, 1251.2, 20, 58, 45],
+  ["Quesos duros", 180, 126.7, 5, 12, 14], ["Quesos semiduros", 3200, 1396, 10, 42, 16], ["Salames", 95, 61.7, 10, 27, 9],
+  ["Salchichas", 260, 232.8, 5, 16, 18], ["Untables", 580, 425.2, 7, 35, 16]
+];
+
+const CATS_CORR_1 = [
+  ["Aditivos", 1050, 813.9, 10, 17, 8], ["Azúcares y sales", 5300, 4752.2, 2, 30, 16], ["Cereales y almidón", 440, 331.1, 3, 0, 0],
+  ["Chocolates y cacao", 600, 531.7, 3, 22, 8], ["Cremas", 260, 123.2, 3, 15, 8], ["Descartables", 95, 6.5, 2, 0, 0],
+  ["Dulces y mermeladas", 740, 489.7, 3, 34, 8], ["Emulsionantes y conservantes", 120, 127.8, 1, 0, 0], ["Esencias y colorantes", 380, 132.2, 2, 22, 11],
+  ["Especias y semillas", 80, 72.1, 1, 11, 7], ["Frutas", 990, 244.4, 1, 0, 0], ["Grasas y aceites", 6400, 14671.3, 8, 15, 14],
+  ["Harinas de trigo", 4950, 762.4, 8, 18, 3], ["Jalea", 570, 643.1, 3, 32, 11], ["Levadura", 3050, 3022.5, 12, 51, 26], ["Maquinarias", 1, 0, 0, 0, 0],
+  ["Margarinas especiales", 4750, 6962.8, 8, 36, 17], ["Margarinas hojaldre", 1550, 537.7, 5, 29, 14], ["Margarinas masas", 1300, 217.9, 5, 7, 2],
+  ["Otros", 60, 45.6, 1, 0, 0], ["Polvo para hornear", 90, 47.9, 1, 11, 3], ["Premezclas", 1700, 1914.5, 5, 14, 16], ["Repostería", 80, 7.4, 4, 0, 0],
+  ["Ropa y utensilios", 80, 121.4, 5, 0, 0], ["Salsas", 300, 252.1, 2, 6, 4], ["Salvado", 750, 547.5, 2, 22, 7]
+];
+
+const CATS_CORR_2 = [
+  ["Aditivos", 1650, 733.1, 10, 17, 7], ["Azúcares y sales", 4900, 2423.1, 2, 29, 17], ["Cereales y almidón", 410, 236.7, 3, 0, 0],
+  ["Chocolates y cacao", 550, 349.9, 3, 21, 10], ["Cremas", 180, 62.5, 3, 12, 7], ["Descartables", 120, 5.2, 2, 0, 0],
+  ["Dulces y mermeladas", 630, 359.9, 3, 33, 9], ["Emulsionantes y conservantes", 130, 111.3, 1, 0, 0], ["Esencias y colorantes", 310, 73.2, 2, 18, 6],
+  ["Especias y semillas", 120, 69.9, 1, 12, 7], ["Frutas", 950, 142.2, 1, 0, 0], ["Grasas y aceites", 5100, 6578.2, 8, 19, 18],
+  ["Harinas de trigo", 4950, 200.1, 8, 18, 3], ["Jalea", 730, 424.7, 3, 24, 8], ["Levadura", 3650, 2339.4, 12, 47, 23], ["Maquinarias", 1, 0, 0, 0, 0],
+  ["Margarinas especiales", 3350, 2303.3, 8, 40, 12], ["Margarinas hojaldre", 1700, 636.7, 5, 25, 11], ["Margarinas masas", 980, 114, 5, 8, 2],
+  ["Otros", 50, 18.4, 1, 0, 0], ["Polvo para hornear", 55, 19.6, 1, 15, 5], ["Premezclas", 1600, 1315, 5, 11, 8], ["Repostería", 80, 8.5, 4, 0, 0],
+  ["Ropa y utensilios", 80, 64.7, 5, 0, 0], ["Salsas", 220, 117.3, 2, 7, 5], ["Salvado", 640, 283.5, 2, 23, 9]
 ];
 
 function aCategorias(filas) {
   return filas.map(f => ({ nombre: f[0], obj: f[1], vol: f[2], peso: f[3] / 100, cliObj: f[4] || 0, cliAct: f[5] || 0 }));
 }
+const CATEGORIAS_PAN = CATS_SUC_A.map(f => f[0]);
+const CATEGORIAS_FIA = CATS_PREV_1.map(f => f[0]);
 
-/* Variación determinística para tener más de una persona por esquema en el ejemplo */
-function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function variar(filas, seed, piso, rango) {
-  const r = rng(seed);
-  return filas.map(f => {
-    const k = piso + r() * rango, g = f.slice();
-    g[2] = Math.round(f[1] * Math.min(1.6, (f[2] / f[1] || 0.05 * r()) * k) * 10) / 10;
-    if (f[4]) g[5] = Math.max(0, Math.min(f[4] + 4, Math.round(f[5] * (0.8 + r() * 0.7))));
-    return g;
-  });
-}
+const INC_VENTAS = { label: "Incentivo por superar el objetivo en pesos", monto: 35000, regla: "ventas" };
+const INC_COBRANZA = { label: "Incentivo de cobranza", monto: 35000, regla: "cobranza" };
 
-const PERSONAS = [
-  { id: "suc-centro", nombre: "Sucursal Centro", tipo: "Sucursales", esquema: "sucursal", recibo: 1251930,
-    cats: aCategorias(PANADERIA_SUC), ventas: { g1: 4070804.70, g2: 3980035.98, fiambres: 10388788.73 }, objetivoVentas: 32369640.60,
-    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "al encargado de la sucursal" },
-  { id: "suc-norte", nombre: "Sucursal Norte", tipo: "Sucursales", esquema: "sucursal", recibo: 1251930,
-    cats: aCategorias(variar(PANADERIA_SUC, 11, 1.25, 1.1)), ventas: { g1: 9812440.15, g2: 6120377.40, fiambres: 13740211.92 }, objetivoVentas: 28900000,
-    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a la encargada de la sucursal" },
-  { id: "prev-ruiz", nombre: "Tomás Ruiz", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1251930, cartera: 80, cobertura: false,
-    cats: aCategorias(FIAMBRES_PREV), ventas: { g1: 16476929.03, g2: 2816572.42 }, objetivoVentas: 27462682.50,
-    cobranza: { pct: 0.05, saldoCtaCte: 0.60, tope: 0.50 },
-    incentivos: [{ label: "Incentivo de cobranza", monto: 30000, regla: "cobranza" }], para: "a Tomás Ruiz" },
-  { id: "prev-mendez", nombre: "Carla Méndez", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1251930, cartera: 64, cobertura: false,
-    cats: aCategorias(variar(FIAMBRES_PREV, 7, 0.9, 0.9)), ventas: { g1: 21304118.60, g2: 3391240.05 }, objetivoVentas: 24800000,
-    cobranza: { pct: 0.05, saldoCtaCte: 0.41, tope: 0.50 },
-    incentivos: [{ label: "Incentivo de cobranza", monto: 30000, regla: "cobranza" }], para: "a Carla Méndez" },
-  { id: "corr-salas", nombre: "Diego Salas", tipo: "Corredores de zona", zona: "Zona Norte", esquema: "corredor", recibo: 1226349, cartera: 76, cobertura: true,
-    cats: aCategorias(PANADERIA_CORR), ventas: { g1: 69925101.40, g2: 15041477.00 }, objetivoVentas: 96711036.40,
-    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a Diego Salas" },
-  { id: "corr-luna", nombre: "Rocío Luna", tipo: "Corredores de zona", zona: "Zona Valle", esquema: "corredor", recibo: 1226349, cartera: 58, cobertura: true,
-    cats: aCategorias(variar(PANADERIA_CORR, 23, 0.75, 0.8)), ventas: { g1: 58211930.75, g2: 16904388.20 }, objetivoVentas: 71500000,
-    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a Rocío Luna" }
+const PERSONAS_INI = [
+  { id: "suc-a", nombre: "Sucursal A", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000,
+    cats: aCategorias(CATS_SUC_A), ventas: { g1: 3862450.30, g2: 4215980.75, fiambres: 9640310.40 }, objetivoVentas: 30500000,
+    incentivos: [INC_VENTAS], para: "al encargado de la sucursal" },
+  { id: "suc-b", nombre: "Sucursal B", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000,
+    cats: aCategorias(CATS_SUC_B), ventas: { g1: 9204115.60, g2: 5873340.10, fiambres: 12980455.25 }, objetivoVentas: 29800000,
+    incentivos: [INC_VENTAS], para: "a la encargada de la sucursal" },
+  { id: "prev-1", nombre: "Martín Rivas", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1180000, cartera: 78,
+    cats: aCategorias(CATS_PREV_1), ventas: { g1: 15420300.85, g2: 2690115.40 }, objetivoVentas: 26200000,
+    cobranza: { pct: 0.05, saldoCtaCte: 0.56, tope: 0.50 },
+    incentivos: [INC_COBRANZA], para: "a Martín Rivas" },
+  { id: "prev-2", nombre: "Lucía Paredes", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1180000, cartera: 66,
+    cats: aCategorias(CATS_PREV_2), ventas: { g1: 20115870.20, g2: 3204660.95 }, objetivoVentas: 24500000,
+    cobranza: { pct: 0.05, saldoCtaCte: 0.38, tope: 0.50 },
+    incentivos: [INC_COBRANZA], para: "a Lucía Paredes" },
+  { id: "corr-1", nombre: "Andrés Zamora", tipo: "Corredores de zona", zona: "Zona 1", esquema: "corredor", recibo: 1150000, cartera: 74,
+    cats: aCategorias(CATS_CORR_1), ventas: { g1: 66310480.90, g2: 14280950.35 }, objetivoVentas: 91000000,
+    incentivos: [INC_VENTAS], para: "a Andrés Zamora" },
+  { id: "corr-2", nombre: "Carolina Lagos", tipo: "Corredores de zona", zona: "Zona 2", esquema: "corredor", recibo: 1150000, cartera: 61,
+    cats: aCategorias(CATS_CORR_2), ventas: { g1: 51870230.45, g2: 15116400.70 }, objetivoVentas: 74000000,
+    incentivos: [INC_VENTAS], para: "a Carolina Lagos" }
+];
+/* PERSONAS es el estado vigente: se rearma con reconstruir() cada vez que cambia algo (carga, artículos, reglas, excepciones). */
+const PERSONAS = [];
+
+/* ----- Carga de ejemplo: el último archivo del mes, uno por sistema ----- */
+const CARGA = {
+  corte: "lunes 30/11 a las 19:40",
+  archivos: [
+    { id: "a", sistema: "Sistema A", detalle: "Panadería: sucursales y corredores", nombre: "ventas_sistema-a_2026-11-30.xlsx",
+      lineas: 18412, remitos: 6085, facturas: 11903, notas: 424, periodo: "1 al 30 de noviembre", vendedores: "4 de 4", nuevos: 1 },
+    { id: "b", sistema: "Sistema B", detalle: "Fiambres: preventistas", nombre: "ventas_sistema-b_2026-11-30.xlsx",
+      lineas: 9236, remitos: 3010, facturas: 6071, notas: 155, periodo: "1 al 30 de noviembre", vendedores: "2 de 2", nuevos: 1 }
+  ]
+};
+const CARGAS_PREVIAS = [
+  { fecha: "jueves 26/11 a las 8:40", lineas: 24310, nuevos: 5, quien: "Administración" },
+  { fecha: "lunes 23/11 a las 8:25", lineas: 21944, nuevos: 3, quien: "Administración" }
 ];
 
+/* ----- Artículos nuevos: los que el sistema no conoce todavía. Hasta que se confirman, sus kilos no suman. ----- */
+const ARTICULOS = [
+  { id: "n1", codigo: "A-10482", nombre: "Margarina para hojaldre en placas x 10 kg", sistema: "Sistema A", visto: "martes 24/11", kgUnidad: 10,
+    pan: "Margarinas hojaldre", fia: "", porque: "Por el nombre: «margarina» y «hojaldre».", ventas: [{ persona: "suc-a", kg: 40 }, { persona: "corr-1", kg: 120 }] },
+  { id: "n2", codigo: "A-10497", nombre: "Levadura seca instantánea x 500 g", sistema: "Sistema A", visto: "martes 24/11", kgUnidad: 0.5,
+    pan: "Levadura", fia: "Levaduras", porque: "Por artículos parecidos que ya tienen categoría.", ventas: [{ persona: "suc-b", kg: 6.5 }, { persona: "prev-1", kg: 4 }] },
+  { id: "n3", codigo: "A-10511", nombre: "Harina integral con semillas x 25 kg", sistema: "Sistema A", visto: "miércoles 25/11", kgUnidad: 25,
+    pan: "Harinas de trigo", fia: "", porque: "Por el nombre: «harina».", duda: "También podría ir en Premezclas o en Salvado. Conviene revisarla.",
+    ventas: [{ persona: "corr-2", kg: 75 }, { persona: "suc-a", kg: 25 }] },
+  { id: "n4", codigo: "B-7730", nombre: "Queso cremoso en barra x 4 kg", sistema: "Sistema B", visto: "miércoles 25/11", kgUnidad: 4,
+    pan: "", fia: "Quesos blandos", porque: "Por artículos parecidos que ya tienen categoría.", ventas: [{ persona: "prev-1", kg: 48 }, { persona: "prev-2", kg: 32 }] },
+  { id: "n5", codigo: "B-7741", nombre: "Salame picado fino x kg", sistema: "Sistema B", visto: "jueves 26/11", kgUnidad: 1,
+    pan: "", fia: "Salames", porque: "Por el nombre: «salame».", ventas: [{ persona: "prev-2", kg: 11.5 }] },
+  { id: "n6", codigo: "A-10533", nombre: "Dulce de leche repostero x 10 kg", sistema: "Sistema A", visto: "viernes 27/11", kgUnidad: 10, enCarga: true,
+    pan: "Dulces y mermeladas", fia: "", porque: "Por el nombre: «dulce».", ventas: [{ persona: "suc-b", kg: 30 }, { persona: "corr-1", kg: 50 }] },
+  { id: "n7", codigo: "B-7752", nombre: "Jamón cocido feteado x 200 g", sistema: "Sistema B", visto: "sábado 28/11", kgUnidad: 0.2, enCarga: true,
+    pan: "", fia: "Jamones", porque: "Por el nombre: «jamón».", ventas: [{ persona: "prev-1", kg: 9.6 }] }
+];
+
+/* ----- Excepciones: cuando se decide pagar distinto a la regla, queda anotado quién lo aprobó y por qué ----- */
+const TIPOS_EXCEPCION = { "sin-cobertura": "Liquidar sin ponderar por cobertura", "sin-tope": "Liquidar sin el tope total" };
+const EXCEPCIONES_INI = [
+  { id: "x1", persona: "prev-1", tipo: "sin-cobertura", motivo: "Recibió una cartera nueva a mitad de mes.", aprobo: "Gerencia comercial", fecha: "24/11" }
+];
+
+const HISTORIAL = [
+  { mes: "Octubre 2026", personas: 6, total: 8412360.45, cerrado: "2/11" },
+  { mes: "Septiembre 2026", personas: 6, total: 7985720.80, cerrado: "1/10" }
+];
+
+function estadoInicial() {
+  return { carga: false, archivos: {}, confirmados: {}, excepciones: JSON.parse(JSON.stringify(EXCEPCIONES_INI)), pesos: {}, objetivos: {}, checks: {}, cerrado: false };
+}
+function articulosVisibles(est) { return ARTICULOS.filter(a => !a.enCarga || est.carga); }
+function articulosPendientes(est) { return articulosVisibles(est).filter(a => !est.confirmados[a.id]); }
+
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function r1(n) { return Math.round(n * 10) / 10; }
+function r2(n) { return Math.round(n * 100) / 100; }
+
+/* Rearma PERSONAS y PERIODO desde los datos iniciales más lo que diga el estado. Siempre parte de cero: no acumula. */
+function reconstruir(est) {
+  const base = JSON.parse(JSON.stringify(PERSONAS_INI));
+  Object.assign(PERIODO, PERIODO_INI);
+  if (est.carga) { PERIODO.diasTrab = PERIODO.diasHab; PERIODO.corte = CARGA.corte; }
+  const k = PERIODO_INI.diasHab / PERIODO_INI.diasTrab;
+  base.forEach((p, i) => {
+    const r = rng(900 + i * 37);
+    p.cats.forEach(c => {
+      const pe = est.pesos[p.esquema] && est.pesos[p.esquema][c.nombre];
+      if (pe != null) c.peso = pe;
+      const ob = est.objetivos[p.id] && est.objetivos[p.id][c.nombre];
+      if (ob != null) c.obj = ob;
+      const a = r(), b = r();
+      if (est.carga) {
+        c.vol = r1(c.vol * k * (0.88 + a * 0.3));
+        if (c.cliObj) c.cliAct = Math.min(c.cliObj + 2, c.cliAct + Math.round(b * 2.4));
+      }
+    });
+    if (est.carga) {
+      for (const g in p.ventas) p.ventas[g] = r2(p.ventas[g] * k * (0.94 + r() * 0.16));
+      if (p.cobranza) p.cobranza.saldoCtaCte = Math.max(0.2, r2(p.cobranza.saldoCtaCte - 0.08));
+    }
+    p.cobertura = ESQUEMAS[p.esquema].usaCobertura && !est.excepciones.some(x => x.persona === p.id && x.tipo === "sin-cobertura");
+    p.sinTope = est.excepciones.some(x => x.persona === p.id && x.tipo === "sin-tope");
+  });
+  articulosVisibles(est).forEach(a => {
+    const conf = est.confirmados[a.id];
+    if (!conf) return;
+    a.ventas.forEach(v => {
+      const p = base.find(x => x.id === v.persona);
+      const c = p.cats.find(c => c.nombre === (p.esquema === "preventa" ? conf.fia : conf.pan));
+      if (c) c.vol = r1(c.vol + v.kg);
+    });
+  });
+  PERSONAS.length = 0;
+  base.forEach(p => PERSONAS.push(p));
+  return PERSONAS;
+}
+
 /* modo: "hoy" (vendido a la fecha) | "cierre" (proyectado: kilos / días trabajados × días hábiles) */
-function calcular(p, modo, conCobertura) {
+function calcular(p, modo, conCobertura, per) {
+  per = per || PERIODO;
   const e = ESQUEMAS[p.esquema];
-  const factor = PERIODO.diasHab / PERIODO.diasTrab;
-  const cob = e.usaCobertura && conCobertura;
+  const factor = per.diasHab / per.diasTrab;
+  const cob = !!(e.usaCobertura && conCobertura);
+  const topeTotal = p.sinTope ? Infinity : e.topeTotal;
   const base = p.recibo * 1.3;
   const bolsa = base * e.variable;
   const puntosDe = (c, pct) => {
@@ -551,74 +1024,162 @@ function calcular(p, modo, conCobertura) {
       topeado: pct > e.topeCategoria, faltanKg, sumaAlObjetivo, pesosPorKg: c.obj && c.peso ? bolsa * c.peso * ratio / c.obj : 0,
       pesosPorCliente: cob && c.cliObj ? bolsa * c.peso * Math.min(pctCierre, e.topeCategoria) / c.cliObj : 0 };
   });
-  const suma = k => Math.min(e.topeTotal, cats.reduce((s, c) => s + c[k], 0));
+  const suma = k => Math.min(topeTotal, cats.reduce((s, c) => s + c[k], 0));
   const cumplHoy = suma("puntosHoy"), cumplCierre = suma("puntosCierre");
   const cumpl = modo === "cierre" ? cumplCierre : cumplHoy;
   const ventasTotal = Object.values(p.ventas).reduce((s, v) => s + v, 0);
 
   const lineas = [];
-  lineas.push({ label: "Básico", detalle: pct0(e.basico) + " de la base", monto: r2(base * e.basico) });
-  lineas.push({ label: "Objetivo de venta en kilos", detalle: pct2(cumpl) + " de " + pesos0(bolsa), monto: r2(bolsa * cumpl), clave: true });
-  e.comisiones.forEach(c => lineas.push({ label: c.label, detalle: "sobre " + pesos0(p.ventas[c.id] || 0), monto: r2((p.ventas[c.id] || 0) * c.tasa) }));
+  lineas.push({ tipo: "basico", label: "Básico", detalle: pct0(e.basico) + " de la base", monto: r2(base * e.basico) });
+  lineas.push({ tipo: "objetivo", label: "Objetivo de venta en kilos", detalle: pct2(cumpl) + " de " + pesos0(bolsa), monto: r2(bolsa * cumpl), clave: true });
+  e.comisiones.forEach(c => lineas.push({ tipo: "comision", label: "Comisión " + pctN(c.tasa) + " sobre " + (c.id === "fiambres" ? "fiambres" : "venta"),
+    detalle: "sobre " + pesos0(p.ventas[c.id] || 0), monto: r2((p.ventas[c.id] || 0) * c.tasa) }));
   if (p.cobranza) {
     const ok = p.cobranza.saldoCtaCte <= p.cobranza.tope;
-    lineas.push({ label: "Objetivo de cobranza", detalle: "saldo en cuenta corriente " + pct0(p.cobranza.saldoCtaCte) + ", tope " + pct0(p.cobranza.tope),
+    lineas.push({ tipo: "extra", label: "Objetivo de cobranza", detalle: "saldo en cuenta corriente " + pct0(p.cobranza.saldoCtaCte) + ", tope " + pct0(p.cobranza.tope),
       monto: ok ? r2(base * p.cobranza.pct) : 0, estado: ok ? "ok" : "no" });
   }
   (p.incentivos || []).forEach(i => {
     let ok = false, detalle = "";
     if (i.regla === "ventas") { ok = ventasTotal > p.objetivoVentas; detalle = "lleva " + pct0(ventasTotal / p.objetivoVentas) + " del objetivo en pesos"; }
-    if (i.regla === "cobranza") { ok = p.cobranza && p.cobranza.saldoCtaCte <= p.cobranza.tope; detalle = ok ? "cobranza dentro del tope" : "cobranza fuera del tope"; }
-    lineas.push({ label: i.label, detalle, monto: ok ? i.monto : 0, estado: ok ? "ok" : "no" });
+    if (i.regla === "cobranza") { ok = !!p.cobranza && p.cobranza.saldoCtaCte <= p.cobranza.tope; detalle = ok ? "cobranza dentro del tope" : "cobranza fuera del tope"; }
+    lineas.push({ tipo: "extra", label: i.label, detalle, monto: ok ? i.monto : 0, estado: ok ? "ok" : "no" });
   });
   const total = r2(lineas.reduce((s, l) => s + l.monto, 0));
   const empujar = cats.filter(c => c.sumaAlObjetivo > 0).sort((a, b) => b.sumaAlObjetivo - a.sumaAlObjetivo).slice(0, 3);
-  return { esquema: e, cob, base, bolsa, cats, cumplHoy, cumplCierre, cumpl, ventasTotal, lineas, total, empujar };
+  const por = t => r2(lineas.filter(l => l.tipo === t).reduce((s, l) => s + l.monto, 0));
+  return { esquema: e, cob, base, bolsa, cats, cumplHoy, cumplCierre, cumpl, ventasTotal, lineas, total, empujar,
+    partes: { basico: por("basico"), objetivo: por("objetivo"), comision: por("comision"), extra: por("extra") } };
 }
+/* La liquidación oficial de una persona: con cobertura salvo que tenga una excepción. */
+function liquidar(p, modo) { return calcular(p, modo, p.cobertura); }
 
-function r2(n) { return Math.round(n * 100) / 100; }
 const _f2 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const _f0 = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
 const _f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
-function pesos(n) { return "$\u00a0" + _f2.format(n); }
-function pesos0(n) { return "$\u00a0" + _f0.format(n); }
-function kilos(n) { return _f1.format(n) + "\u00a0kg"; }
+function pesos(n) { return "$ " + _f2.format(n); }
+function pesos0(n) { return "$ " + _f0.format(n); }
+function kilos(n) { return _f1.format(n) + " kg"; }
 function num1(n) { return _f1.format(n); }
-function pct0(x) { return _f0.format(x * 100) + "\u00a0%"; }
-function pct1(x) { return new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x * 100) + "\u00a0%"; }
-function pct2(x) { return _f2.format(x * 100) + "\u00a0%"; }
+function pct0(x) { return _f0.format(x * 100) + " %"; }
+function pct1(x) { return new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x * 100) + " %"; }
+function pct2(x) { return _f2.format(x * 100) + " %"; }
+function pctN(x) { return new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(x * 100) + " %"; }
+
+reconstruir(estadoInicial());
 
 /* ===== Interfaz ===== */
 const $ = id => document.getElementById(id);
-const estado = { persona: PERSONAS[0].id, modo: "cierre", cob: !!PERSONAS[0].cobertura, orden: "peso" };
-const persona = () => PERSONAS.find(p => p.id === estado.persona);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let est = estadoInicial();          // lo que se hizo en el ejemplo: carga, artículos, reglas, excepciones, cierre
+let borr = {};                      // lo elegido en cada artículo antes de confirmarlo
+const INICIO = { persona: PERSONAS[0].id, modo: "cierre", cob: !!PERSONAS[0].cobertura, orden: "peso", torden: "grupo", esq: "sucursal" };
+const estado = { ...INICIO };       // lo que se está mirando
+let actual = "tablero";
 
+const persona = () => PERSONAS.find(p => p.id === estado.persona);
+const nombreDe = id => (PERSONAS.find(p => p.id === id) || {}).nombre || id;
+const completo = () => PERIODO.diasTrab >= PERIODO.diasHab;
+const fechaCorte = () => PERIODO.corte.split(" a las")[0];
+const mesCorto = () => PERIODO.mes.split(" ")[0].toLowerCase();
+const lista = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " y " + a[a.length - 1];
+const punto = s => /[.!?]$/.test(s) ? s : s + ".";
+const marcar = (attr, val) => document.querySelectorAll("[data-" + attr + "]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === val)));
+const lim120 = x => Math.max(0, Math.min(1.2, x)) / 1.2 * 100;
+const signo = d => (d > 0 ? "+" : "−") + pesos(Math.abs(d));
+const kgDe = a => a.ventas.reduce((s, v) => s + v.kg, 0);
+function crecer(root) { requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll("[data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; }))); }
 function pesosHtml(n) { const s = pesos(n), i = s.lastIndexOf(","); return s.slice(0, i) + "<small>" + s.slice(i) + "</small>"; }
+function totalMes(e2) { reconstruir(e2); const t = PERSONAS.reduce((s, p) => s + liquidar(p, "cierre").total, 0); reconstruir(est); return t; }
+function ponerReglas(o) { Object.keys(ESQUEMAS).forEach(k => Object.assign(ESQUEMAS[k], JSON.parse(JSON.stringify(o[k])))); }
+function conReglasDelMes(fn) {
+  const act = JSON.parse(JSON.stringify(ESQUEMAS));
+  ponerReglas(ESQUEMAS_INI); reconstruir({ ...est, pesos: {}, objetivos: {} });
+  const out = fn();
+  ponerReglas(act); reconstruir(est);
+  return out;
+}
+const reglasCambiadas = () => JSON.stringify(ESQUEMAS) !== JSON.stringify(ESQUEMAS_INI) || Object.keys(est.pesos).length > 0 || Object.keys(est.objetivos).length > 0;
 
 function pintarFijo() {
-  $("f-mes").textContent = PERIODO.mes;
+  $("f-mes").textContent = PERIODO.mes + (est.cerrado ? ", cerrado" : "");
   $("f-bar").style.width = (PERIODO.diasTrab / PERIODO.diasHab * 100) + "%";
   $("f-dia").textContent = "Día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
   $("f-corte").textContent = "Último corte: " + PERIODO.corte;
-  const grupos = {};
-  PERSONAS.forEach(p => (grupos[p.tipo] = grupos[p.tipo] || []).push(p));
-  $("persona").innerHTML = Object.keys(grupos).map(g => '<optgroup label="' + g + '">' +
-    grupos[g].map(p => '<option value="' + p.id + '">' + p.nombre + (p.zona ? " (" + p.zona + ")" : "") + "</option>").join("") + "</optgroup>").join("");
+  const n = articulosPendientes(est).length;
+  $("n-art").textContent = n; $("n-art").hidden = !n;
+  $("cerrado").hidden = !est.cerrado;
+  $("cerrado-txt").textContent = PERIODO.mes + " está cerrado.";
+  if (!$("persona").options.length) {
+    const grupos = {};
+    PERSONAS.forEach(p => (grupos[p.tipo] = grupos[p.tipo] || []).push(p));
+    const ops = Object.keys(grupos).map(g => '<optgroup label="' + g + '">' +
+      grupos[g].map(p => '<option value="' + p.id + '">' + p.nombre + (p.zona ? " (" + p.zona + ")" : "") + "</option>").join("") + "</optgroup>").join("");
+    $("persona").innerHTML = ops; $("x-persona").innerHTML = ops;
+    $("x-tipo").innerHTML = Object.keys(TIPOS_EXCEPCION).map(k => '<option value="' + k + '">' + TIPOS_EXCEPCION[k] + "</option>").join("");
+  }
 }
 
+/* ----- Tablero del mes ----- */
+const estadoDe = c => c >= 0.7 ? ["ok", "Viene bien"] : c >= 0.5 ? ["mid", "En camino"] : ["no", "Necesita atención"];
+function pintarTablero() {
+  const cierre = estado.modo === "cierre";
+  marcar("modo", estado.modo); marcar("torden", estado.torden);
+  $("t-crumb").textContent = PERIODO.mes + ", día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
+  const filas = PERSONAS.map(p => ({ p, r: liquidar(p, estado.modo) }));
+
+  const pend = articulosPendientes(est), av = [];
+  if (est.cerrado) av.push(["ok", PERIODO.mes + " está cerrado", "La liquidación quedó guardada con los datos y las reglas del cierre.", "#cierre", "Ver el cierre"]);
+  else {
+    av.push(completo()
+      ? ["ok", "Venta del mes completa", "Están cargados los " + PERIODO.diasHab + " días hábiles. Último corte: " + PERIODO.corte + ".", "#cierre", "Ir al cierre"]
+      : ["no", "Faltan " + (PERIODO.diasHab - PERIODO.diasTrab) + " días hábiles por cargar", "Último corte: " + PERIODO.corte + ". El cierre se muestra proyectado.", "#carga", "Cargar ventas"]);
+    av.push(pend.length
+      ? ["no", pend.length === 1 ? "1 artículo nuevo sin categoría" : pend.length + " artículos nuevos sin categoría", kilos(pend.reduce((s, a) => s + kgDe(a), 0)) + " vendidos que todavía no suman al avance de nadie.", "#articulos", "Categorizar"]
+      : ["ok", "Todos los artículos tienen categoría", "Los artículos nuevos van a aparecer con cada carga.", "#articulos", "Ver artículos"]);
+    const ex = est.excepciones;
+    av.push(ex.length
+      ? ["mid", ex.length === 1 ? "1 excepción vigente" : ex.length + " excepciones vigentes", punto(ex.map(x => nombreDe(x.persona) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase()).join(". ")), "#reglas", "Ver las reglas"]
+      : ["ok", "Sin excepciones", "Todas las personas se liquidan con la regla de su esquema.", "#reglas", "Ver las reglas"]);
+  }
+  $("t-avisos").innerHTML = av.map(a => '<li class="' + a[0] + '"><b>' + esc(a[1]) + "</b><span>" + esc(a[2]) + '</span><a class="lnk" href="' + a[3] + '">' + a[4] + "</a></li>").join("");
+
+  const fila = x => {
+    const p = x.p, r = x.r, s = estadoDe(r.cumplCierre);
+    return '<li><a class="pr' + (s[0] === "ok" ? " bien" : "") + '" href="#avance" data-a="ver-persona" data-id="' + p.id + '">' +
+      '<div class="p-nom"><b>' + p.nombre + "</b><span>" + (p.zona ? p.zona + ". " : "") + r.esquema.resumen + "</span></div>" +
+      '<div class="p-bar"><div class="bar b120" role="img" aria-label="' + pct0(r.cumplHoy) + " a la fecha, " + pct0(r.cumplCierre) + ' proyectado"><i class="b-cierre" data-w="' + lim120(r.cumplCierre) + '" style="width:0"></i><i class="b-hoy" data-w="' + lim120(r.cumplHoy) + '" style="width:0"></i><u></u></div><span class="pc">' + pct2(r.cumpl) + "</span></div>" +
+      '<div class="p-vta"><b>' + pesos0(r.ventasTotal) + "</b> <span>" + pct0(r.ventasTotal / p.objetivoVentas) + " del objetivo</span></div>" +
+      '<div class="p-tot r">' + pesos0(r.total) + "</div>" +
+      '<div class="p-est"><span class="st ' + s[0] + '">' + s[1] + "</span></div>" +
+      '<span class="p-go" aria-hidden="true">›</span></a></li>';
+  };
+  let html = "";
+  if (estado.torden === "grupo") {
+    let g = "";
+    filas.forEach(x => { if (x.p.tipo !== g) { g = x.p.tipo; html += '<li class="p-grupo">' + g + "</li>"; } html += fila(x); });
+  } else html = filas.slice().sort((a, b) => a.r.cumplCierre - b.r.cumplCierre).map(fila).join("");
+  $("t-lista").innerHTML = html;
+
+  const total = filas.reduce((s, x) => s + x.r.total, 0), venta = filas.reduce((s, x) => s + x.r.ventasTotal, 0);
+  $("t-pie").innerHTML = "<div><b>" + PERSONAS.length + " personas</b><span>Venta neta del mes: " + pesos0(venta) + ". Las comisiones son el " + pct1(total / venta) + " de la venta.</span></div>" +
+    '<div class="tt"><span>' + (completo() ? "Total a cobrar del mes" : cierre ? "Total a cobrar, proyectado al cierre" : "Total a cobrar con lo vendido a la fecha") + "</span><b>" + pesosHtml(total) + "</b></div>";
+  crecer($("t-lista"));
+}
+
+/* ----- Avance por persona ----- */
 function pintar() {
-  const p = persona(), r = calcular(p, estado.modo, estado.cob), e = r.esquema, cierre = estado.modo === "cierre";
+  const p = persona(), r = calcular(p, estado.modo, estado.cob), e = r.esquema, cierre = estado.modo === "cierre", fin = completo();
   $("persona").value = p.id;
-  document.querySelectorAll("[data-modo]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === estado.modo)));
-  document.querySelectorAll("[data-orden]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.orden === estado.orden)));
+  marcar("modo", estado.modo); marcar("orden", estado.orden);
 
   $("a-crumb").textContent = p.tipo + (p.zona ? ", " + p.zona : "");
   $("a-nombre").textContent = p.nombre;
   $("a-desc").textContent = "Esquema " + e.nombre + ". Se mide: " + e.mide.charAt(0).toLowerCase() + e.mide.slice(1) + ".";
 
   $("c-pct").textContent = pct2(r.cumpl);
-  $("c-cap").textContent = cierre ? "proyectado al cierre del mes" : "con lo vendido hasta hoy";
-  $("c-otro").innerHTML = cierre ? "Hoy va en <b>" + pct2(r.cumplHoy) + "</b>." : "A este ritmo cierra el mes en <b>" + pct2(r.cumplCierre) + "</b>.";
+  $("c-cap").textContent = fin ? "con el mes completo" : cierre ? "proyectado al cierre del mes" : "con lo vendido hasta hoy";
+  $("c-otro").innerHTML = fin ? "Están cargados los " + PERIODO.diasHab + " días hábiles: ya no hay proyección." : cierre ? "Hoy va en <b>" + pct2(r.cumplHoy) + "</b>." : "A este ritmo cierra el mes en <b>" + pct2(r.cumplCierre) + "</b>.";
   $("c-track").setAttribute("aria-label", "Cumplimiento a la fecha " + pct2(r.cumplHoy) + ", proyectado al cierre " + pct2(r.cumplCierre) + ", sobre un tope de 120 %");
   $("c-punto").textContent = pesos0(r.bolsa / 100);
   $("c-base").textContent = pesos0(r.base);
@@ -632,22 +1193,23 @@ function pintar() {
   if (e.usaCobertura) {
     const con = calcular(p, estado.modo, true), sin = calcular(p, estado.modo, false);
     $("cobertura").checked = estado.cob;
-    $("c-cobtxt").textContent = "Con cobertura da " + pct2(con.cumpl) + " y " + pesos0(con.total) + ". Sin cobertura, " + pct2(sin.cumpl) + " y " + pesos0(sin.total) + ".";
+    $("c-cobtxt").textContent = (p.cobertura ? "" : "Tiene una excepción: se liquida sin cobertura. ") + "Con cobertura da " + pct2(con.cumpl) + " y " + pesos0(con.total) + ". Sin cobertura, " + pct2(sin.cumpl) + " y " + pesos0(sin.total) + ".";
   }
 
-  $("l-sub").textContent = cierre ? "Proyectada al cierre, con comisiones sobre la venta a la fecha" : "Con lo vendido hasta el " + PERIODO.corte.split(" a las")[0];
+  $("l-sub").textContent = fin ? "Con la venta completa del mes" : cierre ? "Proyectada al cierre, con comisiones sobre la venta a la fecha" : "Con lo vendido hasta el " + fechaCorte();
   $("l-lineas").innerHTML = r.lineas.map(l => {
     const tag = l.estado === "no" ? '<span class="tag">No alcanzado</span>' : l.estado === "ok" ? '<span class="tag si">Alcanzado</span>' : "";
     return '<li class="' + (l.clave ? "clave" : "") + (l.estado === "no" ? " no" : "") + '"><span class="l">' + l.label + tag + '</span><span class="m">' + pesos(l.monto) + '</span><span class="d">' + l.detalle + "</span></li>";
   }).join("");
   $("l-total").innerHTML = pesosHtml(r.total);
 
-  $("p-sub").textContent = "Si llega al objetivo en cada categoría" + (r.cob ? ", con la cobertura actual" : "");
+  $("h-push").textContent = fin ? "Lo que quedó más lejos del objetivo" : "Lo que más suma de acá al cierre";
+  $("p-sub").textContent = (fin ? "Con el mes completo" : "Si llega al objetivo en cada categoría") + (r.cob ? ", con la cobertura actual" : "");
   $("p-lista").innerHTML = r.empujar.length ? r.empujar.map((c, i) =>
-    '<li><span class="rk">' + (i + 1) + '</span><div><h3>' + c.nombre + '</h3><p class="gana">Llegar al objetivo suma <b>' + pesos0(c.sumaAlObjetivo) + '</b></p>' +
-    '<p class="det">Faltan ' + kilos(c.faltanKg) + " sobre la proyección. Cada kilo suma " + pesos0(c.pesosPorKg) + "." +
+    '<li><span class="rk">' + (i + 1) + '</span><div><h3>' + c.nombre + '</h3><p class="gana">Llegar al objetivo ' + (fin ? "habría sumado" : "suma") + " <b>" + pesos0(c.sumaAlObjetivo) + '</b></p>' +
+    '<p class="det">' + (fin ? "Faltaron " + kilos(c.faltanKg) + "." : "Faltan " + kilos(c.faltanKg) + " sobre la proyección.") + " Cada kilo suma " + pesos0(c.pesosPorKg) + "." +
     (r.cob && c.pesosPorCliente ? " Cada cliente nuevo, " + pesos0(c.pesosPorCliente) + "." : "") + "</p></div></li>").join("")
-    : '<li class="vacio">Todas las categorías con peso ya llegan al objetivo con la proyección actual.</li>';
+    : '<li class="vacio">Todas las categorías con peso llegan al objetivo.</li>';
 
   const orden = { peso: (a, b) => b.peso - a.peso || a.nombre.localeCompare(b.nombre, "es"), falta: (a, b) => b.sumaAlObjetivo - a.sumaAlObjetivo || b.peso - a.peso, az: (a, b) => a.nombre.localeCompare(b.nombre, "es") };
   const lim = x => Math.max(0, Math.min(1.5, x)) / 1.5 * 100;
@@ -662,47 +1224,281 @@ function pintar() {
       '<div class="c-cob r">' + (c.cliObj ? '<span class="m-lab">Clientes: </span>' + c.cliAct + " <span>de " + c.cliObj + "</span>" : '<span>Sin objetivo</span>') + "</div>" +
       '<div class="c-pts r"><b>' + _f2.format(c.puntos * 100) + "</b> <span>de " + num1(c.peso * 100) + "</span></div></li>";
   }).join("");
-  $("k-nota").textContent = "La marca vertical es el objetivo. Cada categoría suma como máximo el doble de su peso.";
-  $("k-total").innerHTML = "Cumplimiento " + (cierre ? "proyectado" : "a la fecha") + ": <b>" + pct2(r.cumpl) + "</b>";
+  $("k-nota").textContent = "La marca vertical es el objetivo. Cada categoría suma como máximo " + (e.topeCategoria === 2 ? "el doble de" : num1(e.topeCategoria) + " veces") + " su peso.";
+  $("k-total").innerHTML = "Cumplimiento " + (fin ? "del mes" : cierre ? "proyectado" : "a la fecha") + ": <b>" + pct2(r.cumpl) + "</b>";
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $("c-tcierre").style.width = Math.min(100, r.cumplCierre / 1.2 * 100) + "%";
     $("c-thoy").style.width = Math.min(100, r.cumplHoy / 1.2 * 100) + "%";
     $("c-vtai").style.width = Math.min(100, r.ventasTotal / p.objetivoVentas * 100) + "%";
-    document.querySelectorAll("#k-lista [data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; });
   }));
+  crecer($("k-lista"));
   return r;
 }
 
 function mensaje() {
-  const p = persona(), r = calcular(p, estado.modo, estado.cob), h = calcular(p, "hoy", estado.cob), c = calcular(p, "cierre", estado.cob);
+  const p = persona(), h = calcular(p, "hoy", estado.cob), c = calcular(p, "cierre", estado.cob);
   const top = c.empujar.map((x, i) => (i + 1) + ". " + x.nombre + ": faltan " + kilos(x.faltanKg) + ", suma " + pesos0(x.sumaAlObjetivo)).join("\n");
-  return "Avance al " + PERIODO.corte.split(" a las")[0] + " (día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ")\n" + p.nombre + "\n\n" +
-    "Cumplimiento en kilos: " + pct2(h.cumpl) + " a la fecha, " + pct2(c.cumpl) + " proyectado al cierre.\n" +
-    "A cobrar a la fecha: " + pesos(h.total) + "\nA cobrar proyectado: " + pesos(c.total) + "\n\n" +
-    (top ? "Lo que más suma de acá al cierre:\n" + top + "\n\n" : "") + "El detalle completo va en el PDF adjunto.";
+  return "Avance al " + fechaCorte() + " (día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ")\n" + p.nombre + "\n\n" +
+    (completo() ? "Cumplimiento en kilos del mes: " + pct2(c.cumpl) + ".\nA cobrar: " + pesos(c.total) + "\n\n"
+      : "Cumplimiento en kilos: " + pct2(h.cumpl) + " a la fecha, " + pct2(c.cumpl) + " proyectado al cierre.\n" +
+        "A cobrar a la fecha: " + pesos(h.total) + "\nA cobrar proyectado: " + pesos(c.total) + "\n\n" +
+        (top ? "Lo que más suma de acá al cierre:\n" + top + "\n\n" : "")) + "El detalle completo va en el PDF adjunto.";
 }
 
+/* ----- Carga de ventas ----- */
+function pintarCarga() {
+  const A = CARGA.archivos, listos = A.filter(a => est.archivos[a.id] || est.carga), dis = est.cerrado ? " disabled" : "";
+  $("g-crumb").textContent = "Último corte: " + PERIODO.corte;
+  $("g-archivos").innerHTML = A.map(a => {
+    const on = est.archivos[a.id] || est.carga;
+    return '<li><div class="g-id"><b>' + a.sistema + "</b><span>" + a.detalle + "</span></div>" +
+      (on ? '<div class="g-file"><b>' + a.nombre + "</b><span>" + _f0.format(a.lineas) + " líneas, del " + a.periodo + "</span></div>" : '<div class="g-file"><span>Sin archivo</span></div>') +
+      (est.carga ? '<span class="st ok">Procesado</span>' : '<button type="button" class="btn s" data-a="archivo" data-id="' + a.id + '"' + dis + ">" + (on ? "Quitar" : "Cargar el archivo de ejemplo") + "</button>") + "</li>";
+  }).join("");
+
+  $("g-ctxt").textContent = listos.length ? "Lo que el panel encontró en cada archivo, antes de tocar ningún número." : "Cuando cargues un archivo, acá aparece lo que el panel encontró: líneas, remitos duplicados, vendedores y artículos nuevos.";
+  $("g-tabla").hidden = !listos.length;
+  if (listos.length) {
+    const dos = listos.length > 1, cel = (v, cls) => '<span class="r' + (cls || "") + '">' + v + "</span>";
+    const filaN = (t, k, ayuda) => '<span class="c">' + t + (ayuda ? "<span>" + ayuda + "</span>" : "") + "</span>" + listos.map(a => cel(_f0.format(a[k]))).join("") + (dos ? cel(_f0.format(listos.reduce((s, a) => s + a[k], 0)), " t") : "");
+    const de = k => listos.reduce((s, a) => s + parseInt(a.vendedores.split(" de ")[k], 10), 0);
+    $("g-tabla").style.setProperty("--n", listos.length + (dos ? 1 : 0));
+    $("g-tabla").innerHTML = '<span class="h"></span>' + listos.map(a => '<span class="h r">' + a.sistema + "</span>").join("") + (dos ? '<span class="h r">Total</span>' : "") +
+      filaN("Líneas leídas", "lineas") + filaN("Remitos descartados", "remitos", "duplican con las facturas") + filaN("Facturas", "facturas") + filaN("Notas de crédito", "notas", "restan de la venta") +
+      '<span class="c">Vendedores reconocidos</span>' + listos.map(a => cel(a.vendedores)).join("") + (dos ? cel(de(0) + " de " + de(1), " t") : "") +
+      filaN("Artículos nuevos", "nuevos", "quedan para categorizar");
+  }
+
+  const ambos = A.every(a => est.archivos[a.id]);
+  $("g-btn").hidden = est.carga;
+  $("g-btn").disabled = !ambos || est.cerrado;
+  $("g-txt").textContent = est.carga ? "" : ambos ? "Al procesar se actualizan kilos, cobertura, avance y liquidación de las " + PERSONAS.length + " personas." : "Para procesar hacen falta los archivos de los dos sistemas.";
+  $("g-txt").hidden = est.carga;
+  $("g-ok").hidden = !est.carga;
+  if (est.carga) {
+    const antes = totalMes({ ...est, carga: false }), ahora = PERSONAS.reduce((s, p) => s + liquidar(p, "cierre").total, 0);
+    const nuevos = articulosPendientes(est).length;
+    $("g-ok").innerHTML = "<p><b>Carga procesada.</b> " + PERIODO.mes + " quedó completo: día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ". Se actualizaron kilos, cobertura, avance y liquidación de las " + PERSONAS.length + " personas.</p>" +
+      "<p>El total a cobrar del mes estaba proyectado en " + pesos0(antes) + " y con la venta completa da " + pesos0(ahora) + ".</p>" +
+      '<div class="acc"><a class="btn pri" href="#tablero">Ver el tablero</a>' +
+      (nuevos ? '<a class="btn" href="#articulos">' + (nuevos === 1 ? "Categorizar 1 artículo pendiente" : "Categorizar los " + nuevos + " artículos pendientes") + "</a>" : "") +
+      '<button type="button" class="btn" data-a="deshacer-carga"' + dis + ">Deshacer la carga de ejemplo</button></div>";
+  }
+  const hist = (est.carga ? [{ fecha: CARGA.corte, lineas: A.reduce((s, a) => s + a.lineas, 0), nuevos: A.reduce((s, a) => s + a.nuevos, 0), quien: "Administración" }] : []).concat(CARGAS_PREVIAS);
+  $("g-hist").innerHTML = hist.map(h => "<li><b>" + h.fecha.charAt(0).toUpperCase() + h.fecha.slice(1) + "</b><span>" + _f0.format(h.lineas) + " líneas</span><span>" + (h.nuevos === 1 ? "1 artículo nuevo" : h.nuevos + " artículos nuevos") + "</span><span>" + h.quien + "</span></li>").join("");
+}
+
+/* ----- Artículos nuevos ----- */
+function borrador(a) { return borr[a.id] || (borr[a.id] = { pan: a.pan, fia: a.fia, kgUnidad: a.kgUnidad }); }
+function confirmar(id) { const b = borrador(ARTICULOS.find(a => a.id === id)); est.confirmados[id] = { pan: b.pan, fia: b.fia, kgUnidad: b.kgUnidad }; }
+function pintarArticulos() {
+  const vis = articulosVisibles(est), pend = vis.filter(a => !est.confirmados[a.id]), conf = vis.filter(a => est.confirmados[a.id]), dis = est.cerrado ? " disabled" : "";
+  const quien = a => lista(a.ventas.map(v => nombreDe(v.persona)));
+  const pie = a => a.codigo + ", " + a.sistema + ". Primera venta: " + a.visto + ".";
+  $("r-desc").textContent = pend.length
+    ? (pend.length === 1 ? "Hay 1 artículo que el sistema todavía no conoce." : "Hay " + pend.length + " artículos que el sistema todavía no conoce.") + " Hasta que se confirman, sus ventas (" + kilos(pend.reduce((s, a) => s + kgDe(a), 0)) + ") no suman al avance de nadie."
+    : "Todos los artículos vendidos tienen categoría, así que todos los kilos están sumando.";
+  $("r-todos").hidden = !pend.length; $("r-todos").disabled = est.cerrado;
+  $("r-todos").textContent = pend.length === 1 ? "Confirmar la sugerencia" : "Confirmar las " + pend.length + " sugerencias";
+  const ops = (cats, sel) => '<option value="">No aplica</option>' + cats.map(c => "<option" + (c === sel ? " selected" : "") + ">" + c + "</option>").join("");
+  $("r-pend").hidden = !pend.length; $("r-vacio").hidden = !!pend.length;
+  $("r-lista").innerHTML = pend.map(a => {
+    const b = borrador(a), d = ' data-id="' + a.id + '"' + dis;
+    return '<li class="art"><div class="a-nom"><b>' + a.nombre + "</b><span>" + pie(a) + "</span></div>" +
+      '<label class="a-f f-u"><span>Kilos por unidad</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" value="' + b.kgUnidad + '" data-borr="kgUnidad"' + d + "></label>" +
+      '<label class="a-f f-pan"><span>Categoría en panadería</span><select class="in" data-borr="pan"' + d + ">" + ops(CATEGORIAS_PAN, b.pan) + "</select></label>" +
+      '<label class="a-f f-fia"><span>Categoría en preventa</span><select class="in" data-borr="fia"' + d + ">" + ops(CATEGORIAS_FIA, b.fia) + "</select></label>" +
+      '<div class="a-kg"><b>' + kilos(kgDe(a)) + "</b><span>" + quien(a) + "</span></div>" +
+      '<button type="button" class="btn s" data-a="confirmar"' + d + ">Confirmar</button>" +
+      '<p class="a-por">Sugerencia: ' + a.porque.charAt(0).toLowerCase() + a.porque.slice(1) + (a.duda ? " <b>" + a.duda + "</b>" : "") + "</p></li>";
+  }).join("");
+  $("r-confc").hidden = !conf.length;
+  $("r-conf").innerHTML = conf.map(a => {
+    const c = est.confirmados[a.id];
+    return '<li class="artc"><div class="a-nom"><b>' + a.nombre + "</b><span>" + pie(a) + "</span></div>" +
+      '<div class="a-cat">Panadería: ' + (c.pan || "<span>no aplica</span>") + ". Preventa: " + (c.fia || "<span>no aplica</span>") + ". " + num1(c.kgUnidad) + " kg por unidad.</div>" +
+      '<div class="a-kg"><b>' + kilos(kgDe(a)) + "</b><span>ya suman</span></div>" +
+      '<button type="button" class="btn s" data-a="deshacer-art" data-id="' + a.id + '"' + dis + ">Deshacer</button></li>";
+  }).join("");
+}
+
+/* ----- Objetivos y reglas ----- */
+function pintarReglas(parcial) {
+  const k = estado.esq, e = ESQUEMAS[k], ps = PERSONAS.filter(p => p.esquema === k), dis = est.cerrado ? " disabled" : "";
+  marcar("esq", k);
+  $("e-crumb").textContent = PERIODO.mes;
+  if (!parcial) {
+    $("e-tit").textContent = "Esquema: " + e.nombre.toLowerCase();
+    const num = (label, ayuda, attr, valor, unidad, paso) => '<div class="rf"><div><b>' + label + '</b><span class="h">' + ayuda + '</span></div><label class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + (paso || 1) + '" value="' + valor + '" ' + attr + ' aria-label="' + label + '"' + dis + "><i>" + unidad + "</i></label></div>";
+    $("e-campos").innerHTML =
+      num("Básico", "Parte fija, sobre la base de cálculo (recibo por 1,3).", 'data-regla="basico"', +(e.basico * 100).toFixed(2), "%") +
+      num("Parte variable", "Se paga según el cumplimiento del objetivo en kilos.", 'data-regla="variable"', +(e.variable * 100).toFixed(2), "%") +
+      num("Tope por categoría", "Cada categoría suma como máximo tantas veces su peso.", 'data-regla="topeCategoria"', e.topeCategoria, "veces", 0.1) +
+      num("Tope total", "Máximo de cumplimiento que se paga.", 'data-regla="topeTotal"', +(e.topeTotal * 100).toFixed(2), "%") +
+      '<div class="rf"><div><b>Cobertura de clientes</b><span class="h">Pondera cada categoría por clientes que compraron sobre clientes objetivo.</span></div><label class="sw"><input type="checkbox" data-regla="usaCobertura" aria-label="Ponderar por cobertura de clientes"' + (e.usaCobertura ? " checked" : "") + dis + "><i></i></label></div>" +
+      e.comisiones.map(c => num("Comisión sobre " + c.grupo.charAt(0).toLowerCase() + c.grupo.slice(1), "Sobre la venta neta en pesos.", 'data-tasa="' + c.id + '"', +(c.tasa * 100).toFixed(2), "%", 0.1)).join("");
+    $("e-cab").innerHTML = "<span>Categoría</span><span>Peso</span>" + ps.map(p => "<span>Objetivo de " + p.nombre + "</span>").join("");
+    const campo = (rot, valor, attr, unidad, paso, corto) => '<label class="pf"><span class="m">' + (corto || rot) + '</span><span class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + paso + '" value="' + valor + '" ' + attr + ' aria-label="' + rot + '"' + dis + "><i>" + unidad + "</i></span></label>";
+    $("e-cats").innerHTML = ps[0].cats.map((c, i) => '<li class="pe"><b>' + c.nombre + "</b>" +
+      campo("Peso", +(c.peso * 100).toFixed(2), 'data-peso="' + esc(c.nombre) + '"', "%", 0.5) +
+      ps.map(p => campo("Objetivo de " + p.nombre, p.cats[i].obj, 'data-obj="' + p.id + "|" + esc(c.nombre) + '"', "kg", 1, p.nombre)).join("") + "</li>").join("");
+    $("e-exc").innerHTML = est.excepciones.length
+      ? est.excepciones.map(x => "<li><div><b>" + esc(nombreDe(x.persona)) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase() + "</b><span>" + esc(punto(x.motivo)) + " Aprobó: " + esc(x.aprobo) + ", " + esc(x.fecha) + '.</span></div><button type="button" class="btn s" data-a="quitar-exc" data-id="' + esc(x.id) + '"' + dis + ">Quitar</button></li>").join("")
+      : '<li class="vacio-p">No hay excepciones: todas las personas se liquidan con la regla de su esquema.</li>';
+    document.querySelectorAll("#e-form .in, #x-btn").forEach(c => { c.disabled = est.cerrado; });
+  }
+  const suma = ps[0].cats.reduce((s, c) => s + c.peso, 0) * 100, dif = Math.round((suma - 100) * 100) / 100;
+  $("e-suma").innerHTML = Math.abs(dif) < 0.005 ? '<span class="st ok">Los pesos suman 100 %</span>'
+    : '<span class="st no">Los pesos suman ' + num1(suma) + " %: " + (dif < 0 ? "faltan " : "sobran ") + num1(Math.abs(dif)) + (Math.abs(dif) === 1 ? " punto" : " puntos") + "</span>";
+
+  const ahora = ps.map(p => liquidar(p, "cierre").total);
+  const antes = conReglasDelMes(() => PERSONAS.filter(p => p.esquema === k).map(p => liquidar(p, "cierre").total));
+  const d = ahora.reduce((s, x) => s + x, 0) - antes.reduce((s, x) => s + x, 0), igual = Math.abs(d) < 0.005;
+  $("e-sub").textContent = (completo() ? "Con la venta completa del mes" : "Proyectada al cierre") + ", contra las reglas con las que arrancó el mes";
+  $("e-lineas").innerHTML = ps.map((p, i) => {
+    const di = ahora[i] - antes[i], ig = Math.abs(di) < 0.005;
+    return '<li class="' + (ig ? "" : "clave") + '"><span class="l">' + p.nombre + '</span><span class="m">' + pesos(ahora[i]) + '</span><span class="d">' + (ig ? "Sin cambios" : "Con las reglas del mes, " + pesos(antes[i]) + ": " + signo(di)) + "</span></li>";
+  }).join("");
+  $("e-dif").innerHTML = igual ? "$ 0" : (d > 0 ? "+" : "−") + pesosHtml(Math.abs(d));
+  $("e-pie").textContent = igual ? "Cambiá un valor y mirá cuánto mueve la liquidación de este esquema." : "Es lo que cambia el total a cobrar de " + lista(ps.map(p => p.nombre)) + ".";
+  $("e-reset").disabled = est.cerrado || !reglasCambiadas();
+}
+
+/* ----- Cierre del mes ----- */
+function controles() {
+  const pend = articulosPendientes(est), dis = est.cerrado ? " disabled" : "", fin = completo();
+  const cob = PERSONAS.filter(p => p.cobranza), ex = est.excepciones;
+  const bot = (id, ok) => '<button type="button" class="btn s" data-a="check" data-id="' + id + '"' + dis + ">" + (ok ? "Desmarcar" : "Confirmar") + "</button>";
+  return [
+    { ok: fin, t: "Venta del mes completa", d: (fin ? "Cargados los " + PERIODO.diasHab + " días hábiles." : "Faltan " + (PERIODO.diasHab - PERIODO.diasTrab) + " días hábiles.") + " Último corte: " + PERIODO.corte + ".", a: fin ? "" : '<a class="lnk" href="#carga">Ir a la carga</a>' },
+    { ok: !pend.length, t: "Artículos categorizados", d: pend.length ? (pend.length === 1 ? "Queda 1 artículo sin categoría." : "Quedan " + pend.length + " artículos sin categoría.") : "Todos los artículos vendidos tienen categoría.", a: pend.length ? '<a class="lnk" href="#articulos">Categorizar</a>' : "" },
+    { ok: !!est.checks.cobranza, t: "Cobranza confirmada", d: "Saldo en cuenta corriente: " + lista(cob.map(p => p.nombre + " " + pct0(p.cobranza.saldoCtaCte))) + ". El tope es " + pct0(cob[0].cobranza.tope) + ".", a: bot("cobranza", est.checks.cobranza) },
+    { ok: !!est.checks.excepciones, t: "Excepciones revisadas", d: ex.length ? punto(ex.map(x => esc(nombreDe(x.persona)) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase()).join(". ")) : "No hay excepciones vigentes.", a: bot("excepciones", est.checks.excepciones) }
+  ];
+}
+function pintarCierre() {
+  const items = controles(), listos = items.filter(i => i.ok).length, todo = listos === items.length, mes = mesCorto();
+  $("z-crumb").textContent = PERIODO.mes + ", día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
+  $("z-cuenta").textContent = est.cerrado ? "Mes cerrado" : listos + " de " + items.length + " listos";
+  $("z-checks").innerHTML = items.map(i => '<li class="' + (i.ok ? "ok" : "") + '"><i class="ic" role="img" aria-label="' + (i.ok ? "Listo" : "Pendiente") + '"></i><div><b>' + i.t + "</b><span>" + i.d + "</span></div>" + (est.cerrado ? "" : i.a) + "</li>").join("");
+
+  const filas = PERSONAS.map(p => ({ p, r: liquidar(p, "cierre") })), total = filas.reduce((s, x) => s + x.r.total, 0), grupos = {};
+  filas.forEach(x => { const g = grupos[x.p.tipo] || (grupos[x.p.tipo] = { n: 0, t: 0 }); g.n++; g.t += x.r.total; });
+  $("h-z2").textContent = "Liquidación de " + mes;
+  $("z-sub").textContent = est.cerrado ? "Cerrada. Quedó guardada con sus datos y sus reglas." : completo() ? "Con la venta completa del mes" : "Proyectada al cierre: todavía faltan días por cargar";
+  $("z-grupos").innerHTML = Object.keys(grupos).map(g => '<li><span class="l">' + g + '</span><span class="m">' + pesos(grupos[g].t) + '</span><span class="d">' + grupos[g].n + " personas</span></li>").join("");
+  $("z-total").innerHTML = pesosHtml(total);
+  $("z-pie").textContent = est.cerrado ? "Para cambiar algo hay que reabrir el mes." : todo ? "Todo listo. Al cerrar, la liquidación queda fija y pasa al historial." : "Para cerrar tienen que estar listos los cuatro controles.";
+  const b = $("z-cerrar");
+  b.textContent = (est.cerrado ? "Reabrir " : "Cerrar ") + mes; b.dataset.a = est.cerrado ? "reabrir" : "cerrar";
+  b.disabled = !est.cerrado && !todo; b.className = !est.cerrado && todo ? "go" : "";
+
+  $("z-tit").textContent = completo() ? "Liquidación por persona" : "Liquidación proyectada por persona";
+  const m = (rot, v, extra) => '<div class="x r"><span class="m-lab2">' + rot + "</span>" + pesos0(v) + (extra ? "<small>" + extra + "</small>" : "") + "</div>";
+  const sum = k => filas.reduce((s, x) => s + x.r.partes[k], 0);
+  $("z-lista").innerHTML = filas.map(x => '<li class="lt"><div class="n"><b>' + x.p.nombre + "</b><span>" + (x.p.zona ? x.p.zona + ". " : "") + "Esquema " + x.r.esquema.nombre.toLowerCase() + "</span></div>" +
+    m("Básico", x.r.partes.basico) + m("Objetivo en kilos", x.r.partes.objetivo, pct2(x.r.cumpl)) + m("Comisiones", x.r.partes.comision) + m("Cobranza e incentivos", x.r.partes.extra) +
+    '<div class="tt r">' + pesos(x.r.total) + "</div></li>").join("") +
+    '<li class="lt tot"><div class="n">Total</div>' + m("Básico", sum("basico")) + m("Objetivo en kilos", sum("objetivo")) + m("Comisiones", sum("comision")) + m("Cobranza e incentivos", sum("extra")) + '<div class="tt r">' + pesos(total) + "</div></li>";
+
+  const hist = (est.cerrado ? [{ mes: PERIODO.mes, personas: PERSONAS.length, total, cerrado: "1/12" }] : []).concat(HISTORIAL);
+  $("z-hist").innerHTML = hist.map(h => "<li><b>" + h.mes + "</b><span>" + h.personas + " personas</span><span>" + pesos(h.total) + '</span><span class="st mid">Cerrado el ' + h.cerrado + "</span></li>").join("");
+}
+function csv() {
+  const n = x => x.toFixed(2).replace(".", ",");
+  const filas = [["Persona", "Grupo", "Esquema", "Cumplimiento en kilos %", "Básico", "Objetivo en kilos", "Comisiones", "Cobranza e incentivos", "Total"]];
+  PERSONAS.forEach(p => { const r = liquidar(p, "cierre"); filas.push([p.nombre, p.tipo, r.esquema.nombre, n(r.cumpl * 100), n(r.partes.basico), n(r.partes.objetivo), n(r.partes.comision), n(r.partes.extra), n(r.total)]); });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = "liquidacion-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ----- Navegación y acciones ----- */
+const VISTAS = { tablero: pintarTablero, avance: pintar, carga: pintarCarga, articulos: pintarArticulos, reglas: pintarReglas, cierre: pintarCierre };
 function ir() {
-  const v = (location.hash || "#avance").slice(1), ok = document.getElementById("v-" + v) ? v : "avance";
-  document.querySelectorAll(".view").forEach(s => { s.hidden = s.id !== "v-" + ok; });
-  document.querySelectorAll("#nav a").forEach(a => a.dataset.v === ok ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const v = (location.hash || "#tablero").slice(1);
+  actual = VISTAS[v] ? v : "tablero";
+  document.querySelectorAll(".view").forEach(s => { s.hidden = s.id !== "v-" + actual; });
+  document.querySelectorAll("#nav a").forEach(a => a.dataset.v === actual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("page").scrollTop = 0;
   menu(false);
-  if (ok === "avance") pintar();
+  VISTAS[actual]();
 }
 function menu(abrir) {
   $("side").classList.toggle("open", abrir); $("backdrop").classList.toggle("open", abrir);
   $("menu").setAttribute("aria-expanded", String(abrir));
 }
+/* Después de cualquier cambio en el ejemplo: se rearman los datos y se vuelve a pintar lo que está a la vista. */
+function cambio() { reconstruir(est); estado.cob = !!persona().cobertura; pintarFijo(); VISTAS[actual](); }
+
+const acciones = {
+  "ver-persona": b => { estado.persona = b.dataset.id; estado.cob = !!persona().cobertura; },
+  "archivo": b => { est.archivos[b.dataset.id] = !est.archivos[b.dataset.id]; pintarCarga(); },
+  "procesar": () => { est.carga = true; est.checks.cobranza = false; cambio(); },
+  "deshacer-carga": () => { est.carga = false; est.archivos = {}; est.checks.cobranza = false; ARTICULOS.filter(a => a.enCarga).forEach(a => { delete est.confirmados[a.id]; delete borr[a.id]; }); cambio(); },
+  "confirmar": b => { confirmar(b.dataset.id); cambio(); },
+  "confirmar-todos": () => { articulosPendientes(est).forEach(a => confirmar(a.id)); cambio(); },
+  "deshacer-art": b => { delete est.confirmados[b.dataset.id]; cambio(); },
+  "quitar-exc": b => { est.excepciones = est.excepciones.filter(x => x.id !== b.dataset.id); est.checks.excepciones = false; cambio(); },
+  "reset-reglas": () => { ponerReglas(ESQUEMAS_INI); est.pesos = {}; est.objetivos = {}; cambio(); },
+  "check": b => { est.checks[b.dataset.id] = !est.checks[b.dataset.id]; pintarCierre(); },
+  "cerrar": () => { if (controles().every(i => i.ok)) { est.cerrado = true; cambio(); } },
+  "reabrir": () => { est.cerrado = false; cambio(); },
+  "csv": csv,
+  "pdf": () => window.print(),
+  "reiniciar": () => { est = estadoInicial(); borr = {}; ponerReglas(ESQUEMAS_INI); Object.assign(estado, INICIO); $("x-msg").textContent = ""; cambio(); }
+};
+const LIBRES = ["ver-persona", "reabrir", "csv", "pdf", "reiniciar"];   // lo que se puede hacer con el mes cerrado
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]");
+  if (!b || b.disabled) return;
+  if (est.cerrado && !LIBRES.includes(b.dataset.a)) return;
+  if (acciones[b.dataset.a]) acciones[b.dataset.a](b);
+});
+document.addEventListener("change", ev => {
+  const t = ev.target, d = t.dataset;
+  if (d.borr) {
+    const a = ARTICULOS.find(x => x.id === d.id);
+    borrador(a)[d.borr] = d.borr === "kgUnidad" ? (parseFloat(t.value) > 0 ? parseFloat(t.value) : a.kgUnidad) : t.value;
+    return;
+  }
+  if (!(d.regla || d.tasa || d.peso || d.obj) || est.cerrado) return;
+  const e = ESQUEMAS[estado.esq], v = parseFloat(String(t.value).replace(",", "."));
+  if (d.regla === "usaCobertura") e.usaCobertura = t.checked;
+  else if (!(v >= 0)) return pintarReglas();
+  else if (d.regla) e[d.regla] = d.regla === "topeCategoria" ? v : v / 100;
+  else if (d.tasa) e.comisiones.find(c => c.id === d.tasa).tasa = v / 100;
+  else if (d.peso) (est.pesos[estado.esq] = est.pesos[estado.esq] || {})[d.peso] = v / 100;
+  else { const i = d.obj.indexOf("|"); const id = d.obj.slice(0, i); (est.objetivos[id] = est.objetivos[id] || {})[d.obj.slice(i + 1)] = v; }
+  reconstruir(est); estado.cob = !!persona().cobertura; pintarFijo(); pintarReglas(true);
+});
 
 $("persona").addEventListener("change", e => { estado.persona = e.target.value; estado.cob = !!persona().cobertura; pintar(); });
-document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { estado.modo = b.dataset.modo; pintar(); }));
+document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { estado.modo = b.dataset.modo; VISTAS[actual](); }));
 document.querySelectorAll("[data-orden]").forEach(b => b.addEventListener("click", () => { estado.orden = b.dataset.orden; pintar(); }));
+document.querySelectorAll("[data-torden]").forEach(b => b.addEventListener("click", () => { estado.torden = b.dataset.torden; pintarTablero(); }));
+document.querySelectorAll("[data-esq]").forEach(b => b.addEventListener("click", () => { estado.esq = b.dataset.esq; pintarReglas(); }));
 $("cobertura").addEventListener("change", e => { estado.cob = e.target.checked; pintar(); });
 $("menu").addEventListener("click", () => menu(!$("side").classList.contains("open")));
 $("backdrop").addEventListener("click", () => menu(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+$("e-form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (est.cerrado) return;
+  const p = PERSONAS.find(x => x.id === $("x-persona").value), tipo = $("x-tipo").value, motivo = $("x-motivo").value.trim(), aprobo = $("x-aprobo").value.trim();
+  const msg = t => { $("x-msg").textContent = t; };
+  if (!motivo || !aprobo) return msg("Falta el motivo o quién lo aprobó. Sin eso la excepción no se registra.");
+  if (tipo === "sin-cobertura" && !ESQUEMAS[p.esquema].usaCobertura) return msg("El esquema de " + p.nombre + " no pondera por cobertura: esa excepción no cambiaría nada.");
+  if (est.excepciones.some(x => x.persona === p.id && x.tipo === tipo)) return msg(p.nombre + " ya tiene esa excepción.");
+  est.excepciones.push({ id: "x" + Date.now(), persona: p.id, tipo, motivo, aprobo, fecha: fechaCorte().split(" ").pop() });
+  est.checks.excepciones = false;
+  $("x-motivo").value = ""; $("x-aprobo").value = "";
+  msg("Excepción registrada. Ya se aplica en la liquidación de " + p.nombre + ".");
+  cambio();
+});
 $("abrir-msg").addEventListener("click", () => {
   const p = persona();
   $("m-para").textContent = "Así le llegaría por WhatsApp " + p.para + ". En el sistema real sale solo, los lunes y jueves a las 8.";

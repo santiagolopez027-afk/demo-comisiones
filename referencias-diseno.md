@@ -41,13 +41,24 @@ Qué se hizo distinto, por el tema:
 | Pieza | Fuente |
 |---|---|
 | Estructura del panel (barra lateral, cajón, encabezado) | 21st.dev «Dashboard Shell», rehecha a mano en HTML y CSS |
-| Interruptor de cobertura, selector segmentado, diálogo | Hechos a mano |
+| Interruptor de cobertura, selector segmentado, diálogo, tablas, lista de control, campos | Hechos a mano |
 | Íconos del menú | Trazos propios, mismo grosor |
 | Logos | Kit de `piezas-potenta` |
 | Tipografías | Gotham Ultra y Cera Pro, del kit de Potenta AI (licencias de la marca). Variante libre: Metropolis y Outfit, de `@fontsource` (`fonts/LICENCIAS.md`) |
 
 Animación: una sola, las barras crecen al cargar o al cambiar de persona. Respeta `prefers-reduced-motion`.
 
+## Las otras cinco pantallas (v2)
+
+Mismo sistema que la primera: tarjetas blancas con líneas finas y un solo bloque fuerte por pantalla, el azul de marca, que siempre lleva la plata (total del tablero, efecto de un cambio de regla, total a liquidar).
+
+- Cada pantalla resuelve una tarea y tiene un solo botón principal: procesar la carga, confirmar las sugerencias, cerrar el mes. En el tablero la acción es abrir una persona.
+- El tablero arranca por la tabla de personas y no por una fila de indicadores. Los totales van al pie de la tabla.
+- En celular las tablas pasan a filas apiladas con su rótulo; no se achica la letra.
+- La numeración 1, 2, 3 se usa solo en la carga, que es una secuencia de verdad.
+- Estados con la paleta de la marca: turquesa para lo que está bien, azul tinta para lo que pide atención.
+- Sin animaciones nuevas: siguen creciendo solo las barras.
+
 ## Datos
 
-Personas y empresa de ejemplo. Las reglas de cada esquema están en `src/engine.js`. «Sucursal Centro» y «Tomás Ruiz» son los dos casos de referencia del control (`qa/test_engine.js`); el resto son variaciones.
+Todo inventado: personas, zonas, sucursales, kilos, clientes e importes. Los nombres se eligieron comprobando que no coincidieran con nadie. Las reglas de cada esquema están en `src/engine.js` y el control, en `qa/test_engine.js`.
