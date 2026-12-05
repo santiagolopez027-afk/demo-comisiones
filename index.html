@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Prototipo navegable del panel de comisiones. Datos de ejemplo. Potenta AI.">
+<link rel="icon" href="img/iso-turq.png">
+<title>Panel de comisiones</title>
+<style>
+/* Plan: barra lateral en el azul de marca, lienzo claro y líneas finas; un solo bloque fuerte (la liquidación) y el resto callado. */
+@font-face{font-family:"Outfit";src:url(fonts/outfit-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Outfit";src:url(fonts/outfit-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Outfit";src:url(fonts/outfit-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Metropolis";src:url(fonts/metropolis-900.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--deep:#0B3AA8;--blue:#1357F9;--turq:#08EAA5;--ink:#0A1B45;--muted:#56648A;--paper:#F3F6FB;--card:#fff;--line:#DCE4F2;--track:#E4EAF6;
+  --display:"Metropolis","Arial Black","Segoe UI Black",sans-serif;--body:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 14px/1.45 var(--body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.side :focus-visible,.liq :focus-visible,.topbar :focus-visible{outline-color:var(--turq)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}
+.side{background:var(--deep);color:#fff;display:flex;flex-direction:column;padding:22px 14px 18px;overflow-y:auto}
+.side-brand{padding:0 8px}
+.side-brand img{display:block;width:142px;height:auto}
+.side-prod{margin:22px 8px 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.side-prod b{display:block;font-size:16px;font-weight:700}
+.side-prod span{display:block;font-weight:300;font-size:13px;color:rgba(255,255,255,.72)}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.nav a{position:relative;display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:9px;color:rgba(255,255,255,.8);text-decoration:none;font-size:14px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff;font-weight:700}
+.nav a[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:9px;width:4px;height:20px;border-radius:0 4px 4px 0;background:var(--turq)}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav .n{margin-left:auto;background:var(--turq);color:var(--deep);font-weight:700;font-size:12px;border-radius:999px;padding:1px 7px}
+.side-foot{margin-top:auto;padding:14px 10px 2px;border-top:1px solid rgba(255,255,255,.16);font-size:13px}
+.side-foot b{display:block;font-size:14px}
+.side-foot .mes{height:6px;border-radius:999px;background:rgba(255,255,255,.2);margin:9px 0 8px;overflow:hidden}
+.side-foot .mes i{display:block;height:100%;background:var(--turq);border-radius:999px}
+.side-foot span{display:block;font-weight:300;color:rgba(255,255,255,.75)}
+.main{display:flex;flex-direction:column;min-width:0;height:100%}
+.topbar{display:none;align-items:center;gap:10px;height:54px;padding:0 14px;background:var(--deep);color:#fff;flex:none}
+.topbar button{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.12);cursor:pointer}
+.topbar svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.topbar img{height:24px;width:auto}
+.topbar b{font-size:15px}
+.page{flex:1;min-height:0;overflow-y:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 28px 56px;display:flex;flex-direction:column;gap:20px}
+.backdrop{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .topbar{display:flex}
+  .side{position:fixed;inset:0 auto 0 0;width:264px;z-index:30;transform:translateX(-100%);transition:transform .22s ease}
+  .side.open{transform:none}
+  .backdrop.open{display:block;position:fixed;inset:0;z-index:20;background:rgba(10,27,69,.45)}
+  .wrap{padding:18px 16px 44px;gap:16px}
+}
+</style>
+<div class="app">
+  <aside class="side" id="side" aria-label="Navegación">
+    <div class="side-brand"><img src="img/potenta-ai-blanco.png" alt="Potenta AI" width="440" height="111"></div>
+    <div class="side-prod"><b>Comisiones</b><span>Distribuidora de ejemplo</span></div>
+    <nav class="nav" id="nav">
+      <a href="#tablero" data-v="tablero"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>Tablero del mes</a>
+      <a href="#avance" data-v="avance"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Avance por persona</a>
+      <a href="#carga" data-v="carga"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Carga de ventas</a>
+      <a href="#articulos" data-v="articulos"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6a1.5 1.5 0 0 1 1 .4l6.5 6.5a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L3.9 13.6a1.5 1.5 0 0 1-.4-1z"/><circle cx="8" cy="8" r="1.2"/></svg>Artículos nuevos<span class="n">7</span></a>
+      <a href="#reglas" data-v="reglas"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Objetivos y reglas</a>
+      <a href="#cierre" data-v="cierre"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Cierre del mes</a>
+    </nav>
+    <div class="side-foot">
+      <b id="f-mes"></b>
+      <div class="mes"><i id="f-bar"></i></div>
+      <span id="f-dia"></span>
+      <span id="f-corte"></span>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" id="menu" aria-label="Abrir el menú" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <img src="img/iso-turq.png" alt="" width="120" height="159">
+      <b>Comisiones</b>
+    </header>
+    <main class="page" id="page">
+
+<!-- ===================== Avance por persona ===================== -->
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px}
+.head-id{min-width:0}
+.crumb{color:var(--muted);font-size:13px}
+.head h1,.soon h1{font:900 30px/1.02 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin-top:6px;text-wrap:balance}
+.head p{font-weight:300;font-size:16px;color:var(--muted);margin-top:8px;max-width:60ch}
+.ctrl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.field label,.field .lab{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.field select{appearance:none;height:40px;min-width:220px;padding:0 38px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1B45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 10px center/18px;font-weight:700;cursor:pointer}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card);height:40px}
+.seg button{border:0;background:none;border-radius:7px;padding:0 13px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.ejemplo{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px dashed #9AA8C7;border-radius:999px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.band{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:20px;align-items:stretch}
+@media (max-width:1120px){.band{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.head h1,.soon h1{font-size:25px}.field select{min-width:0;width:100%}.ctrl,.field{width:100%}.seg{width:100%}.seg button{flex:1;padding:0 6px}}
+</style>
+<section class="view" id="v-avance">
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="a-crumb"></div>
+        <h1 id="a-nombre"></h1>
+        <p id="a-desc"></p>
+      </div>
+      <div class="ctrl">
+        <div class="field">
+          <label for="persona">Persona</label>
+          <select id="persona"></select>
+        </div>
+        <div class="field">
+          <span class="lab" id="lab-modo">Cálculo</span>
+          <div class="seg" role="group" aria-labelledby="lab-modo">
+            <button type="button" data-modo="hoy" aria-pressed="false">A la fecha</button>
+            <button type="button" data-modo="cierre" aria-pressed="true">Cierre proyectado</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<style>
+.cumpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.cumpl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cumpl h2,.push h2,.cats h2{font-size:16px;font-weight:700}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-top:20px}
+.big b{font:900 72px/.95 var(--display);letter-spacing:-.02em}
+.big span{font-weight:300;font-size:17px;color:var(--muted)}
+.otro{margin-top:8px;font-size:14.5px}
+.otro b{font-weight:700}
+.track{position:relative;height:20px;border-radius:999px;background:var(--track);margin-top:26px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:999px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.track .t-cierre{background:repeating-linear-gradient(115deg,rgba(19,87,249,.42) 0 6px,rgba(19,87,249,.2) 6px 12px)}
+.track .t-hoy{background:var(--blue)}
+.track u{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--ink);left:83.333%;text-decoration:none}
+.track u::before{content:"Objetivo 100 %";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:3px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.scale{position:relative;height:22px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}
+.scale span:last-child{transform:translateX(-100%)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:6px}
+.leyenda i{display:inline-block;width:14px;height:8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.leyenda .l-hoy{background:var(--blue)}
+.leyenda .l-cierre{background:repeating-linear-gradient(115deg,rgba(19,87,249,.5) 0 4px,rgba(19,87,249,.22) 4px 8px)}
+.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.datos div{padding:16px 0}
+.datos div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.datos div:nth-child(n+3){border-top:1px solid var(--line);padding-bottom:0}
+.datos span{display:block;font-size:13px;color:var(--muted)}
+.datos b{display:block;font-size:20px;font-weight:700;margin-top:2px}
+.vta-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.vta-top span{font-size:13px;color:var(--muted)}
+.vta-top b{font-size:16px;font-weight:700;margin-right:8px}
+.vta .bar{height:8px;margin-top:9px;flex:none}
+.vta .bar i{background:var(--ink)}
+.cob{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:var(--paper)}
+.cob-txt{min-width:0;flex:1}
+.cob-txt b{display:block;font-weight:700}
+.cob-txt span{display:block;font-size:13px;color:var(--muted)}
+.sw{position:relative;flex:none;width:46px;height:26px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:#B9C4DC;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+i{background:var(--blue)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:900px){.cumpl{padding:20px 18px;gap:20px}.big b{font-size:48px}.track{height:16px}.datos div{padding:12px 0}.datos div:nth-child(even){padding-left:14px}.datos b{font-size:16px}}
+</style>
+    <div class="band">
+      <article class="cumpl" aria-labelledby="h-cumpl">
+        <div>
+          <div class="cumpl-top"><h2 id="h-cumpl">Cumplimiento del objetivo en kilos</h2><span class="ejemplo">Datos de ejemplo</span></div>
+          <div class="big"><b id="c-pct"></b><span id="c-cap"></span></div>
+          <p class="otro" id="c-otro"></p>
+        </div>
+        <div>
+          <div class="track" id="c-track" role="img"><i class="t-cierre" id="c-tcierre" style="width:0"></i><i class="t-hoy" id="c-thoy" style="width:0"></i><u></u></div>
+          <div class="scale" aria-hidden="true"><span style="left:0">0 %</span><span style="left:41.667%">50 %</span><span style="left:100%">Tope 120 %</span></div>
+          <div class="leyenda" aria-hidden="true"><span><i class="l-hoy"></i>Vendido a la fecha</span><span><i class="l-cierre"></i>Proyección al cierre</span></div>
+        </div>
+        <div class="datos">
+          <div><span>Cada punto de cumplimiento vale</span><b id="c-punto"></b></div>
+          <div><span>Base de cálculo (recibo por 1,3)</span><b id="c-base"></b></div>
+          <div><span>Categorías que llegan al objetivo</span><b id="c-llegan"></b></div>
+          <div><span>Categorías sin ventas en el mes</span><b id="c-sinventa"></b></div>
+        </div>
+        <div class="vta">
+          <div class="vta-top"><span>Venta del mes en pesos</span><div><b id="c-vta"></b><span id="c-vtasub"></span></div></div>
+          <div class="bar" id="c-vtabar" role="img"><i id="c-vtai" style="width:0"></i><u style="left:100%"></u></div>
+        </div>
+        <div class="cob" id="c-cob" hidden>
+          <div class="cob-txt"><b>Ponderar por cobertura de clientes</b><span id="c-cobtxt"></span></div>
+          <label class="sw"><input type="checkbox" id="cobertura" aria-label="Ponderar por cobertura de clientes"><i></i></label>
+        </div>
+      </article>
+
+<style>
+.liq{position:relative;overflow:hidden;border-radius:16px;padding:24px 24px 20px;color:#fff;background:radial-gradient(120% 70% at 108% 108%,#1357F9 0%,rgba(19,87,249,0) 62%),var(--deep);display:flex;flex-direction:column;min-width:0}
+.liq::after{content:"";position:absolute;right:-74px;bottom:-40px;width:250px;height:330px;background:url(img/iso-blanco.png) no-repeat center/contain;opacity:.07;pointer-events:none}
+.liq>*{position:relative;z-index:1}
+.liq h2{font-size:16px;font-weight:700}
+.liq-sub{font-weight:300;font-size:14px;color:rgba(255,255,255,.75);margin-top:2px}
+.lineas{margin-top:10px}
+.lineas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.lineas .l{font-size:14.5px}
+.lineas .m{font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
+.lineas .d{grid-column:1/-1;font-weight:300;font-size:13px;color:rgba(255,255,255,.7)}
+.lineas .clave .m{color:var(--turq)}
+.lineas .no .m{font-weight:400;color:rgba(255,255,255,.55)}
+.lineas .tag{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11.5px;font-weight:400;vertical-align:1px}
+.lineas .tag.si{background:var(--turq);color:var(--deep);font-weight:700}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-top:auto;padding-top:16px}
+.total span{font-size:15px}
+.total b{font:900 34px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.total b small{font-size:.55em}
+.liq-pie{font-weight:300;font-size:13px;color:rgba(255,255,255,.72);margin-top:8px}
+.liq button{margin-top:18px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer}
+.liq button:hover{background:rgba(255,255,255,.18)}
+@media (max-width:900px){.liq{padding:20px 18px}.total b{font-size:29px}}
+</style>
+      <aside class="liq" aria-labelledby="h-liq">
+        <h2 id="h-liq">Liquidación</h2>
+        <div class="liq-sub" id="l-sub"></div>
+        <ul class="lineas" id="l-lineas"></ul>
+        <div class="total"><span>Total a cobrar</span><b id="l-total"></b></div>
+        <p class="liq-pie">Importe antes de los descuentos de ley.</p>
+        <button type="button" id="abrir-msg">Ver el mensaje de avance</button>
+      </aside>
+    </div>
+
+<style>
+.push{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px 6px}
+.push-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.push-head span{font-size:13px;color:var(--muted)}
+.push ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+.push li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding:16px 20px 18px 0}
+.push li+li{padding-left:20px;border-left:1px solid var(--line)}
+.push .rk{font:900 30px/1 var(--display);color:var(--blue)}
+.push h3{font-size:16px;font-weight:700}
+.push .gana{margin-top:4px;font-size:14.5px}
+.push .gana b{font-weight:700;color:var(--blue)}
+.push .det{margin-top:2px;font-size:13px;color:var(--muted)}
+.push .vacio{grid-column:1/-1;padding:14px 0 18px;color:var(--muted)}
+@media (max-width:900px){.push{padding:18px 18px 2px}.push ol{grid-template-columns:minmax(0,1fr)}.push li{padding:14px 0}.push li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+    <section class="push" aria-labelledby="h-push">
+      <div class="push-head"><h2 id="h-push">Lo que más suma de acá al cierre</h2><span id="p-sub"></span></div>
+      <ol id="p-lista"></ol>
+    </section>
+
+<style>
+.cats{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px 10px;min-width:0}
+.cats-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.cats-head .seg{height:36px}
+.cats-head .seg button{padding:0 11px;font-size:13.5px}
+.ch,.cat{display:grid;grid-template-columns:minmax(150px,1.25fr) minmax(170px,2fr) 150px 96px 96px;gap:0 18px;align-items:center}
+.cats.con-cob .ch,.cats.con-cob .cat{grid-template-columns:minmax(150px,1.25fr) minmax(150px,1.8fr) 150px 96px 104px 96px}
+.cats:not(.con-cob) .c-cob{display:none}
+.ch{margin-top:14px;padding:0 0 9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.ch .r,.cat .r{text-align:right}
+.cat{padding:11px 0;border-bottom:1px solid #EDF1F8;font-size:14px}
+.cat:last-child{border-bottom:0}
+.c-nom b{display:block;font-weight:700}
+.c-nom span{display:block;font-size:12.5px;color:var(--muted)}
+.c-bar{display:flex;align-items:center;gap:10px;min-width:0}
+.bar{position:relative;flex:1;height:10px;border-radius:999px;background:var(--track);min-width:0}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:999px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bar .b-cierre{background:repeating-linear-gradient(115deg,rgba(19,87,249,.42) 0 5px,rgba(19,87,249,.2) 5px 10px)}
+.bar .b-hoy{background:var(--blue)}
+.bar u{position:absolute;left:66.667%;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.vta .bar u{display:none}
+.cat.llego .b-hoy{background:var(--turq)}
+.cat.llego .b-cierre{background:repeating-linear-gradient(115deg,rgba(8,234,165,.75) 0 5px,rgba(8,234,165,.4) 5px 10px)}
+.c-bar .pc{flex:none;width:46px;text-align:right;font-weight:700}
+.c-kg b{font-weight:700}
+.c-kg span,.c-pts span,.c-cob span{color:var(--muted)}
+.c-pts b{font-weight:700}
+.cat.sinpeso{color:var(--muted)}
+.cat.sinpeso .c-nom b{font-weight:400}
+.m-lab{display:none}
+.cats-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:14px 0 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.cats-pie b{color:var(--ink);font-weight:700}
+@media (max-width:900px){
+  .cats{padding:18px 18px 6px}
+  .ch{display:none}
+  .cat,.cats.con-cob .cat{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:13px 0}
+  .c-nom{grid-column:1}.c-pts{grid-column:2;grid-row:1;align-self:start}
+  .c-bar{grid-column:1/-1}
+  .c-kg{grid-column:1/-1;font-size:13.5px}
+  .c-proy{grid-column:1;text-align:left!important;font-size:13px;margin-top:-3px}
+  .c-cob{grid-column:2;font-size:13px;margin-top:-3px;white-space:nowrap}
+  .m-lab{display:inline;color:var(--muted)}
+  .cat:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+}
+</style>
+    <section class="cats" id="cats" aria-labelledby="h-cats">
+      <div class="cats-head">
+        <h2 id="h-cats">Avance por categoría</h2>
+        <div class="seg" role="group" aria-label="Orden de las categorías">
+          <button type="button" data-orden="peso" aria-pressed="true">Por peso</button>
+          <button type="button" data-orden="falta" aria-pressed="false">Lo que suma</button>
+          <button type="button" data-orden="az" aria-pressed="false">A a Z</button>
+        </div>
+      </div>
+      <div class="ch" aria-hidden="true"><span>Categoría</span><span>Avance sobre el objetivo</span><span>Vendido</span><span class="r">Proyección</span><span class="r c-cob">Clientes</span><span class="r">Puntos</span></div>
+      <ul id="k-lista"></ul>
+      <div class="cats-pie"><span id="k-nota"></span><span id="k-total"></span></div>
+    </section>
+  </div>
+</section>
+
+<!-- ===================== Pantallas en armado ===================== -->
+<style>
+.soon .wrap{max-width:820px}
+.soon .tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700}
+.soon .lead{font-weight:300;font-size:18px;color:var(--muted);max-width:62ch;margin-top:10px}
+.soon ul{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 24px}
+.soon li{padding:16px 0;border-bottom:1px solid #EDF1F8}
+.soon li:last-child{border-bottom:0}
+.soon li b{display:block;font-size:15.5px;font-weight:700}
+.soon li span{display:block;color:var(--muted);margin-top:2px;max-width:70ch}
+.soon a{color:var(--blue);font-weight:700}
+</style>
+<section class="view soon" id="v-tablero" hidden><div class="wrap">
+  <div><span class="tag">En armado</span><h1>Tablero del mes</h1><p class="lead">Todas las personas que se liquidan, en una sola tabla, para ver de un vistazo quién viene bien y quién necesita atención.</p></div>
+  <ul>
+    <li><b>Una fila por sucursal, preventista y corredor</b><span>Cumplimiento a la fecha, proyección al cierre y total a cobrar, con acceso al detalle de cada uno.</span></li>
+    <li><b>Totales del mes</b><span>Venta neta, kilos y el costo total de comisiones proyectado.</span></li>
+    <li><b>Avisos</b><span>Artículos sin categoría, objetivos sin cargar y envíos pendientes.</span></li>
+  </ul>
+  <p><a href="#avance">Ir al avance por persona</a></p>
+</div></section>
+<section class="view soon" id="v-carga" hidden><div class="wrap">
+  <div><span class="tag">En armado</span><h1>Carga de ventas</h1><p class="lead">Se sube el mismo Excel que hoy se exporta de Flexxus y el panel hace el resto. En una segunda etapa la venta entra sola por la conexión con Flexxus.</p></div>
+  <ul>
+    <li><b>Subir el archivo de cada sistema</b><span>El panel reconoce las columnas, descarta los remitos duplicados y suma las notas de crédito.</span></li>
+    <li><b>Control antes de procesar</b><span>Cantidad de líneas, período, vendedores encontrados y artículos nuevos.</span></li>
+    <li><b>Un solo paso</b><span>Al procesar se actualizan kilos, cobertura, avance y liquidación de todas las personas.</span></li>
+  </ul>
+  <p><a href="#avance">Ir al avance por persona</a></p>
+</div></section>
+<section class="view soon" id="v-articulos" hidden><div class="wrap">
+  <div><span class="tag">En armado</span><h1>Artículos nuevos</h1><p class="lead">Los artículos nuevos dejan de aparecer como error en la planilla: el panel los lista y propone dónde van.</p></div>
+  <ul>
+    <li><b>Lista de artículos nuevos</b><span>Con la categoría sugerida para panadería y para fiambres, y los kilos por unidad.</span></li>
+    <li><b>Aceptar o corregir</b><span>Se confirma una vez y queda guardado para todos los meses.</span></li>
+    <li><b>Dos categorizaciones</b><span>El mismo producto puede tener una categoría para las sucursales y otra para preventa.</span></li>
+  </ul>
+  <p><a href="#avance">Ir al avance por persona</a></p>
+</div></section>
+<section class="view soon" id="v-reglas" hidden><div class="wrap">
+  <div><span class="tag">En armado</span><h1>Objetivos y reglas</h1><p class="lead">Todo lo que hoy vive en fórmulas pasa a tablas que se editan sin tocar el cálculo.</p></div>
+  <ul>
+    <li><b>Objetivos del mes</b><span>Kilos por categoría y por persona, cobertura de clientes y objetivo en pesos.</span></li>
+    <li><b>Esquemas</b><span>Básico, parte variable, peso de cada categoría, topes y porcentajes de comisión por grupo de categorías.</span></li>
+    <li><b>Excepciones con registro</b><span>Cuando se decide pagar distinto a la regla, queda anotado quién lo aprobó y por qué.</span></li>
+  </ul>
+  <p><a href="#avance">Ir al avance por persona</a></p>
+</div></section>
+<section class="view soon" id="v-cierre" hidden><div class="wrap">
+  <div><span class="tag">En armado</span><h1>Cierre del mes</h1><p class="lead">El paso de avance a liquidación definitiva, con control y sin copiar a mano.</p></div>
+  <ul>
+    <li><b>Lista de control</b><span>Venta completa cargada, artículos categorizados, cobranza e incentivos confirmados.</span></li>
+    <li><b>Liquidación final</b><span>Una tabla con el detalle por persona, lista para pasar a sueldos en Excel o PDF.</span></li>
+    <li><b>Historial</b><span>Cada mes cerrado queda guardado con los datos y las reglas que se usaron.</span></li>
+  </ul>
+  <p><a href="#avance">Ir al avance por persona</a></p>
+</div></section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== Mensaje de avance ===================== -->
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));color:var(--ink);font:400 14px/1.45 var(--body);box-shadow:0 24px 60px rgba(3,20,70,.3)}
+dialog::backdrop{background:rgba(10,27,69,.5)}
+.dlg{padding:22px 22px 20px}
+.dlg h2{font-size:17px;font-weight:700}
+.dlg p{color:var(--muted);margin-top:4px}
+.burbuja{margin-top:14px;padding:14px 16px;border-radius:12px;background:#E9F8EF;white-space:pre-wrap;font-size:14px;max-height:46vh;overflow:auto}
+.dlg-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dlg-b button{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.dlg-b .pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.dlg-b span{align-self:center;color:var(--muted);font-size:13px}
+</style>
+<dialog id="msg" aria-labelledby="h-msg">
+  <div class="dlg">
+    <h2 id="h-msg">Mensaje de avance</h2>
+    <p id="m-para"></p>
+    <div class="burbuja" id="m-texto"></div>
+    <div class="dlg-b">
+      <button type="button" class="pri" id="m-copiar">Copiar mensaje</button>
+      <button type="button" id="m-cerrar">Cerrar</button>
+      <span id="m-estado" role="status"></span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ===== Datos de ejemplo y motor de cálculo =====
+   Personas y empresa de ejemplo. Las reglas de cada esquema están en ESQUEMAS y se cambian ahí. */
+
+const PERIODO = { mes: "Noviembre 2026", diasTrab: 22, diasHab: 25, corte: "jueves 26/11 a las 12:55" };
+
+const ESQUEMAS = {
+  sucursal: {
+    nombre: "Sucursal",
+    mide: "Kilos por categoría de panadería",
+    basico: 0.17, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: false,
+    comisiones: [
+      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 },
+      { id: "fiambres", label: "Comisión 1 % sobre fiambres", tasa: 0.01 }
+    ]
+  },
+  preventa: {
+    nombre: "Preventa de fiambres",
+    mide: "Kilos por categoría de fiambres y cobertura de clientes",
+    basico: 0.20, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: true,
+    comisiones: [
+      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 }
+    ]
+  },
+  corredor: {
+    nombre: "Corredor de zona",
+    mide: "Kilos por categoría de panadería y cobertura de clientes",
+    basico: 0.20, variable: 0.80, topeCategoria: 2, topeTotal: 1.2, usaCobertura: true,
+    comisiones: [
+      { id: "g1", label: "Comisión 1 % sobre venta", tasa: 0.01 },
+      { id: "g2", label: "Comisión 2 % sobre venta", tasa: 0.02 }
+    ]
+  }
+};
+
+/* categoría: [nombre, objetivo kg, vendido kg, peso %, clientes objetivo, clientes que compraron] */
+const PANADERIA_SUC = [
+  ["Aditivos", 250, 111, 10], ["Azúcares y sales", 1635, 323.25, 2], ["Cereales y almidón", 130, 65, 3],
+  ["Chocolates y cacao", 198, 95.3, 3], ["Cremas", 400, 255, 3], ["Descartables", 200, 67, 2],
+  ["Dulces y mermeladas", 150, 34.23, 3], ["Emulsionantes y conservantes", 36, 36, 1],
+  ["Esencias y colorantes", 55, 28.77, 2], ["Especias y semillas", 50, 35.4, 1], ["Frutas", 130, 53.4, 1],
+  ["Grasas", 200, 103, 8], ["Harinas de trigo", 5000, 453, 8], ["Jalea", 80, 10, 3], ["Levadura", 450, 79.1, 12],
+  ["Maquinarias", 1, 0, 0], ["Margarinas especiales", 720, 40.27, 8], ["Margarinas hojaldre", 700, 0, 5],
+  ["Margarinas masas", 50, 0, 5], ["Otros", 30, 0, 1], ["Polvo para hornear", 19, 11.4, 1],
+  ["Premezclas", 220, 79, 5], ["Repostería", 35, 5.35, 4], ["Ropa y utensilios", 49, 62, 5],
+  ["Salsas", 115, 60, 2], ["Salvado", 380, 28, 2]
+];
+
+const FIAMBRES_PREV = [
+  ["Cremas", 200, 167.28, 4, 25, 17], ["Crudos", 15, 0, 4, 15, 0], ["Fiambres", 20, 0, 0, 17, 0],
+  ["Encurtidos", 200, 0, 4, 6, 0], ["Jamones", 155, 55.07, 4, 12, 5], ["Levaduras", 130, 85.55, 4, 26, 25],
+  ["Manteca y margarinas", 400, 107, 4, 37, 23], ["Mortadelas", 300, 87.7, 7, 26, 8], ["Otros", 3100, 82, 4, 17, 4],
+  ["Paletas", 150, 30.2, 8, 26, 2], ["Quesos blandos", 1900, 1048.68, 20, 48, 37], ["Quesos duros", 190, 90.45, 5, 10, 11],
+  ["Quesos semiduros", 2700, 682.22, 10, 48, 22], ["Salames", 99, 32.06, 10, 32, 9], ["Salchichas", 300, 237.6, 5, 16, 21],
+  ["Untables", 700, 467, 7, 34, 16]
+];
+
+const PANADERIA_CORR = [
+  ["Aditivos", 1300, 609.4, 10, 20, 8], ["Azúcares y sales", 5500, 3682.8, 2, 30, 14], ["Cereales y almidón", 500, 277.2, 3, 0, 0],
+  ["Chocolates y cacao", 480, 411.4, 3, 20, 9], ["Cremas", 212, 99, 3, 13, 7], ["Descartables", 100, 4.4, 2, 0, 0],
+  ["Dulces y mermeladas", 800, 418, 3, 30, 8], ["Emulsionantes y conservantes", 100, 90.2, 1, 0, 0],
+  ["Esencias y colorantes", 300, 110, 2, 22, 9], ["Especias y semillas", 94, 59.4, 1, 12, 8], ["Frutas", 835, 170.1, 1, 0, 0],
+  ["Grasas y aceites", 5500, 7524, 8, 19, 14], ["Harinas de trigo", 5000, 393.8, 8, 19, 3], ["Jalea", 580, 495, 3, 26, 9],
+  ["Levadura", 3200, 1963.5, 12, 46, 25], ["Maquinarias", 1, 0, 0, 0, 0], ["Margarinas especiales", 4300, 3718, 8, 40, 15],
+  ["Margarinas hojaldre", 1800, 660, 5, 24, 9], ["Margarinas masas", 1100, 132, 5, 8, 2], ["Otros", 50, 22, 1, 0, 0],
+  ["Polvo para hornear", 70, 22, 1, 13, 4], ["Premezclas", 1500, 1137.4, 5, 13, 12], ["Repostería", 73, 6.6, 4, 0, 0],
+  ["Ropa y utensilios", 80, 79.2, 5, 0, 0], ["Salsas", 250, 132, 2, 7, 5], ["Salvado", 600, 266.2, 2, 21, 7]
+];
+
+function aCategorias(filas) {
+  return filas.map(f => ({ nombre: f[0], obj: f[1], vol: f[2], peso: f[3] / 100, cliObj: f[4] || 0, cliAct: f[5] || 0 }));
+}
+
+/* Variación determinística para tener más de una persona por esquema en el ejemplo */
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function variar(filas, seed, piso, rango) {
+  const r = rng(seed);
+  return filas.map(f => {
+    const k = piso + r() * rango, g = f.slice();
+    g[2] = Math.round(f[1] * Math.min(1.6, (f[2] / f[1] || 0.05 * r()) * k) * 10) / 10;
+    if (f[4]) g[5] = Math.max(0, Math.min(f[4] + 4, Math.round(f[5] * (0.8 + r() * 0.7))));
+    return g;
+  });
+}
+
+const PERSONAS = [
+  { id: "suc-centro", nombre: "Sucursal Centro", tipo: "Sucursales", esquema: "sucursal", recibo: 1251930,
+    cats: aCategorias(PANADERIA_SUC), ventas: { g1: 4070804.70, g2: 3980035.98, fiambres: 10388788.73 }, objetivoVentas: 32369640.60,
+    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "al encargado de la sucursal" },
+  { id: "suc-norte", nombre: "Sucursal Norte", tipo: "Sucursales", esquema: "sucursal", recibo: 1251930,
+    cats: aCategorias(variar(PANADERIA_SUC, 11, 1.25, 1.1)), ventas: { g1: 9812440.15, g2: 6120377.40, fiambres: 13740211.92 }, objetivoVentas: 28900000,
+    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a la encargada de la sucursal" },
+  { id: "prev-ruiz", nombre: "Tomás Ruiz", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1251930, cartera: 80, cobertura: false,
+    cats: aCategorias(FIAMBRES_PREV), ventas: { g1: 16476929.03, g2: 2816572.42 }, objetivoVentas: 27462682.50,
+    cobranza: { pct: 0.05, saldoCtaCte: 0.60, tope: 0.50 },
+    incentivos: [{ label: "Incentivo de cobranza", monto: 30000, regla: "cobranza" }], para: "a Tomás Ruiz" },
+  { id: "prev-mendez", nombre: "Carla Méndez", tipo: "Preventa de fiambres", esquema: "preventa", recibo: 1251930, cartera: 64, cobertura: false,
+    cats: aCategorias(variar(FIAMBRES_PREV, 7, 0.9, 0.9)), ventas: { g1: 21304118.60, g2: 3391240.05 }, objetivoVentas: 24800000,
+    cobranza: { pct: 0.05, saldoCtaCte: 0.41, tope: 0.50 },
+    incentivos: [{ label: "Incentivo de cobranza", monto: 30000, regla: "cobranza" }], para: "a Carla Méndez" },
+  { id: "corr-salas", nombre: "Diego Salas", tipo: "Corredores de zona", zona: "Zona Norte", esquema: "corredor", recibo: 1226349, cartera: 76, cobertura: true,
+    cats: aCategorias(PANADERIA_CORR), ventas: { g1: 69925101.40, g2: 15041477.00 }, objetivoVentas: 96711036.40,
+    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a Diego Salas" },
+  { id: "corr-luna", nombre: "Rocío Luna", tipo: "Corredores de zona", zona: "Zona Valle", esquema: "corredor", recibo: 1226349, cartera: 58, cobertura: true,
+    cats: aCategorias(variar(PANADERIA_CORR, 23, 0.75, 0.8)), ventas: { g1: 58211930.75, g2: 16904388.20 }, objetivoVentas: 71500000,
+    incentivos: [{ label: "Incentivo por superar el objetivo en pesos", monto: 30000, regla: "ventas" }], para: "a Rocío Luna" }
+];
+
+/* modo: "hoy" (vendido a la fecha) | "cierre" (proyectado: kilos / días trabajados × días hábiles) */
+function calcular(p, modo, conCobertura) {
+  const e = ESQUEMAS[p.esquema];
+  const factor = PERIODO.diasHab / PERIODO.diasTrab;
+  const cob = e.usaCobertura && conCobertura;
+  const base = p.recibo * 1.3;
+  const bolsa = base * e.variable;
+  const puntosDe = (c, pct) => {
+    if (!c.obj || !c.peso) return 0;
+    if (pct > e.topeCategoria) return c.peso * e.topeCategoria;
+    const ratio = cob && c.cliObj ? c.cliAct / c.cliObj : 1;
+    return pct * c.peso * ratio;
+  };
+  const cats = p.cats.map(c => {
+    const pctHoy = c.obj ? c.vol / c.obj : 0;
+    const kgCierre = c.vol * factor;
+    const pctCierre = c.obj ? kgCierre / c.obj : 0;
+    const pct = modo === "cierre" ? pctCierre : pctHoy;
+    const ratio = cob && c.cliObj ? c.cliAct / c.cliObj : 1;
+    const puntos = puntosDe(c, pct);
+    const faltanKg = Math.max(0, c.obj - kgCierre);
+    const margen = c.peso * e.topeCategoria - puntosDe(c, pctCierre);
+    const sumaAlObjetivo = faltanKg > 0 && c.peso ? bolsa * Math.min(margen, c.peso * ratio * (faltanKg / c.obj)) : 0;
+    return { ...c, pctHoy, kgCierre, pctCierre, pct, ratio, puntos, puntosHoy: puntosDe(c, pctHoy), puntosCierre: puntosDe(c, pctCierre),
+      topeado: pct > e.topeCategoria, faltanKg, sumaAlObjetivo, pesosPorKg: c.obj && c.peso ? bolsa * c.peso * ratio / c.obj : 0,
+      pesosPorCliente: cob && c.cliObj ? bolsa * c.peso * Math.min(pctCierre, e.topeCategoria) / c.cliObj : 0 };
+  });
+  const suma = k => Math.min(e.topeTotal, cats.reduce((s, c) => s + c[k], 0));
+  const cumplHoy = suma("puntosHoy"), cumplCierre = suma("puntosCierre");
+  const cumpl = modo === "cierre" ? cumplCierre : cumplHoy;
+  const ventasTotal = Object.values(p.ventas).reduce((s, v) => s + v, 0);
+
+  const lineas = [];
+  lineas.push({ label: "Básico", detalle: pct0(e.basico) + " de la base", monto: r2(base * e.basico) });
+  lineas.push({ label: "Objetivo de venta en kilos", detalle: pct2(cumpl) + " de " + pesos0(bolsa), monto: r2(bolsa * cumpl), clave: true });
+  e.comisiones.forEach(c => lineas.push({ label: c.label, detalle: "sobre " + pesos0(p.ventas[c.id] || 0), monto: r2((p.ventas[c.id] || 0) * c.tasa) }));
+  if (p.cobranza) {
+    const ok = p.cobranza.saldoCtaCte <= p.cobranza.tope;
+    lineas.push({ label: "Objetivo de cobranza", detalle: "saldo en cuenta corriente " + pct0(p.cobranza.saldoCtaCte) + ", tope " + pct0(p.cobranza.tope),
+      monto: ok ? r2(base * p.cobranza.pct) : 0, estado: ok ? "ok" : "no" });
+  }
+  (p.incentivos || []).forEach(i => {
+    let ok = false, detalle = "";
+    if (i.regla === "ventas") { ok = ventasTotal > p.objetivoVentas; detalle = "lleva " + pct0(ventasTotal / p.objetivoVentas) + " del objetivo en pesos"; }
+    if (i.regla === "cobranza") { ok = p.cobranza && p.cobranza.saldoCtaCte <= p.cobranza.tope; detalle = ok ? "cobranza dentro del tope" : "cobranza fuera del tope"; }
+    lineas.push({ label: i.label, detalle, monto: ok ? i.monto : 0, estado: ok ? "ok" : "no" });
+  });
+  const total = r2(lineas.reduce((s, l) => s + l.monto, 0));
+  const empujar = cats.filter(c => c.sumaAlObjetivo > 0).sort((a, b) => b.sumaAlObjetivo - a.sumaAlObjetivo).slice(0, 3);
+  return { esquema: e, cob, base, bolsa, cats, cumplHoy, cumplCierre, cumpl, ventasTotal, lineas, total, empujar };
+}
+
+function r2(n) { return Math.round(n * 100) / 100; }
+const _f2 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const _f0 = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+const _f1 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+function pesos(n) { return "$\u00a0" + _f2.format(n); }
+function pesos0(n) { return "$\u00a0" + _f0.format(n); }
+function kilos(n) { return _f1.format(n) + "\u00a0kg"; }
+function num1(n) { return _f1.format(n); }
+function pct0(x) { return _f0.format(x * 100) + "\u00a0%"; }
+function pct1(x) { return new Intl.NumberFormat("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x * 100) + "\u00a0%"; }
+function pct2(x) { return _f2.format(x * 100) + "\u00a0%"; }
+
+/* ===== Interfaz ===== */
+const $ = id => document.getElementById(id);
+const estado = { persona: PERSONAS[0].id, modo: "cierre", cob: !!PERSONAS[0].cobertura, orden: "peso" };
+const persona = () => PERSONAS.find(p => p.id === estado.persona);
+
+function pesosHtml(n) { const s = pesos(n), i = s.lastIndexOf(","); return s.slice(0, i) + "<small>" + s.slice(i) + "</small>"; }
+
+function pintarFijo() {
+  $("f-mes").textContent = PERIODO.mes;
+  $("f-bar").style.width = (PERIODO.diasTrab / PERIODO.diasHab * 100) + "%";
+  $("f-dia").textContent = "Día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
+  $("f-corte").textContent = "Último corte: " + PERIODO.corte;
+  const grupos = {};
+  PERSONAS.forEach(p => (grupos[p.tipo] = grupos[p.tipo] || []).push(p));
+  $("persona").innerHTML = Object.keys(grupos).map(g => '<optgroup label="' + g + '">' +
+    grupos[g].map(p => '<option value="' + p.id + '">' + p.nombre + (p.zona ? " (" + p.zona + ")" : "") + "</option>").join("") + "</optgroup>").join("");
+}
+
+function pintar() {
+  const p = persona(), r = calcular(p, estado.modo, estado.cob), e = r.esquema, cierre = estado.modo === "cierre";
+  $("persona").value = p.id;
+  document.querySelectorAll("[data-modo]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === estado.modo)));
+  document.querySelectorAll("[data-orden]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.orden === estado.orden)));
+
+  $("a-crumb").textContent = p.tipo + (p.zona ? ", " + p.zona : "");
+  $("a-nombre").textContent = p.nombre;
+  $("a-desc").textContent = "Esquema " + e.nombre + ". Se mide: " + e.mide.charAt(0).toLowerCase() + e.mide.slice(1) + ".";
+
+  $("c-pct").textContent = pct2(r.cumpl);
+  $("c-cap").textContent = cierre ? "proyectado al cierre del mes" : "con lo vendido hasta hoy";
+  $("c-otro").innerHTML = cierre ? "Hoy va en <b>" + pct2(r.cumplHoy) + "</b>." : "A este ritmo cierra el mes en <b>" + pct2(r.cumplCierre) + "</b>.";
+  $("c-track").setAttribute("aria-label", "Cumplimiento a la fecha " + pct2(r.cumplHoy) + ", proyectado al cierre " + pct2(r.cumplCierre) + ", sobre un tope de 120 %");
+  $("c-punto").textContent = pesos0(r.bolsa / 100);
+  $("c-base").textContent = pesos0(r.base);
+  const conPeso = r.cats.filter(c => c.peso > 0);
+  $("c-llegan").textContent = conPeso.filter(c => c.pctCierre >= 1).length + " de " + conPeso.length;
+  $("c-sinventa").textContent = conPeso.filter(c => !c.vol).length + " de " + conPeso.length;
+  $("c-vta").textContent = pesos0(r.ventasTotal);
+  $("c-vtasub").textContent = pct0(r.ventasTotal / p.objetivoVentas) + " del objetivo de " + pesos0(p.objetivoVentas);
+  $("c-vtabar").setAttribute("aria-label", pct0(r.ventasTotal / p.objetivoVentas) + " del objetivo en pesos");
+  $("c-cob").hidden = !e.usaCobertura;
+  if (e.usaCobertura) {
+    const con = calcular(p, estado.modo, true), sin = calcular(p, estado.modo, false);
+    $("cobertura").checked = estado.cob;
+    $("c-cobtxt").textContent = "Con cobertura da " + pct2(con.cumpl) + " y " + pesos0(con.total) + ". Sin cobertura, " + pct2(sin.cumpl) + " y " + pesos0(sin.total) + ".";
+  }
+
+  $("l-sub").textContent = cierre ? "Proyectada al cierre, con comisiones sobre la venta a la fecha" : "Con lo vendido hasta el " + PERIODO.corte.split(" a las")[0];
+  $("l-lineas").innerHTML = r.lineas.map(l => {
+    const tag = l.estado === "no" ? '<span class="tag">No alcanzado</span>' : l.estado === "ok" ? '<span class="tag si">Alcanzado</span>' : "";
+    return '<li class="' + (l.clave ? "clave" : "") + (l.estado === "no" ? " no" : "") + '"><span class="l">' + l.label + tag + '</span><span class="m">' + pesos(l.monto) + '</span><span class="d">' + l.detalle + "</span></li>";
+  }).join("");
+  $("l-total").innerHTML = pesosHtml(r.total);
+
+  $("p-sub").textContent = "Si llega al objetivo en cada categoría" + (r.cob ? ", con la cobertura actual" : "");
+  $("p-lista").innerHTML = r.empujar.length ? r.empujar.map((c, i) =>
+    '<li><span class="rk">' + (i + 1) + '</span><div><h3>' + c.nombre + '</h3><p class="gana">Llegar al objetivo suma <b>' + pesos0(c.sumaAlObjetivo) + '</b></p>' +
+    '<p class="det">Faltan ' + kilos(c.faltanKg) + " sobre la proyección. Cada kilo suma " + pesos0(c.pesosPorKg) + "." +
+    (r.cob && c.pesosPorCliente ? " Cada cliente nuevo, " + pesos0(c.pesosPorCliente) + "." : "") + "</p></div></li>").join("")
+    : '<li class="vacio">Todas las categorías con peso ya llegan al objetivo con la proyección actual.</li>';
+
+  const orden = { peso: (a, b) => b.peso - a.peso || a.nombre.localeCompare(b.nombre, "es"), falta: (a, b) => b.sumaAlObjetivo - a.sumaAlObjetivo || b.peso - a.peso, az: (a, b) => a.nombre.localeCompare(b.nombre, "es") };
+  const lim = x => Math.max(0, Math.min(1.5, x)) / 1.5 * 100;
+  $("cats").classList.toggle("con-cob", e.usaCobertura);
+  $("k-lista").innerHTML = r.cats.slice().sort(orden[estado.orden]).map(c => {
+    const sinPeso = !c.peso, llego = c.pct >= 1;
+    return '<li class="cat' + (sinPeso ? " sinpeso" : "") + (llego ? " llego" : "") + '">' +
+      '<div class="c-nom"><b>' + c.nombre + "</b><span>" + (sinPeso ? "Sin peso este mes" : "Peso " + num1(c.peso * 100) + " %") + "</span></div>" +
+      '<div class="c-bar"><div class="bar" role="img" aria-label="' + pct0(c.pctHoy) + " a la fecha, " + pct0(c.pctCierre) + ' proyectado"><i class="b-cierre" data-w="' + lim(c.pctCierre) + '" style="width:0"></i><i class="b-hoy" data-w="' + lim(c.pctHoy) + '" style="width:0"></i><u></u></div><span class="pc">' + pct0(c.pct) + "</span></div>" +
+      '<div class="c-kg"><b>' + kilos(c.vol) + "</b> <span>de " + kilos(c.obj) + "</span></div>" +
+      '<div class="c-proy r"><span class="m-lab">Proyección al cierre: </span>' + kilos(c.kgCierre) + "</div>" +
+      '<div class="c-cob r">' + (c.cliObj ? '<span class="m-lab">Clientes: </span>' + c.cliAct + " <span>de " + c.cliObj + "</span>" : '<span>Sin objetivo</span>') + "</div>" +
+      '<div class="c-pts r"><b>' + _f2.format(c.puntos * 100) + "</b> <span>de " + num1(c.peso * 100) + "</span></div></li>";
+  }).join("");
+  $("k-nota").textContent = "La marca vertical es el objetivo. Cada categoría suma como máximo el doble de su peso.";
+  $("k-total").innerHTML = "Cumplimiento " + (cierre ? "proyectado" : "a la fecha") + ": <b>" + pct2(r.cumpl) + "</b>";
+
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $("c-tcierre").style.width = Math.min(100, r.cumplCierre / 1.2 * 100) + "%";
+    $("c-thoy").style.width = Math.min(100, r.cumplHoy / 1.2 * 100) + "%";
+    $("c-vtai").style.width = Math.min(100, r.ventasTotal / p.objetivoVentas * 100) + "%";
+    document.querySelectorAll("#k-lista [data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; });
+  }));
+  return r;
+}
+
+function mensaje() {
+  const p = persona(), r = calcular(p, estado.modo, estado.cob), h = calcular(p, "hoy", estado.cob), c = calcular(p, "cierre", estado.cob);
+  const top = c.empujar.map((x, i) => (i + 1) + ". " + x.nombre + ": faltan " + kilos(x.faltanKg) + ", suma " + pesos0(x.sumaAlObjetivo)).join("\n");
+  return "Avance al " + PERIODO.corte.split(" a las")[0] + " (día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ")\n" + p.nombre + "\n\n" +
+    "Cumplimiento en kilos: " + pct2(h.cumpl) + " a la fecha, " + pct2(c.cumpl) + " proyectado al cierre.\n" +
+    "A cobrar a la fecha: " + pesos(h.total) + "\nA cobrar proyectado: " + pesos(c.total) + "\n\n" +
+    (top ? "Lo que más suma de acá al cierre:\n" + top + "\n\n" : "") + "El detalle completo va en el PDF adjunto.";
+}
+
+function ir() {
+  const v = (location.hash || "#avance").slice(1), ok = document.getElementById("v-" + v) ? v : "avance";
+  document.querySelectorAll(".view").forEach(s => { s.hidden = s.id !== "v-" + ok; });
+  document.querySelectorAll("#nav a").forEach(a => a.dataset.v === ok ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("page").scrollTop = 0;
+  menu(false);
+  if (ok === "avance") pintar();
+}
+function menu(abrir) {
+  $("side").classList.toggle("open", abrir); $("backdrop").classList.toggle("open", abrir);
+  $("menu").setAttribute("aria-expanded", String(abrir));
+}
+
+$("persona").addEventListener("change", e => { estado.persona = e.target.value; estado.cob = !!persona().cobertura; pintar(); });
+document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { estado.modo = b.dataset.modo; pintar(); }));
+document.querySelectorAll("[data-orden]").forEach(b => b.addEventListener("click", () => { estado.orden = b.dataset.orden; pintar(); }));
+$("cobertura").addEventListener("change", e => { estado.cob = e.target.checked; pintar(); });
+$("menu").addEventListener("click", () => menu(!$("side").classList.contains("open")));
+$("backdrop").addEventListener("click", () => menu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+$("abrir-msg").addEventListener("click", () => {
+  const p = persona();
+  $("m-para").textContent = "Así le llegaría por WhatsApp " + p.para + ". En el sistema real sale solo, los lunes y jueves a las 8.";
+  $("m-texto").textContent = mensaje(); $("m-estado").textContent = "";
+  $("msg").showModal();
+});
+$("m-cerrar").addEventListener("click", () => $("msg").close());
+$("m-copiar").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("m-texto").textContent); $("m-estado").textContent = "Mensaje copiado"; }
+  catch (err) { $("m-estado").textContent = "No se pudo copiar. Seleccioná el texto y copialo a mano."; }
+});
+window.addEventListener("hashchange", ir);
+pintarFijo(); ir();
+</script>
+</body>
+</html>
