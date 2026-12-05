@@ -7,7 +7,7 @@ Todo corre en el navegador, sin servidor. Las personas y la empresa son de ejemp
 - `src/engine.js` — datos de ejemplo y motor de cálculo
 - `build.py` — arma `index.html` a partir de `src/`
 - `qa/test_engine.js` — control del cálculo contra dos casos de referencia
-- `fonts/`, `img/` — tipografías libres (con sus licencias) y logos
+- `fonts/`, `img/` — tipografías (con sus licencias) y logos
 - `referencias-diseno.md` — referencia de diseño, decisiones de marca y de dónde salió cada pieza
 - Publicado en https://demo-comisiones.potenta.ai
 
@@ -16,13 +16,13 @@ Potenta AI · 2026
 ## Cómo se arma
 
 ```
-python build.py            # deja index.html en la raíz, con tipografías libres
+python build.py            # deja index.html en la raíz, con las tipografías de la marca
 node qa/test_engine.js     # los casos de referencia tienen que dar «Todo en orden»
 ```
 
 Se edita en `src/` y se vuelve a correr `build.py`. `index.html` no se toca a mano.
 
-Las tipografías de la marca (Gotham Ultra y Cera Pro) tienen licencia y no están en este repo. El sitio público usa Metropolis y Outfit, que son libres. Para una vista privada con las de la marca: `python build.py --fuentes marca --salida <carpeta>` y copiar a `<carpeta>/fonts` los cuatro `.woff2` del kit de Potenta AI.
+El sitio usa las tipografías de la marca, Gotham Ultra y Cera Pro, con las licencias de Potenta AI: los archivos de `fonts/` son para este sitio y no se toman de acá para otro proyecto. Queda una variante con tipografías de licencia abierta (Metropolis y Outfit): `python build.py --fuentes libres`.
 
 ## Cómo calcula
 

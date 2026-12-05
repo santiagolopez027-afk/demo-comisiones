@@ -8,12 +8,12 @@ Método: skill `diseno-web-referencias`, camino «Sin React» (una página HTML 
 Potenta AI, tomada del skill `piezas-potenta` (manual de marca y sistema de piezas aprobado).
 
 - Azul profundo `#0B3AA8` (barra lateral y bloque de liquidación), azul `#1357F9` (acciones y barras), turquesa `#08EAA5` como único acento.
-- Títulos de pantalla y cifras grandes en Gotham Ultra en mayúsculas. Todo el resto en Cera Pro (Light, Regular, Bold). En el sitio público van sus equivalentes libres, Metropolis y Outfit (ver abajo).
+- Títulos de pantalla y cifras grandes en Gotham Ultra en mayúsculas. Todo el resto en Cera Pro (Light, Regular, Bold).
 - Bloque de liquidación con el fondo de marca: azul profundo con brillo abajo a la derecha e isotipo blanco al 7 % como marca de agua. Es la única capa decorativa.
 - Wordmark siempre como imagen. Títulos sin punto final.
 - Tema único (claro) a propósito.
 
-Las tipografías de la marca tienen licencia y no van en este repo ni en el sitio público: el archivo de Gotham trae permiso de incrustación solo para vista previa e impresión. Por eso `build.py` arma dos variantes, «libres» (Metropolis 900 para títulos y Outfit para textos, las dos con licencia abierta) y «marca» (para una vista privada). Si se confirma una licencia web de Gotham y Cera, el sitio público pasa a «marca».
+El sitio va con las tipografías de la marca: Santi confirmó el 5/12/2026 que Potenta AI tiene las licencias («las tipo usá las mías, tengo licencias»). La primera subida (5/12, a la madrugada) fue con equivalentes de licencia abierta, Metropolis 900 para títulos y Outfit para textos, mientras eso no estaba confirmado; `build.py` las conserva como variante (`--fuentes libres`).
 
 ## Referencia
 
@@ -44,7 +44,7 @@ Qué se hizo distinto, por el tema:
 | Interruptor de cobertura, selector segmentado, diálogo | Hechos a mano |
 | Íconos del menú | Trazos propios, mismo grosor |
 | Logos | Kit de `piezas-potenta` |
-| Tipografías del sitio público | Metropolis y Outfit, de `@fontsource` (licencias en `fonts/LICENCIAS.md`) |
+| Tipografías | Gotham Ultra y Cera Pro, del kit de Potenta AI (licencias de la marca). Variante libre: Metropolis y Outfit, de `@fontsource` (`fonts/LICENCIAS.md`) |
 
 Animación: una sola, las barras crecen al cargar o al cambiar de persona. Respeta `prefers-reduced-motion`.
 

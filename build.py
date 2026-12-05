@@ -1,10 +1,10 @@
 """Arma index.html (un solo archivo de página) a partir de src/.
 
-    python build.py                      # tipografías libres, para el sitio público
-    python build.py --fuentes marca --salida <carpeta>   # tipografías de la marca, para una vista privada
+    python build.py                      # tipografías de la marca (Gotham Ultra y Cera Pro), las del sitio
+    python build.py --fuentes libres     # Metropolis y Outfit, de licencia abierta, por si hace falta
 
-Las tipografías de la marca (Gotham Ultra y Cera Pro) tienen licencia y no van en este repo:
-con --fuentes marca hay que copiar a <carpeta>/fonts los cuatro .woff2 del kit de Potenta AI.
+Gotham Ultra y Cera Pro van con las licencias de Potenta AI (ver fonts/LICENCIAS.md): se usan
+en este sitio y no se toman de acá para otro proyecto.
 """
 import argparse
 import os
@@ -38,7 +38,7 @@ FUENTES = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fuentes", choices=sorted(FUENTES), default="libres")
+    ap.add_argument("--fuentes", choices=sorted(FUENTES), default="marca")
     ap.add_argument("--salida", default=AQUI)
     a = ap.parse_args()
 

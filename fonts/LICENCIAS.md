@@ -1,5 +1,11 @@
 # Licencias de las tipografías
 
+## Gotham Ultra (gotham-ultra.woff2) y Cera Pro (cerapro-light, cerapro-regular y cerapro-bold.woff2)
+
+Tipografías comerciales de la identidad de Potenta AI. Se usan en este sitio con las licencias de Potenta AI (confirmado por Santiago López Amorelli el 5/12/2026). No son de licencia abierta: estos archivos no se copian ni se reutilizan fuera de este sitio.
+
+Las dos que siguen sí son de licencia abierta y quedan como variante (`python build.py --fuentes libres`).
+
 ## Metropolis (metropolis-900.woff2)
 
 Chris Simpson. Dominio público (Unlicense). Tomada de @fontsource/metropolis 5.3.0.
