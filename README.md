@@ -41,11 +41,11 @@ El ejemplo arranca en el día hábil 22 de 25. Para recorrerlo de punta a punta:
 
 ## Cómo calcula
 
-Cada persona tiene un esquema (`ESQUEMAS` en `engine.js`): sucursal, preventa de fiambres o corredor de zona.
+Cada persona tiene un esquema (`ESQUEMAS` en `engine.js`): sucursal, preventa o corredor de zona. Los valores de ejemplo (porcentajes, topes, categorías y pesos) son inventados; cada empresa carga los suyos. Una persona puede traer sus propias reglas en `p.reglas`.
 
-- **Base:** importe del recibo por 1,3.
+- **Base:** el sueldo de referencia de la persona (con un multiplicador opcional, `factorBase`).
 - **Básico:** un porcentaje fijo de la base.
-- **Objetivo de venta en kilos:** la parte variable de la base por el cumplimiento. El cumplimiento suma, por categoría, kilos sobre objetivo por el peso de la categoría. Cada categoría suma como máximo el doble de su peso y el total tiene tope de 120 %.
+- **Objetivo de venta en kilos:** la parte variable de la base por el cumplimiento. El cumplimiento suma, por categoría, kilos sobre objetivo por el peso de la categoría. Cada categoría suma como máximo un múltiplo de su peso (`topeCategoria`) y el total tiene tope (`topeTotal`).
 - **Cierre proyectado:** kilos vendidos, dividido días trabajados, por días hábiles del mes.
 - **Cobertura de clientes:** en los esquemas que la usan, cada categoría se pondera por clientes que compraron sobre clientes objetivo.
 - **Comisiones:** un porcentaje sobre la venta de cada grupo de categorías.
@@ -59,6 +59,12 @@ Cada persona tiene un esquema (`ESQUEMAS` en `engine.js`): sucursal, preventa de
 `qa/test_engine.js` comprueba cada regla con casos de números redondos calculados a mano (sucursal, tope total, cobertura, cobranza) y que el ejemplo se mantiene coherente: los pesos suman 100, el total es la suma de los conceptos, la carga completa el mes, confirmar un artículo suma sus kilos y reiniciar deja todo como al principio.
 
 ## Versiones
+
+### v3 (8/12/2026)
+
+- Reglas, categorías y artículos de ejemplo inventados del todo: una distribuidora de alimentos genérica con línea seca y línea fría, porcentajes y topes propios.
+- La escala del cumplimiento sigue al tope total del esquema.
+- Favicon cuadrado.
 
 ### v2 (5/12/2026)
 
