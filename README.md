@@ -54,6 +54,8 @@ Cada persona tiene un esquema (`ESQUEMAS` en `engine.js`): sucursal, preventa o 
 
 `reconstruir(estado)` rearma los datos desde cero cada vez que cambia algo (carga, artículos, reglas, excepciones), así que ningún cambio se acumula sobre otro.
 
+Los kilos, objetivos y clientes de cada persona salen de `herramientas/datos_ejemplo.py` (inventados, con semilla fija): imprime los arreglos `CATS_*` que van en `src/engine.js`.
+
 ## Control
 
 `qa/test_engine.js` comprueba cada regla con casos de números redondos calculados a mano (sucursal, tope total, cobertura, cobranza) y que el ejemplo se mantiene coherente: los pesos suman 100, el total es la suma de los conceptos, la carga completa el mes, confirmar un artículo suma sus kilos y reiniciar deja todo como al principio.
