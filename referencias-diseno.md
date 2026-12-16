@@ -62,3 +62,15 @@ Mismo sistema que la primera: tarjetas blancas con líneas finas y un solo bloqu
 ## Datos
 
 Todo inventado: personas, zonas, sucursales, kilos, clientes e importes. Los nombres se eligieron comprobando que no coincidieran con nadie. Las reglas de cada esquema están en `src/engine.js` y el control, en `qa/test_engine.js`.
+
+## Lo que sumó la v4 (16/12/2026)
+
+Pedidos de la reunión del 15/12 con el cliente. Mismo sistema: nada de tarjetas nuevas con estilo propio, solo filas, filtros y una tabla ancha.
+
+- **Tablero por categoría y por artículo**: el mismo tablero se recorre como una tabla dinámica (categoría → persona → cliente → artículo, o artículo → persona → cliente), con migas para volver. Las filas que abren algo llevan «›».
+- **Clientes de cada persona** en su avance: quién compró, quién compraba y este mes no, con una barrita de los últimos cuatro meses. Cada cliente abre una ficha con lo que compra artículo por artículo. Los buscadores encuentran lo que «contiene» cada palabra, sin tildes ni mayúsculas.
+- **Altas pendientes**: artículos sin categoría y clientes nuevos con el tipo sugerido.
+- **Informe para la marca**: cuatro pasos (códigos, categorías de cliente, acciones comerciales, vista previa). En la tabla, gris lo que se manda y verde el control interno, como la planilla que pidieron; amarillo lo que hay que revisar. La marca es anónima («la marca principal») y sus códigos son inventados.
+- **Ver como** administración, gerencia o vendedora, con una franja turquesa arriba que dice desde qué vista se mira.
+- Recibo: vacaciones, suspensiones, aguinaldo y neto estimado; mínimo para cobrar la parte variable; zonas adicionales sin básico; venta fuera del rubro que comisiona y no suma al objetivo.
+- Nombres de clientes: dos listas inventadas (lugares y apodos), controladas contra los archivos del cliente; ninguno coincide.

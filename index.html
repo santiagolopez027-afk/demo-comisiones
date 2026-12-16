@@ -52,6 +52,13 @@ button,select{font:inherit;color:inherit}
 .side-foot span{display:block;font-weight:300;color:rgba(255,255,255,.75)}
 .reinicio{margin-top:12px;height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:none;color:#fff;font-size:13px;cursor:pointer}
 .reinicio:hover{background:rgba(255,255,255,.12)}
+.vercomo{display:block;margin-top:14px}
+.vercomo span{display:block;font-size:12.5px;color:rgba(255,255,255,.75);margin-bottom:4px}
+.vercomo select{appearance:none;width:100%;height:34px;padding:0 30px 0 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;color:#fff;font-size:13.5px;cursor:pointer}
+.vercomo option{color:var(--ink)}
+.rolband{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 28px;background:var(--turq);color:var(--deep)}
+.rolband b{font-weight:700}
+@media (max-width:900px){.rolband{padding:10px 16px}}
 .cerrado{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 28px;background:var(--ink);color:#fff}
 .cerrado b{font-weight:700}
 .main{display:flex;flex-direction:column;min-width:0;height:100%}
@@ -74,7 +81,7 @@ button,select{font:inherit;color:inherit}
 }
 @media print{
   html,body{height:auto}.app{display:block;height:auto}.main{height:auto}.page{overflow:visible}
-  .side,.topbar,.backdrop,.ctrl,.cerrado,.no-print,.chk .btn,.chk .lnk,.liq button{display:none!important}
+  .side,.topbar,.backdrop,.ctrl,.cerrado,.no-print,.chk .btn,.chk .lnk,.liq button,.rolband,.liq-acc,.fil,.mas,.ejemplo{display:none!important}
   .wrap{max-width:none;padding:0}.card,.liq{break-inside:avoid}
 }
 </style>
@@ -86,15 +93,17 @@ button,select{font:inherit;color:inherit}
       <a href="#tablero" data-v="tablero"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="12.5" width="7" height="8" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>Tablero del mes</a>
       <a href="#avance" data-v="avance"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Avance por persona</a>
       <a href="#carga" data-v="carga"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Carga de ventas</a>
-      <a href="#articulos" data-v="articulos"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6a1.5 1.5 0 0 1 1 .4l6.5 6.5a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L3.9 13.6a1.5 1.5 0 0 1-.4-1z"/><circle cx="8" cy="8" r="1.2"/></svg>Artículos nuevos<span class="n" id="n-art"></span></a>
+      <a href="#altas" data-v="altas"><svg viewBox="0 0 24 24"><path d="M3.5 12.6V5a1.5 1.5 0 0 1 1.5-1.5h7.6a1.5 1.5 0 0 1 1 .4l6.5 6.5a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0L3.9 13.6a1.5 1.5 0 0 1-.4-1z"/><circle cx="8" cy="8" r="1.2"/></svg>Altas pendientes<span class="n" id="n-art"></span></a>
       <a href="#reglas" data-v="reglas"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Objetivos y reglas</a>
       <a href="#cierre" data-v="cierre"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg>Cierre del mes</a>
+      <a href="#marca" data-v="marca"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6M9 19h3"/></svg>Informe para la marca</a>
     </nav>
     <div class="side-foot">
       <b id="f-mes"></b>
       <div class="mes"><i id="f-bar"></i></div>
       <span id="f-dia"></span>
       <span id="f-corte"></span>
+      <label class="vercomo"><span>Ver como</span><select id="rol"><option value="admin">Administración</option><option value="gerencia">Gerencia</option><option value="vendedor">Vendedora: Lucía Paredes</option></select></label>
       <button type="button" class="reinicio" data-a="reiniciar">Reiniciar el ejemplo</button>
     </div>
   </aside>
@@ -107,6 +116,7 @@ button,select{font:inherit;color:inherit}
       <b>Comisiones</b>
     </header>
     <main class="page" id="page">
+      <div class="rolband" id="rolband" hidden><span id="rolband-txt"></span><button type="button" class="btn s" data-a="rol-admin">Volver a administración</button></div>
       <div class="cerrado" id="cerrado" hidden><span><b id="cerrado-txt"></b> Los datos y las reglas quedan fijos.</span><button type="button" class="btn s" data-a="reabrir">Reabrir el mes</button></div>
 
 <!-- ===================== Avance por persona ===================== -->
@@ -122,6 +132,9 @@ button,select{font:inherit;color:inherit}
 .seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card);height:40px}
 .seg button{border:0;background:none;border-radius:7px;padding:0 13px;cursor:pointer;color:var(--muted);white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+.zonas{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.zonas button{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;cursor:pointer}
+.zonas button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
 .ejemplo{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px dashed #9AA8C7;border-radius:999px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .band{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:20px;align-items:stretch}
 @media (max-width:1120px){.band{grid-template-columns:minmax(0,1fr)}}
@@ -134,6 +147,7 @@ button,select{font:inherit;color:inherit}
         <div class="crumb" id="a-crumb"></div>
         <h1 id="a-nombre"></h1>
         <p id="a-desc"></p>
+        <div class="zonas" id="a-zonas" hidden></div>
       </div>
       <div class="ctrl">
         <div class="field">
@@ -247,6 +261,8 @@ button,select{font:inherit;color:inherit}
 .liq-pie{font-weight:300;font-size:13px;color:rgba(255,255,255,.72);margin-top:8px}
 .liq button{margin-top:18px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;cursor:pointer}
 .liq button:hover{background:rgba(255,255,255,.18)}
+.liq-acc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.liq-acc button{margin-top:16px}
 @media (max-width:900px){.liq{padding:20px 18px}.total b{font-size:29px}}
 </style>
       <aside class="liq" aria-labelledby="h-liq">
@@ -255,7 +271,8 @@ button,select{font:inherit;color:inherit}
         <ul class="lineas" id="l-lineas"></ul>
         <div class="total"><span>Total a cobrar</span><b id="l-total"></b></div>
         <p class="liq-pie">Importe antes de los descuentos de ley.</p>
-        <button type="button" id="abrir-msg">Ver el mensaje de avance</button>
+        <p class="liq-pie" id="l-neto"></p>
+        <div class="liq-acc"><button type="button" id="abrir-msg">Mensaje por WhatsApp</button><button type="button" data-a="pdf-avance">PDF del avance</button></div>
       </aside>
     </div>
 
@@ -336,6 +353,22 @@ button,select{font:inherit;color:inherit}
       <div class="ch" aria-hidden="true"><span>Categoría</span><span>Avance sobre el objetivo</span><span>Vendido</span><span class="r">Proyección</span><span class="r c-cob">Clientes</span><span class="r">Puntos</span></div>
       <ul id="k-lista"></ul>
       <div class="cats-pie"><span id="k-nota"></span><span id="k-total"></span></div>
+      <p class="fuera" id="k-fuera" hidden></p>
+    </section>
+
+    <section class="card clis" aria-labelledby="h-cli">
+      <div class="card-h"><h2 id="h-cli">Clientes</h2><span class="ejemplo">Datos de ejemplo</span></div>
+      <p class="clis-res" id="cl-res"></p>
+      <div class="fil">
+        <label class="field buscar"><span class="lab">Buscar</span><input class="in" id="cl-q" type="search" placeholder="Nombre o código, cualquier parte" autocomplete="off"></label>
+        <label class="field"><span class="lab">Tipo de cliente</span><select class="in" id="cl-tipo"></select></label>
+        <label class="field"><span class="lab">Categoría</span><select class="in" id="cl-cat"></select></label>
+        <div class="field"><span class="lab" id="lab-clf">Mostrar</span><div class="seg" role="group" aria-labelledby="lab-clf">
+          <button type="button" data-clf="todos" aria-pressed="true">Todos</button><button type="button" data-clf="compraron" aria-pressed="false">Compraron</button><button type="button" data-clf="sin" aria-pressed="false">Sin compra este mes</button></div></div>
+      </div>
+      <div class="xh" style="--cols:var(--cl-cols)" aria-hidden="true"><span>Cliente</span><span class="r">Este mes</span><span>Últimos 4 meses</span><span class="r">Categorías</span><span>Estado</span></div>
+      <ul class="filas" id="cl-lista"></ul>
+      <div id="cl-mas"></div>
     </section>
   </div>
 </section>
@@ -357,6 +390,8 @@ button,select{font:inherit;color:inherit}
 .st.mid{background:var(--track);color:var(--ink)}
 .st.no{background:var(--ink);color:#fff}
 .lnk{color:var(--blue);font-weight:700;text-decoration:none}
+button.lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:700;color:var(--blue)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lnk:hover{text-decoration:underline}
 .in{height:36px;width:100%;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:inherit}
 select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A1B45' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 8px center/16px;cursor:pointer}
@@ -364,6 +399,55 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
 .acc{display:flex;flex-wrap:wrap;gap:10px}
 .filas>li:first-child,.filas>.fila:first-child{border-top:0}
 @media (max-width:900px){.card-h{padding:18px 18px 0}}
+/* v4: filtros, migas de pan, tablas navegables y barras de 4 meses */
+:root{--cl-cols:minmax(200px,1.6fr) 110px 120px 100px minmax(150px,1fr)}
+.fil{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;padding:14px 26px 0}
+.fil .seg{height:36px}.fil .seg button{padding:0 11px;font-size:13.5px}
+.fil .in{min-width:190px}
+.buscar .in{min-width:250px;padding-left:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356648A' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") no-repeat 9px center/16px}
+.migas{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:14px 26px 0;font-size:13.5px;color:var(--muted)}
+.migas button{border:0;background:none;padding:2px 0;color:var(--blue);font-weight:700;cursor:pointer}
+.migas button:hover{text-decoration:underline}
+.migas b{color:var(--ink);font-weight:700}
+.xh,.xr{display:grid;grid-template-columns:var(--cols);gap:0 16px;align-items:center;padding-left:26px;padding-right:26px}
+.xh{margin-top:12px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.xr{width:100%;padding-top:11px;padding-bottom:11px;border:0;border-bottom:1px solid #EDF1F8;background:none;text-align:left;font:inherit;color:inherit}
+button.xr{cursor:pointer}button.xr:hover{background:#F6F8FD}
+button.xr:focus-visible{outline-offset:-2px}
+.xh .r,.xr .r{text-align:right}
+.xr .nm{min-width:0}.xr .nm b{display:block;font-weight:700}.xr .nm > span{display:block;font-size:12.5px;color:var(--muted)}
+.xr .nm b .tag2{margin-left:8px;vertical-align:1px}
+.xr .go{color:#9AA8C7;font-weight:400;margin-left:6px}
+.xg{padding:14px 26px 2px;font-size:12.5px;color:var(--muted)}
+.ml{display:none;color:var(--muted)}
+.tag2{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--track);font-size:11.5px;font-weight:400;color:var(--ink);vertical-align:1px;white-space:nowrap}
+.tag2.nv{background:var(--turq);color:var(--deep);font-weight:700}
+.mini{display:flex;align-items:flex-end;gap:3px;height:26px}
+.mini i{width:12px;background:#C9D4EA;border-radius:2px 2px 0 0}
+.mini i.act{background:var(--blue)}
+.mini i.cero{background:var(--line)}
+.xpie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:14px 26px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.xpie b{color:var(--ink);font-weight:700}
+.vacio-x{padding:18px 26px 22px;color:var(--muted)}
+.mas{display:flex;justify-content:center;padding:12px 0 18px}
+.clis-res{padding:8px 26px 0;color:var(--muted);max-width:90ch}
+.clis-res b{color:var(--ink);font-weight:700}
+.fuera{padding:0 0 14px;font-size:13px;color:var(--muted)}
+.fuera b{color:var(--ink);font-weight:700}
+@media (max-width:900px){
+  .fil,.migas,.clis-res{padding-left:18px;padding-right:18px}
+  .fil .in,.buscar .in{min-width:0;width:100%}.fil .field{width:100%}.fil .seg{width:100%}.fil .seg button{flex:1;padding:0 6px}
+  .xh{display:none}
+  .xr{grid-template-columns:minmax(0,1fr) auto!important;gap:4px 12px;padding:12px 18px}
+  .xr>*:nth-child(n+3){grid-column:1/-1;text-align:left!important;font-size:13px}
+  .xr .ml{display:inline}
+  .xr .ml.nvl{display:block;font-size:12.5px;margin-bottom:4px}
+  .cl-ncat{display:none}
+  .mk-sem{font-size:13px}.mk-sem th:nth-child(5),.mk-sem td:nth-child(5){display:none}
+  .mk-sem th:not(:first-child),.mk-sem td:not(:first-child){padding-left:8px}
+  .mk-sem th:nth-child(4),.mk-sem td:nth-child(4){padding-right:18px}
+  .xg,.xpie,.vacio-x{padding-left:18px;padding-right:18px}
+}
 </style>
 
 <!-- ===================== Tablero del mes ===================== -->
@@ -429,6 +513,14 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
           </div>
         </div>
         <div class="field">
+          <span class="lab" id="lab-tver">Ver</span>
+          <div class="seg" role="group" aria-labelledby="lab-tver">
+            <button type="button" data-tver="personas" aria-pressed="true">Personas</button>
+            <button type="button" data-tver="categorias" aria-pressed="false">Categorías</button>
+            <button type="button" data-tver="articulos" aria-pressed="false">Artículos</button>
+          </div>
+        </div>
+        <div class="field" id="f-torden">
           <span class="lab" id="lab-torden">Orden</span>
           <div class="seg" role="group" aria-labelledby="lab-torden">
             <button type="button" data-torden="grupo" aria-pressed="true">Por grupo</button>
@@ -438,11 +530,24 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
       </div>
     </div>
     <ul class="card avisos" id="t-avisos" aria-label="Para revisar"></ul>
-    <section class="card pers" aria-labelledby="h-pers">
+    <section class="card pers" id="t-pers" aria-labelledby="h-pers">
       <div class="card-h"><h2 id="h-pers">Personas</h2><span class="ejemplo">Datos de ejemplo</span></div>
       <div class="ph" aria-hidden="true"><span>Persona</span><span>Cumplimiento en kilos (la marca es el objetivo)</span><span>Venta en pesos</span><span class="r">A cobrar</span><span>Estado</span><span></span></div>
       <ul class="filas" id="t-lista"></ul>
       <div class="t-pie" id="t-pie"></div>
+    </section>
+    <section class="card" id="t-exp" aria-labelledby="h-exp" hidden>
+      <div class="card-h"><h2 id="h-exp"></h2><span class="ejemplo">Datos de ejemplo</span></div>
+      <div class="fil">
+        <label class="field buscar"><span class="lab">Buscar</span><input class="in" id="x-q" type="search" autocomplete="off"></label>
+        <div class="field"><span class="lab" id="lab-trs">Razón social</span><div class="seg" role="group" aria-labelledby="lab-trs">
+          <button type="button" data-trs="" aria-pressed="true">Las dos</button><button type="button" data-trs="A" aria-pressed="false">A, línea seca</button><button type="button" data-trs="B" aria-pressed="false">B, línea fría</button></div></div>
+        <label class="field"><span class="lab">Tipo de cliente</span><select class="in" id="xt-tipo"></select></label>
+      </div>
+      <nav class="migas" id="x-migas" aria-label="Dónde estás"></nav>
+      <div class="xh" id="x-cab" aria-hidden="true"></div>
+      <div id="x-lista"></div>
+      <div class="xpie" id="x-pie"></div>
     </section>
   </div>
 </section>
@@ -487,7 +592,7 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
       <div class="head-id">
         <div class="crumb" id="g-crumb"></div>
         <h1>Carga de ventas</h1>
-        <p>Se sube el mismo Excel que hoy se exporta del sistema de gestión, uno por sistema. El panel hace el resto.</p>
+        <p>Se sube el mismo Excel que hoy se exporta del sistema de gestión, uno por razón social. El panel hace el resto.</p>
       </div>
       <span class="ejemplo">Datos de ejemplo</span>
     </div>
@@ -495,7 +600,7 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
       <div class="paso-n" aria-hidden="true">1</div>
       <div>
         <h2 id="h-g1">Archivos del día</h2>
-        <p class="sub">En este prototipo se usan dos archivos de ejemplo con el cierre del mes. Nada se sube a ningún servidor.</p>
+        <p class="sub">Uno por razón social. En este prototipo se usan dos archivos de ejemplo con el cierre del mes y nada se sube a ningún servidor.</p>
         <ul class="g-arch" id="g-archivos"></ul>
       </div>
     </section>
@@ -535,6 +640,8 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
 .a-kg span{display:block;font-size:12.5px;color:var(--muted)}
 .a-por{grid-column:1/-1;font-size:13px;color:var(--muted)}
 .a-por b{color:var(--ink);font-weight:700}
+.artcl{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(170px,1fr) minmax(104px,.8fr) auto;gap:8px 16px;align-items:end;padding:16px 26px;border-top:1px solid #EDF1F8}
+@media (max-width:900px){.artcl{grid-template-columns:minmax(0,1fr) auto;padding:16px 18px}.artcl .a-nom,.artcl .a-f,.artcl .a-por{grid-column:1/-1}}
 .artc{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(0,2fr) minmax(104px,.8fr) auto;gap:6px 16px;align-items:center;padding:14px 26px;border-top:1px solid #EDF1F8}
 .a-cat{font-size:14px}
 .a-cat span{color:var(--muted)}
@@ -547,23 +654,28 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
   .vacio-p{padding:18px}
 }
 </style>
-<section class="view" id="v-articulos" hidden>
+<section class="view" id="v-altas" hidden>
   <div class="wrap">
     <div class="head">
       <div class="head-id">
-        <div class="crumb">Categorización</div>
-        <h1>Artículos nuevos</h1>
+        <div class="crumb">Lo que el sistema todavía no conoce</div>
+        <h1>Altas pendientes</h1>
         <p id="r-desc"></p>
       </div>
       <div class="ctrl"><button type="button" class="btn pri" id="r-todos" data-a="confirmar-todos"></button></div>
     </div>
     <section class="card arts" id="r-pend" aria-labelledby="h-r1">
-      <div class="card-h"><h2 id="h-r1">Sin categoría</h2><span class="ejemplo">Datos de ejemplo</span></div>
+      <div class="card-h"><h2 id="h-r1">Artículos nuevos, sin categoría</h2><span class="ejemplo">Datos de ejemplo</span></div>
       <ul class="filas" id="r-lista"></ul>
     </section>
     <section class="card arts" id="r-vacio" hidden><p class="vacio-p">No quedan artículos sin categoría. Cuando una carga traiga artículos que el sistema no conoce, van a aparecer acá con la categoría sugerida.</p></section>
+    <section class="card arts" id="r-cpend" aria-labelledby="h-r3">
+      <div class="card-h"><h2 id="h-r3">Clientes nuevos, sin tipo</h2><span class="nota">Hasta que tengan tipo, en el informe para la marca van como consumidor final</span></div>
+      <ul class="filas" id="r-clis"></ul>
+    </section>
+    <section class="card arts" id="r-cvacio" hidden><p class="vacio-p">No quedan clientes sin tipo. Los clientes nuevos de cada carga van a aparecer acá con el tipo sugerido.</p></section>
     <section class="card arts" id="r-confc" aria-labelledby="h-r2" hidden>
-      <div class="card-h"><h2 id="h-r2">Confirmados</h2><span class="nota">Quedan guardados para todos los meses</span></div>
+      <div class="card-h"><h2 id="h-r2">Confirmadas</h2><span class="nota">Quedan guardados para todos los meses</span></div>
       <ul class="filas" id="r-conf"></ul>
     </section>
   </div>
@@ -595,6 +707,9 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
 .exc form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px 14px;align-items:end;padding:18px 26px 22px;border-top:1px solid var(--line);background:#FAFBFE;border-radius:0 0 15px 15px}
 .exc form label span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
 .exc form .msg{grid-column:1/-1;font-size:13px;color:var(--muted);min-height:18px}
+.band2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.pz-nota{padding:12px 26px 18px;font-size:13px;color:var(--muted)}
+.prom{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 @media (max-width:900px){
   .esq-f{padding:4px 18px 12px}
   .rf{grid-template-columns:minmax(0,1fr) 124px}
@@ -659,6 +774,18 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
         <div class="msg" id="x-msg" role="status"></div>
       </form>
     </section>
+    <div class="band band2">
+      <section class="card" aria-labelledby="h-e5">
+        <div class="card-h"><h2 id="h-e5">Personas y zonas</h2><span class="nota">Cada zona se liquida aparte; el básico va solo en la principal</span></div>
+        <div class="xh" id="pz-cab" aria-hidden="true"></div>
+        <div id="pz-lista"></div>
+        <p class="pz-nota" id="pz-nota"></p>
+      </section>
+      <section class="card" aria-labelledby="h-e6">
+        <div class="card-h"><h2 id="h-e6">Ítems del recibo</h2><span class="ejemplo">Valores de ejemplo</span></div>
+        <div class="esq-f" id="e-recibo"></div>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -674,7 +801,7 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
 .liq button.go{background:var(--turq);border-color:var(--turq);color:var(--deep)}
 .liq button.go:hover{background:#3CF0B9}
 .liq button[disabled]{opacity:.5;cursor:not-allowed}
-.lt-h,.lt{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(4,minmax(104px,1fr)) minmax(130px,1.1fr);gap:0 18px;align-items:center;padding-left:26px;padding-right:26px}
+.lt-h,.lt{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(5,minmax(96px,1fr)) minmax(124px,1.1fr);gap:0 18px;align-items:center;padding-left:26px;padding-right:26px}
 .lt-h{margin-top:14px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .lt-h .r,.lt .r{text-align:right}
 .lt{padding-top:12px;padding-bottom:12px;border-bottom:1px solid #EDF1F8}
@@ -683,7 +810,12 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
 .lt .x small{display:block;font-size:12.5px;color:var(--muted)}
 .m-lab2{display:none}
 .lt .tt{font-weight:700;white-space:nowrap}
+.lt .tt small{display:block;font-size:12px;font-weight:400;color:var(--muted);white-space:normal}
+.mute{color:var(--muted);font-size:13px}
 .lt.tot{border-bottom:0;font-weight:700;padding-bottom:16px}
+.nov .xh,.nov .xr{--cols:minmax(170px,1.4fr) 130px 130px minmax(140px,1fr)}
+.nov .in{max-width:110px}
+.nov .xr:last-child{border-bottom:0;padding-bottom:16px}
 .z-hist{margin-top:12px}
 .z-hist li{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 1fr auto;gap:4px 18px;align-items:center;padding:12px 26px;border-top:1px solid #EDF1F8}
 .z-hist li:first-child{border-top-color:var(--line)}
@@ -727,9 +859,14 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
         <button type="button" id="z-cerrar"></button>
       </aside>
     </div>
+    <section class="card nov" aria-labelledby="h-z5">
+      <div class="card-h"><h2 id="h-z5">Novedades del mes</h2><span class="nota">Vacaciones y suspensiones que entran en el recibo</span></div>
+      <div class="xh" id="nv-cab" aria-hidden="true"></div>
+      <div id="nv-lista"></div>
+    </section>
     <section class="card liqt" aria-labelledby="z-tit">
       <div class="card-h"><h2 id="z-tit"></h2><div class="acc no-print"><button type="button" class="btn s" data-a="csv">Descargar para sueldos (CSV)</button><button type="button" class="btn s" data-a="pdf">Imprimir o guardar en PDF</button></div></div>
-      <div class="lt-h" aria-hidden="true"><span>Persona</span><span class="r">Básico</span><span class="r">Objetivo en kilos</span><span class="r">Comisiones</span><span class="r">Cobranza e incentivos</span><span class="r">Total</span></div>
+      <div class="lt-h" aria-hidden="true"><span>Persona</span><span class="r">Básico</span><span class="r">Objetivo en kilos</span><span class="r">Comisiones</span><span class="r">Cobranza e incentivos</span><span class="r">Novedades</span><span class="r">Total</span></div>
       <ul class="filas" id="z-lista"></ul>
     </section>
     <section class="card no-print" aria-labelledby="h-z4">
@@ -739,9 +876,146 @@ select.in{appearance:none;padding-right:30px;background:#fff url("data:image/svg
   </div>
 </section>
 
+<!-- ===================== Informe para la marca ===================== -->
+<style>
+.mk-sem{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.mk-sem th{font-size:12.5px;font-weight:400;color:var(--muted);text-align:right;padding:0 0 9px;border-bottom:1px solid var(--line)}
+.mk-sem td{padding:11px 0;border-bottom:1px solid #EDF1F8;text-align:right}
+.mk-sem th:first-child,.mk-sem td:first-child{text-align:left;padding-left:26px}
+.mk-sem th:last-child,.mk-sem td:last-child{padding-right:26px}
+.mk-sem tr:last-child td{border-bottom:0}
+.mk-sem .sube{color:#0A8A62;font-weight:700}.mk-sem .baja{color:var(--ink);font-weight:700}
+.cod-l li,.map-l li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(150px,1fr);gap:4px 16px;align-items:center;padding:10px 26px;border-top:1px solid #EDF1F8}
+.cod-l li b,.map-l li b{display:block;font-weight:700}
+.cod-l li span,.map-l li span{display:block;font-size:12.5px;color:var(--muted)}
+.cod-l .ok-cod{font-weight:700;text-align:right}
+.acc-l li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:13px 26px;border-top:1px solid #EDF1F8}
+.acc-l b{display:block;font-weight:700}.acc-l span{display:block;font-size:13px;color:var(--muted)}
+.acc-l .pc{font-weight:700;white-space:nowrap}
+.acc-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px;align-items:end;padding:16px 26px 20px;border-top:1px solid var(--line);background:#FAFBFE;border-radius:0 0 15px 15px}
+.acc-f label span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.acc-f .msg{grid-column:1/-1;font-size:13px;color:var(--muted);min-height:18px}
+.acc-f .ancho{grid-column:span 2}
+.mk-tab-w{overflow-x:auto;margin-top:12px;border-top:1px solid var(--line)}
+.mk-tab{width:100%;min-width:1240px;border-collapse:collapse;font-size:13px}
+.mk-tab th{position:sticky;top:0;font-weight:700;font-size:12px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mk-tab th.g{background:#E9ECF2}.mk-tab th.v{background:#E2F3E1}
+.mk-tab td{padding:8px 10px;border-bottom:1px solid #EDF1F8;white-space:nowrap}
+.mk-tab td.v{background:#F4FBF3}
+.mk-tab .r{text-align:right}
+.mk-tab tr.rev td{background:#FFF7E8}
+.mk-tab tr.rev td.v{background:#F4F1DF}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 26px 0;font-size:13px;color:var(--muted)}
+.ley i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ley .g{background:#E9ECF2}.ley .v{background:#E2F3E1}.ley .w{background:#FFE9C2}
+.mk-acc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 26px 18px}
+@media (max-width:900px){
+  .mk-sem th:first-child,.mk-sem td:first-child{padding-left:18px}.mk-sem th:last-child,.mk-sem td:last-child{padding-right:18px}
+  .cod-l li,.map-l li{grid-template-columns:minmax(0,1fr);padding:12px 18px}
+  .acc-l li{grid-template-columns:minmax(0,1fr) auto;padding:13px 18px}.acc-l li .btn{grid-column:1/-1;justify-self:start}
+  .acc-f{grid-template-columns:minmax(0,1fr);padding:16px 18px 20px}.acc-f .ancho{grid-column:auto}
+  .ley,.mk-acc{padding-left:18px;padding-right:18px}
+}
+</style>
+<section class="view" id="v-marca" hidden>
+  <div class="wrap">
+    <div class="head">
+      <div class="head-id">
+        <div class="crumb" id="mk-crumb"></div>
+        <h1>Informe para la marca</h1>
+        <p>La venta del mes en el formato de la marca principal: solo sus artículos, con sus códigos y sus categorías de cliente. Las acciones comerciales se cargan antes de exportar.</p>
+      </div>
+      <span class="ejemplo">Marca y códigos de ejemplo</span>
+    </div>
+    <div class="band">
+      <section class="card" aria-labelledby="h-mk1">
+        <div class="card-h"><h2 id="h-mk1">Avance de la marca en volumen</h2><span class="nota">El que se manda todas las semanas</span></div>
+        <table class="mk-sem" id="mk-sem"></table>
+      </section>
+      <section class="card chk" aria-labelledby="h-mk2">
+        <div class="card-h"><h2 id="h-mk2">Antes de exportar</h2><span class="nota" id="mk-cuenta"></span></div>
+        <ul id="mk-checks"></ul>
+      </section>
+    </div>
+    <section class="card paso" aria-labelledby="h-mk3">
+      <div class="paso-n" aria-hidden="true">1</div>
+      <div><h2 id="h-mk3">Códigos de la marca</h2><p class="sub">Cada artículo de la marca con su código propio y el de la marca. Se cargan una sola vez.</p></div>
+    </section>
+    <section class="card" aria-label="Códigos de la marca"><ul class="cod-l" id="mk-cods"></ul></section>
+    <section class="card paso" aria-labelledby="h-mk4">
+      <div class="paso-n" aria-hidden="true">2</div>
+      <div><h2 id="h-mk4">Categorías de cliente</h2><p class="sub">Los tipos de cliente de uso interno no cambian: el informe los agrupa en las categorías que pide la marca. Lo que no entra en ninguna va como consumidor final.</p></div>
+    </section>
+    <section class="card" aria-label="Categorías de cliente"><ul class="map-l" id="mk-map"></ul></section>
+    <section class="card paso" aria-labelledby="h-mk5">
+      <div class="paso-n" aria-hidden="true">3</div>
+      <div><h2 id="h-mk5">Acciones comerciales del mes</h2><p class="sub">Por fecha, por cliente o por volumen, en formato 10 + 2 o en porcentaje. Explican los precios por debajo de la lista.</p></div>
+    </section>
+    <section class="card exc" aria-label="Acciones comerciales">
+      <ul class="acc-l" id="mk-acc"></ul>
+      <form class="acc-f" id="ac-form" autocomplete="off">
+        <label><span>Cómo se aplica</span><select class="in" id="ac-tipo"><option value="fecha">Por fecha</option><option value="cliente">Por cliente</option><option value="volumen">Por volumen</option></select></label>
+        <label><span>A qué artículos</span><select class="in" id="ac-arts"></select></label>
+        <label class="ac-fecha"><span>Desde el día</span><input class="in" id="ac-desde" type="number" min="1" max="30" value="16"></label>
+        <label class="ac-fecha"><span>Hasta el día</span><input class="in" id="ac-hasta" type="number" min="1" max="30" value="30"></label>
+        <label class="ac-cliente ancho" hidden><span>Cliente</span><select class="in" id="ac-cli"></select></label>
+        <label class="ac-volumen" hidden><span>Desde cuántos kg en el mes</span><input class="in" id="ac-min" type="number" min="1" value="50"></label>
+        <label><span>Formato</span><select class="in" id="ac-form-t"><option value="nm">Bonificación (10 + 2)</option><option value="pct">Porcentaje</option></select></label>
+        <label class="ac-nm"><span>Lleva</span><input class="in" id="ac-n" type="number" min="1" value="10"></label>
+        <label class="ac-nm"><span>Bonifica</span><input class="in" id="ac-m" type="number" min="1" value="2"></label>
+        <label class="ac-pct" hidden><span>Descuento %</span><input class="in" id="ac-v" type="number" min="0.5" step="0.5" value="5"></label>
+        <label class="ancho"><span>Detalle</span><input class="in" id="ac-desc" maxlength="80" placeholder="Por ejemplo: autorizada por teléfono"></label>
+        <button type="submit" class="btn">Cargar la acción</button>
+        <div class="msg" id="ac-msg" role="status"></div>
+      </form>
+    </section>
+    <section class="card paso" aria-labelledby="h-mk6">
+      <div class="paso-n" aria-hidden="true">4</div>
+      <div><h2 id="h-mk6">Vista previa y exportar</h2><p class="sub" id="mk-sub"></p></div>
+    </section>
+    <section class="card" aria-label="Vista previa del informe">
+      <div class="ley"><span><i class="g"></i>Se manda a la marca</span><span><i class="v"></i>Control interno, no se manda</span><span><i class="w"></i>Para revisar</span></div>
+      <div class="fil"><div class="field"><span class="lab" id="lab-mkf">Mostrar</span><div class="seg" role="group" aria-labelledby="lab-mkf"><button type="button" data-mkf="todas" aria-pressed="true">Todas las líneas</button><button type="button" data-mkf="rev" aria-pressed="false">Solo para revisar</button></div></div></div>
+      <div class="mk-tab-w"><table class="mk-tab" id="mk-tab"></table></div>
+      <div class="mk-acc"><span class="nota" id="mk-pie"></span><div class="acc"><button type="button" class="btn s pri" data-a="csv-marca">Descargar para la marca</button><button type="button" class="btn s" data-a="csv-marca-ctrl">Descargar con las columnas de control</button></div></div>
+    </section>
+  </div>
+</section>
+
     </main>
   </div>
 </div>
+
+<!-- ===================== Ficha del cliente ===================== -->
+<style>
+dialog.ficha{width:min(820px,calc(100% - 28px))}
+.fi-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.fi-h h2{font:900 22px/1.05 var(--display);text-transform:uppercase}
+.fi-x{flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:pointer;font-size:18px;line-height:1}
+.fi-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;border:1px solid var(--line);border-radius:12px}
+.fi-res div{padding:10px 14px}.fi-res div+div{border-left:1px solid var(--line)}
+.fi-res span{display:block;font-size:12.5px;color:var(--muted)}.fi-res b{display:block;font-size:17px;font-weight:700}
+.fi-res .act b{color:var(--blue)}
+.fi-b{margin-top:14px}
+.fi-tab{max-height:48vh;overflow:auto;margin-top:10px;border-top:1px solid var(--line)}
+.fi-tab table{width:100%;border-collapse:collapse;font-size:13.5px}
+.fi-tab th{position:sticky;top:0;background:#fff;font-size:12px;font-weight:400;color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.fi-tab th:first-child,.fi-tab td:first-child{text-align:left}
+.fi-tab td{padding:8px 6px;border-bottom:1px solid #EDF1F8;text-align:right;white-space:nowrap}
+.fi-tab td:first-child{white-space:normal}
+.fi-tab td small{display:block;font-size:12px;color:var(--muted)}
+.fi-tab tr.cg td{background:var(--paper);font-weight:700;font-size:12.5px}
+.fi-tab tr.dejo td{background:#FFF7E8}
+@media (max-width:640px){.fi-res{grid-template-columns:repeat(2,minmax(0,1fr))}.fi-res div:nth-child(3){border-left:0}.fi-res div:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<dialog id="ficha" class="ficha" aria-labelledby="fi-nom">
+  <div class="dlg">
+    <div class="fi-h"><div><h2 id="fi-nom"></h2><p id="fi-sub"></p></div><button type="button" class="fi-x" id="fi-x" aria-label="Cerrar">×</button></div>
+    <div class="fi-res" id="fi-res"></div>
+    <label class="field buscar fi-b"><span class="lab">Buscar artículo</span><input class="in" id="fi-q" type="search" placeholder="Nombre o código, cualquier parte" autocomplete="off"></label>
+    <div class="fi-tab" id="fi-tab"></div>
+  </div>
+</dialog>
 
 <!-- ===================== Mensaje de avance ===================== -->
 <style>
@@ -784,7 +1058,7 @@ const ESQUEMAS = {
   sucursal: {
     nombre: "Sucursal", resumen: "Kilos de la línea seca",
     mide: "Kilos por categoría de la línea seca",
-    basico: 0.15, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: false,
+    basico: 0.15, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: false, minimo: 0.35,
     comisiones: [
       { id: "g1", grupo: "Grupo 1 de categorías", tasa: 0.008 },
       { id: "g2", grupo: "Grupo 2 de categorías", tasa: 0.015 },
@@ -794,23 +1068,29 @@ const ESQUEMAS = {
   preventa: {
     nombre: "Preventa", resumen: "Kilos de la línea fría y cobertura",
     mide: "Kilos por categoría de la línea fría y cobertura de clientes",
-    basico: 0.18, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: true,
+    basico: 0.18, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: true, minimo: 0.35,
     comisiones: [
       { id: "g1", grupo: "Grupo 1 de categorías", tasa: 0.008 },
-      { id: "g2", grupo: "Grupo 2 de categorías", tasa: 0.015 }
+      { id: "g2", grupo: "Grupo 2 de categorías", tasa: 0.015 },
+      { id: "fuera", grupo: "Venta fuera de su rubro", sobre: "la venta fuera de su rubro", tasa: 0.005, opcional: true }
     ]
   },
   corredor: {
     nombre: "Corredor de zona", resumen: "Kilos de la línea seca y cobertura",
     mide: "Kilos por categoría de la línea seca y cobertura de clientes",
-    basico: 0.18, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: true,
+    basico: 0.18, variable: 0.75, factorBase: 1, topeCategoria: 1.5, topeTotal: 1.3, usaCobertura: true, minimo: 0.35,
     comisiones: [
       { id: "g1", grupo: "Grupo 1 de categorías", tasa: 0.008 },
-      { id: "g2", grupo: "Grupo 2 de categorías", tasa: 0.015 }
+      { id: "g2", grupo: "Grupo 2 de categorías", tasa: 0.015 },
+      { id: "fuera", grupo: "Venta fuera de su rubro", sobre: "la venta fuera de su rubro", tasa: 0.005, opcional: true }
     ]
   }
 };
 const ESQUEMAS_INI = JSON.parse(JSON.stringify(ESQUEMAS));
+
+/* Ítems del recibo, iguales para todos los esquemas (valores de ejemplo, inventados). */
+const RECIBO = { vacDia: 0.01, suspDia: 1 / 30, sac: false, retencion: 0.17 };
+const RECIBO_INI = { ...RECIBO };
 
 /* Categorías generales de una distribuidora de alimentos, inventadas para el ejemplo.
    categoría: [nombre, objetivo kg, vendido kg, peso %, clientes objetivo, clientes que compraron] */
@@ -824,6 +1104,8 @@ const CATS_PREV_2 = [["Lácteos", 1290, 646.3, 20, 20, 19], ["Quesos", 600, 594.
 
 const CATS_CORR_1 = [["Fideos y arroz", 3100, 5469.8, 15, 39, 29], ["Infusiones", 1950, 2998.5, 14, 33, 29], ["Aceites y aderezos", 2530, 4675.4, 12, 12, 11], ["Conservas", 1790, 1870.7, 10, 18, 11], ["Galletitas", 1380, 1125.1, 10, 33, 20], ["Legumbres", 850, 645.2, 8, 32, 24], ["Golosinas", 770, 778.9, 8, 35, 35], ["Bebidas", 4220, 4046.7, 8, 15, 13], ["Snacks", 540, 595.2, 8, 25, 21], ["Limpieza", 1450, 958.0, 7, 40, 25]];
 
+const CATS_CORR_1B = [["Fideos y arroz", 780, 610.0, 15, 14, 11], ["Infusiones", 520, 398.0, 14, 12, 9], ["Aceites y aderezos", 610, 402.0, 12, 10, 7], ["Conservas", 380, 250.0, 10, 8, 5], ["Galletitas", 340, 301.0, 10, 13, 10], ["Legumbres", 210, 120.0, 8, 9, 6], ["Golosinas", 190, 171.0, 8, 12, 11], ["Bebidas", 1150, 962.0, 8, 10, 8], ["Snacks", 150, 88.0, 8, 9, 5], ["Limpieza", 330, 214.0, 7, 11, 7]];
+
 const CATS_CORR_2 = [["Fideos y arroz", 2100, 2196.5, 15, 39, 28], ["Infusiones", 2060, 1558.3, 14, 27, 26], ["Aceites y aderezos", 1750, 737.2, 12, 21, 14], ["Conservas", 1100, 597.2, 10, 16, 12], ["Galletitas", 970, 999.6, 10, 47, 24], ["Legumbres", 920, 1074.1, 8, 20, 20], ["Golosinas", 760, 633.6, 8, 38, 34], ["Bebidas", 5210, 4933.0, 8, 34, 31], ["Snacks", 540, 283.4, 8, 45, 41], ["Limpieza", 1170, 1314.3, 7, 32, 20]];
 
 function aCategorias(filas) {
@@ -836,38 +1118,45 @@ const INC_VENTAS = { label: "Incentivo por superar el objetivo en pesos", monto:
 const INC_COBRANZA = { label: "Incentivo de cobranza", monto: 35000, regla: "cobranza" };
 
 const PERSONAS_INI = [
-  { id: "suc-a", nombre: "Sucursal A", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000,
+  { id: "suc-a", semilla: 900, nombre: "Sucursal A", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000, cartera: 24,
+    extras: [["Lácteos", 520], ["Quesos", 190], ["Embutidos", 160], ["Yogures y postres", 210], ["Huevos", 260]],
     cats: aCategorias(CATS_SUC_A), ventas: { g1: 3862450.30, g2: 4215980.75, fria: 9640310.40 }, objetivoVentas: 30500000,
     incentivos: [INC_VENTAS], para: "al encargado de la sucursal" },
-  { id: "suc-b", nombre: "Sucursal B", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000,
+  { id: "suc-b", semilla: 937, nombre: "Sucursal B", tipo: "Sucursales", esquema: "sucursal", recibo: 1180000, cartera: 26,
+    extras: [["Lácteos", 640], ["Quesos", 240], ["Embutidos", 210], ["Yogures y postres", 280], ["Tapas y masas", 150], ["Huevos", 330]],
     cats: aCategorias(CATS_SUC_B), ventas: { g1: 9204115.60, g2: 5873340.10, fria: 12980455.25 }, objetivoVentas: 29800000,
     incentivos: [INC_VENTAS], para: "a la encargada de la sucursal" },
-  { id: "prev-1", nombre: "Martín Rivas", tipo: "Preventa", esquema: "preventa", recibo: 1180000, cartera: 78,
+  { id: "prev-1", semilla: 974, nombre: "Martín Rivas", tipo: "Preventa", esquema: "preventa", recibo: 1180000, cartera: 78,
     cats: aCategorias(CATS_PREV_1), ventas: { g1: 15420300.85, g2: 2690115.40 }, objetivoVentas: 26200000,
     cobranza: { pct: 0.04, saldoCtaCte: 0.46, tope: 0.40 },
     incentivos: [INC_COBRANZA], para: "a Martín Rivas" },
-  { id: "prev-2", nombre: "Lucía Paredes", tipo: "Preventa", esquema: "preventa", recibo: 1180000, cartera: 66,
+  { id: "prev-2", semilla: 1011, nombre: "Lucía Paredes", tipo: "Preventa", esquema: "preventa", recibo: 1180000, cartera: 66,
     cats: aCategorias(CATS_PREV_2), ventas: { g1: 20115870.20, g2: 3204660.95 }, objetivoVentas: 24500000,
     cobranza: { pct: 0.04, saldoCtaCte: 0.31, tope: 0.40 },
     incentivos: [INC_COBRANZA], para: "a Lucía Paredes" },
-  { id: "corr-1", nombre: "Andrés Zamora", tipo: "Corredores de zona", zona: "Zona 1", esquema: "corredor", recibo: 1150000, cartera: 74,
-    cats: aCategorias(CATS_CORR_1), ventas: { g1: 66310480.90, g2: 14280950.35 }, objetivoVentas: 91000000,
+  { id: "corr-1", semilla: 1048, nombre: "Andrés Zamora", tipo: "Corredores de zona", zona: "Zona 1", esquema: "corredor", recibo: 1150000, cartera: 74,
+    zonas: ["corr-1", "corr-1b"], extras: [["Lácteos", 118], ["Quesos", 56]], fueraDeRubro: true,
+    cats: aCategorias(CATS_CORR_1), ventas: { g1: 66310480.90, g2: 14280950.35, fuera: 795400.00 }, objetivoVentas: 91000000,
     incentivos: [INC_VENTAS], para: "a Andrés Zamora" },
-  { id: "corr-2", nombre: "Carolina Lagos", tipo: "Corredores de zona", zona: "Zona 2", esquema: "corredor", recibo: 1150000, cartera: 61,
+  { id: "corr-1b", semilla: 1122, nombre: "Andrés Zamora", tipo: "Corredores de zona", zona: "Zona 3", esquema: "corredor", recibo: 1150000, cartera: 28,
+    zonas: ["corr-1", "corr-1b"], zonaAdicional: "corr-1",
+    cats: aCategorias(CATS_CORR_1B), ventas: { g1: 13600000.00, g2: 2950000.00 }, objetivoVentas: 19000000,
+    incentivos: [INC_VENTAS], para: "a Andrés Zamora" },
+  { id: "corr-2", semilla: 1085, nombre: "Carolina Lagos", tipo: "Corredores de zona", zona: "Zona 2", esquema: "corredor", recibo: 1150000, cartera: 61,
     cats: aCategorias(CATS_CORR_2), ventas: { g1: 51870230.45, g2: 15116400.70 }, objetivoVentas: 74000000,
     incentivos: [INC_VENTAS], para: "a Carolina Lagos" }
 ];
 /* PERSONAS es el estado vigente: se rearma con reconstruir() cada vez que cambia algo (carga, artículos, reglas, excepciones). */
 const PERSONAS = [];
 
-/* ----- Carga de ejemplo: el último archivo del mes, uno por sistema ----- */
+/* ----- Carga de ejemplo: el último archivo del mes, uno por razón social ----- */
 const CARGA = {
   corte: "lunes 30/11 a las 19:40",
   archivos: [
-    { id: "a", sistema: "Sistema A", detalle: "Línea seca: sucursales y corredores", nombre: "ventas_sistema-a_2026-11-30.xlsx",
-      lineas: 18412, remitos: 6085, facturas: 11903, notas: 424, periodo: "1 al 30 de noviembre", vendedores: "4 de 4", nuevos: 1 },
-    { id: "b", sistema: "Sistema B", detalle: "Línea fría: preventa", nombre: "ventas_sistema-b_2026-11-30.xlsx",
-      lineas: 9236, remitos: 3010, facturas: 6071, notas: 155, periodo: "1 al 30 de noviembre", vendedores: "2 de 2", nuevos: 1 }
+    { id: "a", sistema: "Razón social A", detalle: "Línea seca: sucursales y corredores", nombre: "ventas_razon-social-a_2026-11-30.xlsx",
+      lineas: 18412, remitos: 6085, facturas: 11903, notas: 424, periodo: "1 al 30 de noviembre", vendedores: "5 de 5", nuevos: 1, clientesNuevos: 0 },
+    { id: "b", sistema: "Razón social B", detalle: "Línea fría: preventa", nombre: "ventas_razon-social-b_2026-11-30.xlsx",
+      lineas: 9236, remitos: 3010, facturas: 6071, notas: 155, periodo: "1 al 30 de noviembre", vendedores: "2 de 2", nuevos: 1, clientesNuevos: 1 }
   ]
 };
 const CARGAS_PREVIAS = [
@@ -877,36 +1166,39 @@ const CARGAS_PREVIAS = [
 
 /* ----- Artículos nuevos: los que el sistema no conoce todavía. Hasta que se confirman, sus kilos no suman. ----- */
 const ARTICULOS = [
-  { id: "n1", codigo: "A-10482", nombre: "Fideos tirabuzón x 500 g", sistema: "Sistema A", visto: "martes 24/11", kgUnidad: 0.5,
+  { id: "n1", codigo: "A-10482", nombre: "Fideos tirabuzón x 500 g", sistema: "Razón social A", visto: "martes 24/11", kgUnidad: 0.5,
     seca: "Fideos y arroz", fria: "", porque: "Por el nombre: «fideos».", ventas: [{ persona: "suc-a", kg: 60 }, { persona: "corr-1", kg: 180 }] },
-  { id: "n2", codigo: "A-10497", nombre: "Yerba mate suave x 1 kg", sistema: "Sistema A", visto: "martes 24/11", kgUnidad: 1,
+  { id: "n2", codigo: "A-10497", nombre: "Yerba mate suave x 1 kg", sistema: "Razón social A", visto: "martes 24/11", kgUnidad: 1,
     seca: "Infusiones", fria: "", porque: "Por artículos parecidos que ya tienen categoría.", ventas: [{ persona: "suc-b", kg: 24 }, { persona: "corr-2", kg: 90 }] },
-  { id: "n3", codigo: "A-10511", nombre: "Galletitas surtidas x 400 g", sistema: "Sistema A", visto: "miércoles 25/11", kgUnidad: 0.4,
+  { id: "n3", codigo: "A-10511", nombre: "Galletitas surtidas x 400 g", sistema: "Razón social A", visto: "miércoles 25/11", kgUnidad: 0.4,
     seca: "Galletitas", fria: "", porque: "Por el nombre: «galletitas».", duda: "También podría ir en Snacks o en Golosinas. Conviene revisarla.",
     ventas: [{ persona: "corr-2", kg: 36 }, { persona: "suc-a", kg: 12 }] },
-  { id: "n4", codigo: "B-7730", nombre: "Yogur bebible de frutilla x 1 l", sistema: "Sistema B", visto: "miércoles 25/11", kgUnidad: 1,
+  { id: "n4", codigo: "B-7730", nombre: "Yogur bebible de frutilla x 1 l", sistema: "Razón social B", visto: "miércoles 25/11", kgUnidad: 1,
     seca: "", fria: "Yogures y postres", porque: "Por artículos parecidos que ya tienen categoría.", ventas: [{ persona: "prev-1", kg: 48 }, { persona: "prev-2", kg: 32 }] },
-  { id: "n5", codigo: "B-7741", nombre: "Queso rallado x 150 g", sistema: "Sistema B", visto: "jueves 26/11", kgUnidad: 0.15,
+  { id: "n5", codigo: "B-7741", nombre: "Queso rallado x 150 g", sistema: "Razón social B", visto: "jueves 26/11", kgUnidad: 0.15,
     seca: "", fria: "Quesos", porque: "Por el nombre: «queso».", ventas: [{ persona: "prev-2", kg: 9 }] },
-  { id: "n6", codigo: "A-10533", nombre: "Arvejas en lata x 350 g", sistema: "Sistema A", visto: "viernes 27/11", kgUnidad: 0.35, enCarga: true,
+  { id: "n6", codigo: "A-10533", nombre: "Arvejas en lata x 350 g", sistema: "Razón social A", visto: "viernes 27/11", kgUnidad: 0.35, enCarga: true,
     seca: "Conservas", fria: "", porque: "Por el nombre: «en lata».", ventas: [{ persona: "suc-b", kg: 21 }, { persona: "corr-1", kg: 42 }] },
-  { id: "n7", codigo: "B-7752", nombre: "Ñoquis de papa x 500 g", sistema: "Sistema B", visto: "sábado 28/11", kgUnidad: 0.5, enCarga: true,
+  { id: "n7", codigo: "B-7752", nombre: "Ñoquis de papa x 500 g", sistema: "Razón social B", visto: "sábado 28/11", kgUnidad: 0.5, enCarga: true,
     seca: "", fria: "Pastas frescas", porque: "Por el nombre: «ñoquis».", ventas: [{ persona: "prev-1", kg: 15 }] }
 ];
 
 /* ----- Excepciones: cuando se decide pagar distinto a la regla, queda anotado quién lo aprobó y por qué ----- */
-const TIPOS_EXCEPCION = { "sin-cobertura": "Liquidar sin ponderar por cobertura", "sin-tope": "Liquidar sin el tope total" };
+const TIPOS_EXCEPCION = { "sin-cobertura": "Liquidar sin ponderar por cobertura", "sin-tope": "Liquidar sin el tope total", "promedio": "Usar de objetivo el promedio de los últimos 3 meses" };
 const EXCEPCIONES_INI = [
   { id: "x1", persona: "prev-1", tipo: "sin-cobertura", motivo: "Recibió una cartera nueva a mitad de mes.", aprobo: "Gerencia comercial", fecha: "24/11" }
 ];
 
 const HISTORIAL = [
-  { mes: "Octubre 2026", personas: 6, total: 7912480.35, cerrado: "2/11" },
-  { mes: "Septiembre 2026", personas: 6, total: 7640215.90, cerrado: "1/10" }
+  { mes: "Octubre 2026", personas: 7, total: 9412480.35, cerrado: "2/11" },
+  { mes: "Septiembre 2026", personas: 7, total: 9140215.90, cerrado: "1/10" }
 ];
 
+const NOVEDADES_INI = { "prev-2": { vac: 5 }, "suc-b": { susp: 1 } };
 function estadoInicial() {
-  return { carga: false, archivos: {}, confirmados: {}, excepciones: JSON.parse(JSON.stringify(EXCEPCIONES_INI)), pesos: {}, objetivos: {}, checks: {}, cerrado: false };
+  const nov = {}; PERSONAS_INI.forEach(p => { nov[p.id] = { vac: 0, susp: 0, ...(NOVEDADES_INI[p.id] || {}) }; });
+  return { carga: false, archivos: {}, confirmados: {}, excepciones: JSON.parse(JSON.stringify(EXCEPCIONES_INI)), pesos: {}, objetivos: {}, checks: {}, cerrado: false,
+    novedades: nov, clientesConf: {}, acciones: JSON.parse(JSON.stringify(typeof ACCIONES_INI !== "undefined" ? ACCIONES_INI : [])), mapaTipos: { ...(typeof MAPA_TIPOS_INI !== "undefined" ? MAPA_TIPOS_INI : {}) }, codMarca: {} };
 }
 function articulosVisibles(est) { return ARTICULOS.filter(a => !a.enCarga || est.carga); }
 function articulosPendientes(est) { return articulosVisibles(est).filter(a => !est.confirmados[a.id]); }
@@ -916,13 +1208,15 @@ function r1(n) { return Math.round(n * 10) / 10; }
 function r2(n) { return Math.round(n * 100) / 100; }
 
 /* Rearma PERSONAS y PERIODO desde los datos iniciales más lo que diga el estado. Siempre parte de cero: no acumula. */
+var VER_DATOS = 0, EST_DATOS = null;
 function reconstruir(est) {
+  VER_DATOS++; EST_DATOS = est;
   const base = JSON.parse(JSON.stringify(PERSONAS_INI));
   Object.assign(PERIODO, PERIODO_INI);
   if (est.carga) { PERIODO.diasTrab = PERIODO.diasHab; PERIODO.corte = CARGA.corte; }
   const k = PERIODO_INI.diasHab / PERIODO_INI.diasTrab;
   base.forEach((p, i) => {
-    const r = rng(900 + i * 37);
+    const r = rng(p.semilla || 900 + i * 37);
     p.cats.forEach(c => {
       const pe = est.pesos[p.esquema] && est.pesos[p.esquema][c.nombre];
       if (pe != null) c.peso = pe;
@@ -938,6 +1232,12 @@ function reconstruir(est) {
       for (const g in p.ventas) p.ventas[g] = r2(p.ventas[g] * k * (0.94 + r() * 0.16));
       if (p.cobranza) p.cobranza.saldoCtaCte = Math.max(0.2, r2(p.cobranza.saldoCtaCte - 0.08));
     }
+    const rx = rng((p.semilla || 900) + 5000);
+    p.extras = (p.extras || []).map(x => ({ nombre: x[0], vol: est.carga ? r1(x[1] * k * (0.9 + rx() * 0.25)) : x[1] }));
+    if (est.excepciones.some(x => x.persona === p.id && x.tipo === "promedio") && typeof promedio3 === "function")
+      p.cats.forEach(c => { const pr = promedio3(p.id, c.nombre); if (pr) c.obj = pr; });
+    const nv = (est.novedades || {})[p.id];
+    if (nv) p.novedades = { ...nv };
     p.cobertura = (p.reglas || ESQUEMAS[p.esquema]).usaCobertura && !est.excepciones.some(x => x.persona === p.id && x.tipo === "sin-cobertura");
     p.sinTope = est.excepciones.some(x => x.persona === p.id && x.tipo === "sin-tope");
   });
@@ -990,10 +1290,15 @@ function calcular(p, modo, conCobertura, per) {
   const ventasTotal = Object.values(p.ventas).reduce((s, v) => s + v, 0);
 
   const lineas = [];
-  lineas.push({ tipo: "basico", label: "Básico", detalle: pct0(e.basico) + " de la base", monto: r2(base * e.basico) });
-  lineas.push({ tipo: "objetivo", label: "Objetivo de venta en kilos", detalle: pct2(cumpl) + " de " + pesos0(bolsa), monto: r2(bolsa * cumpl), clave: true });
-  e.comisiones.forEach(c => lineas.push({ tipo: "comision", label: "Comisión " + pctN(c.tasa) + " sobre " + (c.sobre || "venta"),
-    detalle: "sobre " + pesos0(p.ventas[c.id] || 0), monto: r2((p.ventas[c.id] || 0) * c.tasa) }));
+  if (p.zonaAdicional) lineas.push({ tipo: "basico", label: "Básico", detalle: "Lo cobra una sola vez, en su zona principal", monto: 0, estado: "na" });
+  else lineas.push({ tipo: "basico", label: "Básico", detalle: pct0(e.basico) + " de la base", monto: r2(base * e.basico) });
+  const minimo = e.minimo || 0, habilita = cumpl >= minimo;
+  lineas.push({ tipo: "objetivo", label: "Objetivo de venta en kilos", detalle: habilita ? pct2(cumpl) + " de " + pesos0(bolsa) : pct2(cumpl) + ": no llega al mínimo de " + pct0(minimo) + " para cobrar la parte variable",
+    monto: habilita ? r2(bolsa * cumpl) : 0, clave: habilita, estado: habilita ? undefined : "no" });
+  e.comisiones.forEach(c => {
+    if (c.opcional && !(p.ventas[c.id] > 0)) return;
+    lineas.push({ tipo: "comision", label: "Comisión " + pctN(c.tasa) + " sobre " + (c.sobre || "venta"), detalle: "sobre " + pesos0(p.ventas[c.id] || 0), monto: r2((p.ventas[c.id] || 0) * c.tasa) });
+  });
   if (p.cobranza) {
     const ok = p.cobranza.saldoCtaCte <= p.cobranza.tope;
     lineas.push({ tipo: "extra", label: "Objetivo de cobranza", detalle: "saldo en cuenta corriente " + pct0(p.cobranza.saldoCtaCte) + ", tope " + pct0(p.cobranza.tope),
@@ -1005,14 +1310,251 @@ function calcular(p, modo, conCobertura, per) {
     if (i.regla === "cobranza") { ok = !!p.cobranza && p.cobranza.saldoCtaCte <= p.cobranza.tope; detalle = ok ? "cobranza dentro del tope" : "cobranza fuera del tope"; }
     lineas.push({ tipo: "extra", label: i.label, detalle, monto: ok ? i.monto : 0, estado: ok ? "ok" : "no" });
   });
+  const nv = p.novedades || {};
+  if (nv.vac) lineas.push({ tipo: "novedad", label: "Adicional de vacaciones", detalle: nv.vac + (nv.vac === 1 ? " día" : " días") + " × " + pctN(RECIBO.vacDia) + " de la base", monto: r2(base * RECIBO.vacDia * nv.vac) });
+  if (nv.susp) lineas.push({ tipo: "novedad", label: "Suspensión", detalle: nv.susp + (nv.susp === 1 ? " día" : " días") + " × 1/" + Math.round(1 / RECIBO.suspDia) + " de la base", monto: -r2(base * RECIBO.suspDia * nv.susp) });
+  if (RECIBO.sac && p.novedades) lineas.push({ tipo: "novedad", label: "Aguinaldo (SAC)", detalle: "la mitad de la base (cierres de junio y diciembre)", monto: p.zonaAdicional ? 0 : r2(base / 2) });
   const total = r2(lineas.reduce((s, l) => s + l.monto, 0));
   const empujar = cats.filter(c => c.sumaAlObjetivo > 0).sort((a, b) => b.sumaAlObjetivo - a.sumaAlObjetivo).slice(0, 3);
   const por = t => r2(lineas.filter(l => l.tipo === t).reduce((s, l) => s + l.monto, 0));
   return { esquema: e, cob, base, bolsa, cats, cumplHoy, cumplCierre, cumpl, ventasTotal, lineas, total, empujar,
-    partes: { basico: por("basico"), objetivo: por("objetivo"), comision: por("comision"), extra: por("extra") } };
+    neto: r2(total * (1 - RECIBO.retencion)), habilita,
+    partes: { basico: por("basico"), objetivo: por("objetivo"), comision: por("comision"), extra: por("extra"), novedad: por("novedad") } };
 }
 /* La liquidación oficial de una persona: con cobertura salvo que tenga una excepción. */
 function liquidar(p, modo) { return calcular(p, modo, p.cobertura); }
+
+
+/* ===== Clientes, artículos y ventas por cliente (v4). Todo inventado: nombres, códigos, precios y kilos. =====
+   Las ventas de cada persona se reparten entre sus clientes y artículos, y la suma da siempre los kilos de cada categoría. */
+const MESES = ["Agosto", "Septiembre", "Octubre", "Noviembre"];
+const MES_ACT = 3;
+const RAZONES = { A: "Razón social A", B: "Razón social B" };
+const lineaDe = cat => CATEGORIAS_FRIA.includes(cat) ? "fria" : "seca";
+const razonDe = cat => lineaDe(cat) === "fria" ? "B" : "A";
+
+/* Catálogo de ejemplo: [código, artículo, categoría, kg por unidad, precio de lista por unidad, cuánto se vende, código de la marca principal]
+   El último campo solo lo llevan los artículos de la marca principal ("" = de la marca, sin el código cargado todavía). */
+const CATALOGO = [
+  ["A-10102", "Fideos spaghetti x 500 g", "Fideos y arroz", 0.5, 1150, 5], ["A-10107", "Fideos mostachol x 500 g", "Fideos y arroz", 0.5, 1150, 4],
+  ["A-10115", "Fideos al huevo x 500 g", "Fideos y arroz", 0.5, 1600, 2], ["A-10121", "Arroz largo fino x 1 kg", "Fideos y arroz", 1, 1900, 5],
+  ["A-10128", "Arroz parboil x 1 kg", "Fideos y arroz", 1, 2300, 2],
+  ["A-10204", "Yerba mate x 1 kg", "Infusiones", 1, 4800, 6], ["A-10209", "Yerba mate x 500 g", "Infusiones", 0.5, 2500, 4],
+  ["A-10213", "Té en saquitos x 50", "Infusiones", 0.1, 1400, 2], ["A-10218", "Café molido x 250 g", "Infusiones", 0.25, 5200, 1],
+  ["A-10222", "Mate cocido x 50", "Infusiones", 0.15, 1300, 2],
+  ["A-10303", "Aceite de girasol x 1,5 l", "Aceites y aderezos", 1.4, 3900, 6], ["A-10306", "Aceite de girasol x 900 ml", "Aceites y aderezos", 0.85, 2500, 4],
+  ["A-10311", "Mayonesa x 475 g", "Aceites y aderezos", 0.475, 2100, 3], ["A-10316", "Vinagre de alcohol x 1 l", "Aceites y aderezos", 1, 900, 2],
+  ["A-10320", "Kétchup x 250 g", "Aceites y aderezos", 0.25, 1200, 1],
+  ["A-10405", "Tomate triturado x 520 g", "Conservas", 0.52, 950, 6], ["A-10409", "Arvejas x 350 g", "Conservas", 0.35, 800, 3],
+  ["A-10414", "Duraznos en almíbar x 820 g", "Conservas", 0.82, 2900, 2], ["A-10419", "Atún en aceite x 170 g", "Conservas", 0.17, 2600, 2],
+  ["A-10502", "Galletitas de agua x 300 g", "Galletitas", 0.3, 1100, 5], ["A-10507", "Galletitas dulces x 250 g", "Galletitas", 0.25, 1300, 4],
+  ["A-10513", "Bizcochos de grasa x 200 g", "Galletitas", 0.2, 900, 3], ["A-10518", "Obleas x 100 g", "Galletitas", 0.1, 700, 2],
+  ["A-10601", "Lentejas x 500 g", "Legumbres", 0.5, 1700, 4], ["A-10606", "Porotos alubia x 500 g", "Legumbres", 0.5, 1900, 3],
+  ["A-10610", "Garbanzos x 500 g", "Legumbres", 0.5, 2100, 2],
+  ["A-10703", "Alfajor simple x 50 g", "Golosinas", 0.05, 600, 5], ["A-10708", "Caramelos surtidos x 800 g", "Golosinas", 0.8, 3900, 3],
+  ["A-10712", "Chocolate con leche x 100 g", "Golosinas", 0.1, 2200, 2], ["A-10717", "Chupetines x 48", "Golosinas", 0.6, 4100, 2],
+  ["A-10804", "Gaseosa cola x 2,25 l", "Bebidas", 2.25, 2900, 6], ["A-10809", "Agua mineral x 2 l", "Bebidas", 2, 1100, 4],
+  ["A-10813", "Jugo listo x 1 l", "Bebidas", 1, 1300, 3], ["A-10817", "Soda x 2 l", "Bebidas", 2, 800, 3],
+  ["A-10902", "Papas fritas x 150 g", "Snacks", 0.15, 1900, 4], ["A-10906", "Maní salado x 200 g", "Snacks", 0.2, 1300, 3],
+  ["A-10911", "Palitos salados x 100 g", "Snacks", 0.1, 700, 3],
+  ["A-11003", "Lavandina x 2 l", "Limpieza", 2, 1200, 5], ["A-11008", "Detergente x 750 ml", "Limpieza", 0.75, 1700, 4],
+  ["A-11012", "Jabón en polvo x 800 g", "Limpieza", 0.8, 3500, 3], ["A-11017", "Limpiador de pisos x 900 ml", "Limpieza", 0.9, 1300, 3],
+  ["B-7101", "Leche entera x 1 l", "Lácteos", 1, 1350, 7, "MP-20114"], ["B-7104", "Leche descremada x 1 l", "Lácteos", 1, 1400, 4, "MP-20117"],
+  ["B-7109", "Manteca x 200 g", "Lácteos", 0.2, 2800, 3, "MP-20231"], ["B-7113", "Crema de leche x 360 g", "Lácteos", 0.36, 3100, 3, "MP-20245"],
+  ["B-7118", "Dulce de leche x 400 g", "Lácteos", 0.4, 2600, 4, "MP-20302"],
+  ["B-7202", "Queso cremoso x kg", "Quesos", 1, 9800, 5, "MP-30110"], ["B-7206", "Queso de rallar x kg", "Quesos", 1, 16500, 2, "MP-30126"],
+  ["B-7211", "Queso en barra x kg", "Quesos", 1, 11200, 3], ["B-7215", "Queso untable x 300 g", "Quesos", 0.3, 2900, 3, ""],
+  ["B-7303", "Jamón cocido x kg", "Embutidos", 1, 12900, 5], ["B-7307", "Salame x kg", "Embutidos", 1, 14800, 3],
+  ["B-7312", "Mortadela x kg", "Embutidos", 1, 6900, 3], ["B-7316", "Salchichas x 6", "Embutidos", 0.225, 1700, 4],
+  ["B-7404", "Yogur bebible x 1 l", "Yogures y postres", 1, 2100, 5, "MP-40108"], ["B-7408", "Yogur firme x 120 g", "Yogures y postres", 0.12, 700, 4, "MP-40115"],
+  ["B-7413", "Postre de chocolate x 120 g", "Yogures y postres", 0.12, 750, 3], ["B-7417", "Flan x 4", "Yogures y postres", 0.4, 1900, 2],
+  ["B-7502", "Tallarines frescos x 500 g", "Pastas frescas", 0.5, 2300, 4], ["B-7507", "Ravioles x 500 g", "Pastas frescas", 0.5, 3400, 3],
+  ["B-7511", "Sorrentinos x 500 g", "Pastas frescas", 0.5, 3900, 2],
+  ["B-7603", "Hamburguesas x 4", "Congelados", 0.32, 2600, 4], ["B-7608", "Nuggets de pollo x 400 g", "Congelados", 0.4, 3100, 3],
+  ["B-7612", "Papas congeladas x 1 kg", "Congelados", 1, 3700, 3], ["B-7617", "Espinaca congelada x 500 g", "Congelados", 0.5, 1900, 2],
+  ["B-7702", "Tapas de empanadas x 12", "Tapas y masas", 0.33, 1500, 5, "MP-50102"], ["B-7706", "Tapas para tarta x 2", "Tapas y masas", 0.4, 1600, 3, "MP-50111"],
+  ["B-7711", "Masa de pizza x 2", "Tapas y masas", 0.6, 2300, 2],
+  ["B-7801", "Huevos blancos x 30", "Huevos", 1.8, 6200, 5], ["B-7805", "Huevos color x 12", "Huevos", 0.72, 2700, 3]
+];
+const ARTS = CATALOGO.map((f, i) => ({ id: "art" + i, cod: f[0], nombre: f[1], cat: f[2], kgU: f[3], lista: f[4], pop: f[5], marca: f.length > 6, codMarca: f[6] || "" }));
+const ART = {}; ARTS.forEach(a => { ART[a.id] = a; });
+
+/* Tipos de cliente de uso interno y categorías de cliente que pide la marca principal (inventadas) */
+const TIPOS_CLIENTE = ["Almacén", "Despensa", "Autoservicio", "Kiosco", "Rotisería", "Restaurante", "Panadería", "Confitería", "Hotel", "Consumidor final"];
+const CATS_MARCA = ["Tradicional", "Autoservicios", "Gastronomía", "Panadería y confitería", "Consumidor final"];
+const MAPA_TIPOS_INI = { "Almacén": "Tradicional", "Despensa": "Tradicional", "Kiosco": "Tradicional", "Autoservicio": "Autoservicios", "Rotisería": "Gastronomía",
+  "Restaurante": "Gastronomía", "Hotel": "Gastronomía", "Panadería": "Panadería y confitería", "Confitería": "Panadería y confitería", "Consumidor final": "Consumidor final" };
+const NOMBRES_CLIENTE = ["El Molle", "La Loma", "El Sauce", "La Rueda", "El Faro", "La Huella", "La Posta", "El Puente", "El Arroyo", "La Vertiente", "El Algarrobo",
+  "Las Tunas", "El Cardón", "La Brisa", "El Trigal", "La Masa", "El Buen Sabor", "La Familia", "El Parque", "La Avenida", "El Barrio", "La Estación", "La Vía",
+  "El Rincón", "El Progreso", "La Amistad", "El Encuentro", "La Parada", "El Tala", "La Higuera", "El Nogal", "La Palmera", "Las Lomas", "La Fuente", "El Aljibe",
+  "La Tranquera", "El Corral", "La Ronda", "El Abasto", "La Cantina", "La Parrilla", "El Rancho", "La Chacra", "La Cosecha", "El Granero", "Los Naranjos",
+  "La Glorieta", "El Jacarandá", "El Lapacho", "La Calandria", "El Hornero", "La Golondrina", "El Zorzal", "La Torcaza", "El Benteveo", "Del Barrio"];
+/* Clientes que el sistema todavía no conoce: aparecen con un tipo sugerido para confirmar */
+const NUEVOS_SPEC = [
+  { persona: "prev-2", tipo: "Rotisería", visto: "martes 24/11", porque: "Por el nombre: «rotisería»." },
+  { persona: "corr-2", tipo: "Kiosco", visto: "miércoles 25/11", porque: "Por el nombre: «kiosco».", duda: "Compra como un almacén chico: conviene revisarlo." },
+  { persona: "suc-b", tipo: "Panadería", visto: "jueves 26/11", porque: "Por el nombre: «panadería»." },
+  { persona: "prev-1", tipo: "Restaurante", visto: "sábado 28/11", porque: "Por el nombre: «restaurante».", enCarga: true }
+];
+
+const CLIENTES = [], CLI = {}, VENTAS_EST = {}, HIST = [];
+(function armarVentas() {
+  const r = rng(20261216), ri = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const usados = new Set(); let cod = 1040;
+  // Cuando se agotan las combinaciones, sigue con una segunda lista sin usar el sorteo (así los demás números no cambian)
+  const NOMBRES_2 = ["Don Ramón", "Doña Elsa", "Don Lucho", "Doña Tota", "Los Primos", "Las Mellizas", "Mi Esperanza", "Lo de Nora", "Lo de Chicho", "Doña Coca", "Don Tito", "El Tano", "Doña Ñata", "Don Beto", "Doña Chela", "Los Changos", "Doña Pocha", "Don Cacho", "El Vecino", "Los Amigos", "La Esquina Azul", "El Sol de Mayo", "El Lucero", "La Retama", "El Chañar", "La Jarilla", "El Mistol", "Las Achiras", "La Tablada", "La Quinta", "El Paraíso", "La Bendición", "Dos Hermanos", "Mi Barrio", "La Placita", "El Pasaje", "La Lomita", "El Tropezón", "La Delicia", "El Ahorro", "La Economía", "El Surtido", "La Provisión", "Lo de Tere", "Don Quique", "Doña Irma", "Lo de Pancho", "El Churqui", "La Tusca", "El Quebracho", "La Cortadera", "El Cebil", "La Pirca", "El Abra", "La Banda", "El Bajo", "La Cuesta", "El Recodo", "El Pozo", "La Toma", "La Bajada"];
+  const nombre = tipo => { for (let k = 0; k < 400; k++) { const n = tipo + " " + NOMBRES_CLIENTE[Math.floor(r() * NOMBRES_CLIENTE.length)]; if (!usados.has(n)) { usados.add(n); return n; } }
+    for (const x of NOMBRES_2) { const n = tipo + " " + x; if (!usados.has(n)) { usados.add(n); return n; } } return tipo + " " + cod; };
+  const MIX = { seca: [["Almacén", 4], ["Despensa", 3], ["Autoservicio", 2], ["Kiosco", 2], ["Panadería", 1]],
+    fria: [["Almacén", 3], ["Despensa", 2], ["Rotisería", 3], ["Restaurante", 2], ["Autoservicio", 2], ["Hotel", 1], ["Confitería", 1]] };
+  const elegir = mix => { let x = r() * mix.reduce((s, m) => s + m[1], 0); for (const m of mix) if ((x -= m[1]) < 0) return m[0]; return mix[0][0]; };
+  const alta = (c) => { CLIENTES.push(c); CLI[c.id] = c; return c; };
+  const barajar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  PERSONAS_INI.forEach(p => {
+    const linea = p.esquema === "preventa" ? "fria" : "seca", ids = [];
+    let mostrador = null;
+    if (p.esquema === "sucursal") mostrador = alta({ id: "c" + (cod += 3), cod: "C-" + cod, nombre: "Mostrador " + p.nombre + " (consumidor final)", tipo: "Consumidor final", persona: p.id, mostrador: true }).id;
+    for (let i = 0; i < (p.cartera || 24); i++) { const tipo = elegir(MIX[linea]); ids.push(alta({ id: "c" + (cod += ri(1, 4)), cod: "C-" + cod, nombre: nombre(tipo), tipo, persona: p.id }).id); }
+    const nuevos = NUEVOS_SPEC.filter(n => n.persona === p.id).map(n => alta({ id: "c" + (cod += ri(1, 4)), cod: "C-" + cod, nombre: nombre(n.tipo), tipo: null, sugerido: n.tipo,
+      nuevo: true, enCarga: !!n.enCarga, visto: n.visto, porque: n.porque, duda: n.duda, persona: p.id }).id);
+    const E = VENTAS_EST[p.id] = { clientes: (mostrador ? [mostrador] : []).concat(ids, nuevos), cats: {} };
+    // categorías en las que después de la carga hay más clientes con compra (mismo sorteo que reconstruir)
+    const rr = rng(p.semilla), sube = {};
+    p.cats.forEach(c => { rr(); const b = rr(); sube[c.nombre] = c.cliObj ? Math.round(b * 2.4) : 0; });
+    const grupos = p.cats.map(c => ({ cat: c.nombre, cliObj: c.cliObj, cliAct: c.cliAct, ref: c.obj, extra: false }))
+      .concat((p.extras || []).map(x => ({ cat: x[0], ref: x[1] * 1.14, extra: true })));
+    let nNuevo = 0, nCarga = 0;
+    grupos.forEach((g, gi) => {
+      let orden = barajar(ids);
+      let nMax, nAct;
+      if (g.cliObj) { nMax = Math.min(ids.length, g.cliObj + 3); nAct = g.cliAct; }
+      else if (p.fueraDeRubro && g.extra) { nMax = 4; nAct = 3; }
+      else { nMax = ri(10, 15); nAct = nMax - 2; }
+      if (mostrador) orden = [mostrador].concat(orden);
+      orden = orden.slice(0, nMax);
+      const sinHist = {};
+      nuevos.forEach(id => {
+        const c = CLI[id];
+        if (c.enCarga) { if (!g.extra && sube[g.cat] >= 1 && !nCarga) { orden.splice(nAct, 0, id); nMax++; nCarga++; sinHist[id] = 1; } }
+        else if (!g.extra && nNuevo < 2 && gi % 3 === 0) { orden.splice(Math.floor(nAct / 2), 0, id); nMax++; nNuevo++; sinHist[id] = 1; }
+      });
+      const arts = ARTS.filter(a => a.cat === g.cat);
+      const comp = orden.map((id, i) => {
+        const k = Math.min(arts.length, 1 + Math.floor(r() * 3)), items = [], pool = arts.slice();
+        for (let j = 0; j < k; j++) {
+          let x = r() * pool.reduce((s, a) => s + a.pop, 0), q = 0;
+          for (; q < pool.length - 1; q++) if ((x -= pool[q].pop) < 0) break;
+          const a = pool.splice(q, 1)[0];
+          items.push({ a: a.id, s: a.pop * (0.5 + r()), keep: [r() < 0.85, r() < 0.88, r() < 0.9] });
+        }
+        const w = CLI[id].mostrador ? 7 : 0.25 + Math.pow(r(), 2) * 2.2;
+        const hist = [0, 1, 2].map(m => sinHist[id] ? 0 : (i < nAct * 0.7 ? (r() < 0.95) : (r() < 0.82)) ? 0.6 + r() * 0.8 : 0);
+        return { id, w, cur: 0.7 + r() * 0.6, items, hist };
+      });
+      const histTot = [0, 1, 2].map(() => g.ref * (0.8 + r() * 0.32));
+      E.cats[g.cat] = { orden, nMax, nAct, comp, extra: g.extra, histTot };
+      for (let m = 0; m < 3; m++) {
+        const partes = [];
+        comp.forEach(b => b.hist[m] && b.items.forEach(it => it.keep[m] && partes.push([b.id, it.a, b.w * it.s * b.hist[m]])));
+        const tot = partes.reduce((s, x) => s + x[2], 0) || 1;
+        partes.forEach(x => HIST.push({ p: p.id, cli: x[0], art: ART[x[1]], cat: g.cat, kg: r1(histTot[m] * x[2] / tot), m }));
+      }
+    });
+  });
+})();
+
+/* Promedio de los últimos 3 meses de una persona en una categoría (referencia para objetivos y excepciones) */
+function promedio3(pid, cat) {
+  const e = VENTAS_EST[pid] && VENTAS_EST[pid].cats[cat];
+  return e ? Math.round(e.histTot.reduce((s, x) => s + x, 0) / 3 / 10) * 10 : 0;
+}
+function tipoDe(c, est) { est = est || EST_DATOS; return c.nuevo ? ((est && est.clientesConf[c.id]) || null) : c.tipo; }
+function clienteVisible(c, est) { est = est || EST_DATOS; return !c.enCarga || (est && est.carga); }
+function clientesPendientes(est) { return CLIENTES.filter(c => c.nuevo && clienteVisible(c, est) && !est.clientesConf[c.id]); }
+
+/* Ventas del mes en curso por cliente y artículo, armadas sobre los kilos vigentes de cada persona y categoría */
+let _vm = null;
+function ventasMes() {
+  if (_vm && _vm.v === VER_DATOS) return _vm.l;
+  const est = EST_DATOS, l = [];
+  PERSONAS.forEach(p => {
+    const E = VENTAS_EST[p.id]; if (!E) return;
+    const grupos = p.cats.map(c => ({ cat: c.nombre, vol: c.vol, cliAct: c.cliObj ? c.cliAct : null })).concat((p.extras || []).map(x => ({ cat: x.nombre, vol: x.vol, cliAct: null })));
+    grupos.forEach(g => {
+      const e = E.cats[g.cat]; if (!e) return;
+      const nuevos = [];
+      articulosVisibles(est).forEach(a => {
+        const conf = est.confirmados[a.id]; if (!conf) return;
+        const cat = p.esquema === "preventa" ? conf.fria : conf.seca;
+        if (cat !== g.cat || e.extra) return;
+        a.ventas.filter(v => v.persona === p.id).forEach(v => nuevos.push({ art: { id: a.id, cod: a.codigo, nombre: a.nombre, cat, kgU: conf.kgUnidad || a.kgUnidad, nuevo: true }, kg: v.kg }));
+      });
+      const kgNuevos = nuevos.reduce((s, x) => s + x.kg, 0);
+      const nAct = g.cliAct != null ? Math.min(g.cliAct, e.orden.length) : e.nAct;
+      const act = e.comp.slice(0, nAct).filter(b => clienteVisible(CLI[b.id], est));
+      const partes = [];
+      act.forEach(b => b.items.forEach(it => partes.push([b.id, it.a, b.w * it.s * b.cur])));
+      const tot = partes.reduce((s, x) => s + x[2], 0) || 1, resto = Math.max(0, g.vol - kgNuevos);
+      partes.forEach(x => l.push({ p: p.id, cli: x[0], art: ART[x[1]], cat: g.cat, kg: resto * x[2] / tot, m: MES_ACT }));
+      nuevos.forEach(n => [0.55, 0.3, 0.15].forEach((f, i) => act[i] && l.push({ p: p.id, cli: act[i].id, art: n.art, cat: g.cat, kg: n.kg * f, m: MES_ACT })));
+    });
+  });
+  _vm = { v: VER_DATOS, l };
+  return l;
+}
+function unidades(x) { return x.kg > 0 ? Math.max(1, Math.round(x.kg / (x.art.kgU || 1))) : 0; }
+function normal(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+/* Buscador: encuentra lo que «contiene» cada palabra, sin importar tildes ni mayúsculas */
+function coincide(texto, q) { const t = normal(texto); return normal(q).split(/\s+/).filter(Boolean).every(w => t.includes(w)); }
+
+/* ----- Informe para la marca principal ----- */
+const DIA_FACTURA = {}, NRO_FACTURA = {};
+(function () { const r = rng(777); CLIENTES.forEach((c, i) => { DIA_FACTURA[c.id] = 2 + Math.floor(r() * 24); NRO_FACTURA[c.id] = 40210 + i * 7 + Math.floor(r() * 6); }); })();
+const kgMarcaCliente = (l, cli, cat) => l.filter(x => x.cli === cli && x.art.marca && (!cat || x.cat === cat)).reduce((s, x) => s + x.kg, 0);
+/* Acciones comerciales del mes, cargadas antes de armar el informe */
+const ACCIONES_INI = (function () {
+  const q = VENTAS_EST["prev-2"].cats["Quesos"], cli = q.comp.slice(0, q.nAct).filter(b => CLI[b.id].tipo === "Restaurante" || CLI[b.id].tipo === "Rotisería")[0] || q.comp[0];
+  return [
+    { id: "ac1", tipo: "fecha", desc: "10 + 2 en leche entera de la marca", arts: ["B-7101"], desde: 1, hasta: 15, formato: "nm", n: 10, m: 2 },
+    { id: "ac2", tipo: "cliente", desc: "Precio especial autorizado por teléfono", cliente: cli.id, cat: "Quesos", formato: "pct", valor: 8 },
+    { id: "ac3", tipo: "volumen", desc: "Desde 60 kg de yogures de la marca en el mes", cat: "Yogures y postres", minKg: 60, formato: "pct", valor: 5 }
+  ];
+})();
+const ESPECIALES = (function () {   // tres ventas con precio por debajo de la lista que ninguna acción explica
+  const r = rng(31), out = [];
+  ["prev-1", "suc-b", "prev-2"].forEach(pid => {
+    const e = VENTAS_EST[pid].cats["Lácteos"]; const b = e.comp[1 + Math.floor(r() * Math.min(4, e.nAct - 1))];
+    const it = b.items.find(i => ART[i.a].marca && ART[i.a].cod !== "B-7101"); if (it) out.push({ cli: b.id, art: it.a, desc: 0.06 + r() * 0.03 });
+  });
+  return out;
+})();
+function descAccion(ac) { return ac.formato === "nm" ? ac.m / (ac.n + ac.m) : ac.valor / 100; }
+function textoAccion(ac) { return ac.formato === "nm" ? ac.n + " + " + ac.m : pctN(ac.valor / 100); }
+function cubre(ac, x, l) {
+  if (ac.arts && ac.arts.length && !ac.arts.includes(x.art.cod)) return false;
+  if (ac.cat && x.cat !== ac.cat) return false;
+  if (ac.tipo === "fecha" && !(x.dia >= ac.desde && x.dia <= ac.hasta)) return false;
+  if (ac.tipo === "cliente" && x.cli !== ac.cliente) return false;
+  if (ac.tipo === "volumen" && kgMarcaCliente(l, x.cli, ac.cat) < ac.minKg) return false;
+  return true;
+}
+function informeMarca(est) {
+  const l = ventasMes(), filas = [];
+  l.filter(x => x.art.marca && x.kg > 0.05).forEach(x => {
+    const c = CLI[x.cli], dia = Math.min(DIA_FACTURA[x.cli], PERIODO.diasTrab >= PERIODO.diasHab ? 30 : 26);
+    const y = { ...x, dia };
+    const real = ACCIONES_INI.filter(ac => cubre(ac, y, l)).reduce((m, ac) => Math.max(m, descAccion(ac)), 0);
+    const esp = ESPECIALES.find(e => e.cli === x.cli && e.art === x.art.id);
+    const desc = Math.max(real, esp ? esp.desc : 0);
+    const accs = (est.acciones || []).filter(ac => cubre(ac, y, l));
+    const tipo = tipoDe(c, est), catMarca = tipo ? (est.mapaTipos[tipo] || "Consumidor final") : "Consumidor final";
+    const codMarca = x.art.codMarca || est.codMarca[x.art.id] || "";
+    filas.push({ ...y, cliente: c, persona: x.p, tipo, catMarca, codMarca, und: unidades(x), lista: x.art.lista, vendido: r2(x.art.lista * (1 - desc)), desc,
+      factura: "B 0002-000" + NRO_FACTURA[x.cli], accion: accs[0] || null, explicada: desc < 0.004 || accs.length > 0 });
+  });
+  filas.sort((a, b) => a.dia - b.dia || a.factura.localeCompare(b.factura));
+  return filas;
+}
 
 const _f2 = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const _f0 = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
@@ -1028,12 +1570,18 @@ function pctN(x) { return new Intl.NumberFormat("es-AR", { maximumFractionDigits
 
 reconstruir(estadoInicial());
 
+if (typeof module !== "undefined") module.exports = { CATEGORIAS_SECA, CATEGORIAS_FRIA, PERIODO, PERIODO_INI, ESQUEMAS, ESQUEMAS_INI, PERSONAS, PERSONAS_INI, ARTICULOS, CARGA, RECIBO,
+  CLIENTES, CLI, ARTS, HIST, VENTAS_EST, ACCIONES_INI, ESPECIALES, estadoInicial, reconstruir, articulosPendientes, clientesPendientes, calcular, liquidar, ventasMes, informeMarca,
+  promedio3, tipoDe, coincide, unidades, pesos, pct2 };
+
 /* ===== Interfaz ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let est = estadoInicial();          // lo que se hizo en el ejemplo: carga, artículos, reglas, excepciones, cierre
 let borr = {};                      // lo elegido en cada artículo antes de confirmarlo
-const INICIO = { persona: PERSONAS[0].id, modo: "cierre", cob: !!PERSONAS[0].cobertura, orden: "peso", torden: "grupo", esq: "sucursal" };
+let borrCli = {};                   // el tipo elegido en cada cliente nuevo antes de confirmarlo
+const INICIO = { persona: PERSONAS[0].id, modo: "cierre", cob: !!PERSONAS[0].cobertura, orden: "peso", torden: "grupo", esq: "sucursal",
+  tver: "personas", drill: [], trs: "", ttipo: "", tq: "", acat: "", atipo: "", aq: "", aclf: "todos", alim: 25, mkf: "todas", mklim: 25, rol: "admin" };
 const estado = { ...INICIO };       // lo que se está mirando
 let actual = "tablero";
 
@@ -1050,6 +1598,29 @@ const topeDe = p => (p.reglas || ESQUEMAS[p.esquema]).topeTotal;
 const limT = (x, t) => Math.max(0, Math.min(t, x)) / t * 100;
 const signo = d => (d > 0 ? "+" : "−") + pesos(Math.abs(d));
 const kgDe = a => a.ventas.reduce((s, v) => s + v.kg, 0);
+const factorMes = () => PERIODO.diasHab / PERIODO.diasTrab;
+const nombreZ = id => { const p = PERSONAS.find(x => x.id === id); return p ? p.nombre + (p.zonas ? " (" + p.zona + ")" : "") : id; };
+const ROL_VEND = "prev-2";
+const HIST_CLI = new Map(); HIST.forEach(x => { (HIST_CLI.get(x.cli) || HIST_CLI.set(x.cli, []).get(x.cli)).push(x); });
+function agrupar(ls, key) { const m = new Map(); ls.forEach(x => { const k = key(x); (m.get(k) || m.set(k, []).get(k)).push(x); }); return m; }
+function sumar(ls) { let kg = 0, und = 0; const cl = new Set(), ar = new Set(); ls.forEach(x => { kg += x.kg; und += unidades(x); cl.add(x.cli); ar.add(x.art.id); }); return { kg, und, cli: cl.size, art: ar.size }; }
+function histKg(cli, f) { const v = [0, 0, 0]; (HIST_CLI.get(cli) || []).forEach(x => { if (!f || f(x)) v[x.m] += x.kg; }); return v; }
+/* cuatro barras: los tres meses anteriores y el actual (proyectado al cierre si el mes no está completo) */
+function mini(h, actual) {
+  const v = h.concat([actual]), mx = Math.max(...v, 0.001);
+  return '<div class="mini" role="img" aria-label="' + MESES.map((m, i) => m + " " + kilos(Math.round(v[i]))).join(", ") + '">' +
+    v.map((x, i) => '<i class="' + (i === 3 ? "act" : "") + (x <= 0 ? " cero" : "") + '" style="height:' + (x <= 0 ? 2 : Math.max(3, Math.round(x / mx * 26))) + 'px" title="' + MESES[i] + (i === 3 && !completo() ? " (proyectado)" : "") + ": " + kilos(Math.round(x)) + '"></i>').join("") + "</div>";
+}
+/* qué le pasa a un cliente: nuevo, dejó de comprar o bajó la compra */
+function estadoCli(c, ahora, h) {
+  const proy = ahora * factorMes(), prev = h.filter(x => x > 0), prom = prev.length ? prev.reduce((s, x) => s + x, 0) / prev.length : 0;
+  if (c.nuevo) return ["nv", "Cliente nuevo"];
+  if (ahora <= 0 && (h[1] > 0 || h[2] > 0)) return ["no", "Compraba y este mes no"];
+  if (ahora <= 0) return ["", "Sin compras"];
+  if (prom && proy < prom * 0.6) return ["mid", "Bajó la compra"];
+  return ["", ""];
+}
+const selTipos = (sel, vacio) => '<option value="">' + vacio + "</option>" + TIPOS_CLIENTE.map(t => "<option" + (t === sel ? " selected" : "") + ">" + t + "</option>").join("") + '<option value="sin"' + (sel === "sin" ? " selected" : "") + ">Sin tipo todavía</option>";
 function crecer(root) { requestAnimationFrame(() => requestAnimationFrame(() => root.querySelectorAll("[data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; }))); }
 function pesosHtml(n) { const s = pesos(n), i = s.lastIndexOf(","); return s.slice(0, i) + "<small>" + s.slice(i) + "</small>"; }
 function totalMes(e2) { reconstruir(e2); const t = PERSONAS.reduce((s, p) => s + liquidar(p, "cierre").total, 0); reconstruir(est); return t; }
@@ -1068,15 +1639,22 @@ function pintarFijo() {
   $("f-bar").style.width = (PERIODO.diasTrab / PERIODO.diasHab * 100) + "%";
   $("f-dia").textContent = "Día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
   $("f-corte").textContent = "Último corte: " + PERIODO.corte;
-  const n = articulosPendientes(est).length;
+  const n = articulosPendientes(est).length + clientesPendientes(est).length;
   $("n-art").textContent = n; $("n-art").hidden = !n;
+  const rol = estado.rol;
+  document.querySelectorAll("#nav a").forEach(a => { const v = a.dataset.v; a.hidden = rol === "vendedor" ? v !== "avance" : rol === "gerencia" ? (v === "carga" || v === "altas") : false; });
+  document.querySelector('#nav a[data-v="avance"]').lastChild.textContent = rol === "vendedor" ? "Mi avance" : "Avance por persona";
+  $("rol").value = rol;
+  $("rolband").hidden = rol === "admin";
+  $("rolband-txt").innerHTML = rol === "vendedor" ? "<b>Vista de vendedora.</b> Lucía Paredes entra con su usuario y ve solo su avance y sus clientes, desde el celular o la compu."
+    : "<b>Vista de gerencia.</b> Ve todo y registra excepciones; la carga de ventas y las reglas las maneja administración.";
   $("cerrado").hidden = !est.cerrado;
   $("cerrado-txt").textContent = PERIODO.mes + " está cerrado.";
   if (!$("persona").options.length) {
     const grupos = {};
     PERSONAS.forEach(p => (grupos[p.tipo] = grupos[p.tipo] || []).push(p));
     const ops = Object.keys(grupos).map(g => '<optgroup label="' + g + '">' +
-      grupos[g].map(p => '<option value="' + p.id + '">' + p.nombre + (p.zona ? " (" + p.zona + ")" : "") + "</option>").join("") + "</optgroup>").join("");
+      grupos[g].map(p => '<option value="' + p.id + '">' + p.nombre + (p.zona ? " (" + p.zona + (p.zonaAdicional ? ", zona adicional" : "") + ")" : "") + "</option>").join("") + "</optgroup>").join("");
     $("persona").innerHTML = ops; $("x-persona").innerHTML = ops;
     $("x-tipo").innerHTML = Object.keys(TIPOS_EXCEPCION).map(k => '<option value="' + k + '">' + TIPOS_EXCEPCION[k] + "</option>").join("");
   }
@@ -1086,19 +1664,23 @@ function pintarFijo() {
 const estadoDe = c => c >= 0.7 ? ["ok", "Viene bien"] : c >= 0.5 ? ["mid", "En camino"] : ["no", "Necesita atención"];
 function pintarTablero() {
   const cierre = estado.modo === "cierre";
-  marcar("modo", estado.modo); marcar("torden", estado.torden);
+  marcar("modo", estado.modo); marcar("torden", estado.torden); marcar("tver", estado.tver);
   $("t-crumb").textContent = PERIODO.mes + ", día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
+  const verP = estado.tver === "personas";
+  $("t-pers").hidden = !verP; $("t-exp").hidden = verP; $("f-torden").hidden = !verP;
   const filas = PERSONAS.map(p => ({ p, r: liquidar(p, estado.modo) }));
 
-  const pend = articulosPendientes(est), av = [];
+  const pend = articulosPendientes(est), pendC = clientesPendientes(est), av = [];
   if (est.cerrado) av.push(["ok", PERIODO.mes + " está cerrado", "La liquidación quedó guardada con los datos y las reglas del cierre.", "#cierre", "Ver el cierre"]);
   else {
     av.push(completo()
       ? ["ok", "Venta del mes completa", "Están cargados los " + PERIODO.diasHab + " días hábiles. Último corte: " + PERIODO.corte + ".", "#cierre", "Ir al cierre"]
       : ["no", "Faltan " + (PERIODO.diasHab - PERIODO.diasTrab) + " días hábiles por cargar", "Último corte: " + PERIODO.corte + ". El cierre se muestra proyectado.", "#carga", "Cargar ventas"]);
-    av.push(pend.length
-      ? ["no", pend.length === 1 ? "1 artículo nuevo sin categoría" : pend.length + " artículos nuevos sin categoría", kilos(pend.reduce((s, a) => s + kgDe(a), 0)) + " vendidos que todavía no suman al avance de nadie.", "#articulos", "Categorizar"]
-      : ["ok", "Todos los artículos tienen categoría", "Los artículos nuevos van a aparecer con cada carga.", "#articulos", "Ver artículos"]);
+    const nA = pend.length, nC = pendC.length;
+    av.push(nA + nC
+      ? ["no", (nA ? (nA === 1 ? "1 artículo" : nA + " artículos") : "") + (nA && nC ? " y " : "") + (nC ? (nC === 1 ? "1 cliente" : nC + " clientes") : "") + " sin confirmar",
+        (nA ? kilos(pend.reduce((s, a) => s + kgDe(a), 0)) + " vendidos que todavía no suman al avance de nadie." : "") + (nC ? " Los clientes nuevos van como consumidor final en el informe para la marca hasta tener tipo." : ""), "#altas", "Ver las altas"]
+      : ["ok", "Artículos y clientes al día", "Lo nuevo de cada carga va a aparecer en altas pendientes.", "#altas", "Ver las altas"]);
     const ex = est.excepciones;
     av.push(ex.length
       ? ["mid", ex.length === 1 ? "1 excepción vigente" : ex.length + " excepciones vigentes", punto(ex.map(x => nombreDe(x.persona) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase()).join(". ")), "#reglas", "Ver las reglas"]
@@ -1109,7 +1691,7 @@ function pintarTablero() {
   const fila = x => {
     const p = x.p, r = x.r, s = estadoDe(r.cumplCierre);
     return '<li><a class="pr' + (s[0] === "ok" ? " bien" : "") + '" href="#avance" data-a="ver-persona" data-id="' + p.id + '">' +
-      '<div class="p-nom"><b>' + p.nombre + "</b><span>" + (p.zona ? p.zona + ". " : "") + r.esquema.resumen + "</span></div>" +
+      '<div class="p-nom"><b>' + p.nombre + "</b><span>" + (p.zona ? p.zona + (p.zonaAdicional ? ", zona adicional" : "") + ". " : "") + r.esquema.resumen + "</span></div>" +
       '<div class="p-bar"><div class="bar b120" role="img" aria-label="' + pct0(r.cumplHoy) + " a la fecha, " + pct0(r.cumplCierre) + ' proyectado"><i class="b-cierre" data-w="' + limT(r.cumplCierre, topeDe(x.p)) + '" style="width:0"></i><i class="b-hoy" data-w="' + limT(r.cumplHoy, topeDe(x.p)) + '" style="width:0"></i><u style="left:' + (100 / topeDe(x.p)) + '%"></u></div><span class="pc">' + pct2(r.cumpl) + "</span></div>" +
       '<div class="p-vta"><b>' + pesos0(r.ventasTotal) + "</b> <span>" + pct0(r.ventasTotal / p.objetivoVentas) + " del objetivo</span></div>" +
       '<div class="p-tot r">' + pesos0(r.total) + "</div>" +
@@ -1124,9 +1706,97 @@ function pintarTablero() {
   $("t-lista").innerHTML = html;
 
   const total = filas.reduce((s, x) => s + x.r.total, 0), venta = filas.reduce((s, x) => s + x.r.ventasTotal, 0);
-  $("t-pie").innerHTML = "<div><b>" + PERSONAS.length + " personas</b><span>Venta neta del mes: " + pesos0(venta) + ". Las comisiones son el " + pct1(total / venta) + " de la venta.</span></div>" +
+  const nPers = new Set(PERSONAS.map(p => p.zonaAdicional || p.id)).size;
+  $("t-pie").innerHTML = "<div><b>" + PERSONAS.length + " liquidaciones de " + nPers + " personas</b><span>Venta neta del mes: " + pesos0(venta) + ". Las comisiones son el " + pct1(total / venta) + " de la venta.</span></div>" +
     '<div class="tt"><span>' + (completo() ? "Total a cobrar del mes" : cierre ? "Total a cobrar, proyectado al cierre" : "Total a cobrar con lo vendido a la fecha") + "</span><b>" + pesosHtml(total) + "</b></div>";
   crecer($("t-lista"));
+  if (!verP) pintarExplora();
+}
+
+/* ----- Tablero por categoría o por artículo: se entra de lo general al detalle, como una tabla dinámica ----- */
+const NIVELES = { categorias: ["cat", "p", "cli", "art"], articulos: ["art", "p", "cli"] };
+const claveDe = (x, k) => k === "cat" ? x.cat : k === "p" ? x.p : k === "cli" ? x.cli : x.art.id;
+function nombreNivel(k, v, ls) {
+  if (k === "cat") return v;
+  if (k === "p") return nombreZ(v);
+  if (k === "cli") return CLI[v].nombre;
+  const x = ls.find(y => y.art.id === v); return x ? x.art.nombre : v;
+}
+function pintarExplora() {
+  const modo = estado.tver, niv = NIVELES[modo], d = estado.drill, k = niv[d.length], hoja = d.length === niv.length - 1, f = factorMes();
+  marcar("trs", estado.trs);
+  $("xt-tipo").innerHTML = selTipos(estado.ttipo, "Todos");
+  const base = ventasMes().filter(x => (!estado.trs || razonDe(x.cat) === estado.trs) &&
+    (!estado.ttipo || (estado.ttipo === "sin" ? !tipoDe(CLI[x.cli]) : tipoDe(CLI[x.cli]) === estado.ttipo)));
+  const ls = base.filter(x => d.every(s => claveDe(x, s.k) === s.v));
+  $("h-exp").textContent = modo === "categorias" ? "Venta por categoría" : "Venta por artículo";
+  const ph = { cat: "Buscar categoría", p: "Buscar persona", cli: "Buscar cliente: nombre o código", art: "Buscar artículo: nombre o código" }[k];
+  if ($("x-q").placeholder !== ph) $("x-q").placeholder = ph;
+  $("x-q").value = estado.tq;
+  $("x-migas").innerHTML = '<button type="button" data-a="drill" data-n="0">' + (modo === "categorias" ? "Todas las categorías" : "Todos los artículos") + "</button>" +
+    d.map((s, i) => '<span aria-hidden="true">›</span>' + (i === d.length - 1 ? "<b>" + esc(nombreNivel(s.k, s.v, base)) + "</b>" : '<button type="button" data-a="drill" data-n="' + (i + 1) + '">' + esc(nombreNivel(s.k, s.v, base)) + "</button>")).join("");
+  const grupos = agrupar(ls, x => claveDe(x, k));
+  const catAct = (d.find(s => s.k === "cat") || {}).v, pAct = (d.find(s => s.k === "p") || {}).v;
+  let filas = [...grupos.entries()].map(([v, xs]) => ({ v, xs, t: sumar(xs), nom: nombreNivel(k, v, xs) }));
+  if (estado.tq) filas = filas.filter(r => coincide(r.nom + " " + (k === "cli" ? CLI[r.v].cod : k === "art" ? r.xs[0].art.cod : ""), estado.tq));
+  filas.sort((a, b) => b.t.kg - a.t.kg);
+  const objCat = cat => PERSONAS.reduce((s, p) => { const c = p.cats.find(c => c.nombre === cat); return s + (c ? c.obj : 0); }, 0);
+  const conObj = (cat, xs) => xs.filter(x => { const p = PERSONAS.find(q => q.id === x.p); return p.cats.some(c => c.nombre === cat); }).reduce((s, x) => s + x.kg, 0);
+  const pct = (a, b) => b ? pct0(a / b) : "—";
+  let cols, cab, fila;
+  const btn = (v, html) => hoja ? (k === "cli" ? '<button type="button" class="xr" data-a="ficha" data-id="' + esc(v) + '">' + html + "</button>" : '<div class="xr">' + html + "</div>") : '<button type="button" class="xr" data-a="drill-in" data-v="' + esc(v) + '">' + html + "</button>";
+  const ml = t => '<span class="ml">' + t + ": </span>";
+  if (k === "cat") {
+    cols = "minmax(170px,1.4fr) 130px 130px 110px 90px 80px";
+    cab = "<span>Categoría</span><span class='r'>Vendido a la fecha</span><span class='r'>Proyección al cierre</span><span class='r'>Objetivo</span><span class='r'>Avance</span><span class='r'>Clientes</span>";
+    fila = r => { const o = objCat(r.v), ko = conObj(r.v, r.xs) * f, sin = r.t.kg - conObj(r.v, r.xs);
+      return btn(r.v, '<div class="nm"><b>' + esc(r.v) + '<span class="go" aria-hidden="true">›</span></b><span>' + (sin > 0.5 ? kilos(Math.round(sin)) + " sin objetivo (sucursales o fuera de rubro)" : RAZONES[razonDe(r.v)]) + "</span></div>" +
+        '<div class="r"><b>' + kilos(Math.round(r.t.kg)) + "</b></div>" + '<div class="r">' + ml("Proyección") + kilos(Math.round(r.t.kg * f)) + "</div>" +
+        '<div class="r">' + ml("Objetivo") + (o && !estado.ttipo ? kilos(o) : "—") + "</div>" + '<div class="r">' + ml("Avance") + (o && !estado.ttipo ? pct(ko, o) : "—") + "</div>" + '<div class="r">' + ml("Clientes") + r.t.cli + "</div>"); };
+  } else if (k === "p") {
+    cols = "minmax(170px,1.4fr) 130px 130px 110px 90px 90px";
+    cab = "<span>Persona</span><span class='r'>Vendido a la fecha</span><span class='r'>Proyección al cierre</span><span class='r'>Objetivo</span><span class='r'>Avance</span><span class='r'>Clientes</span>";
+    fila = r => { const p = PERSONAS.find(q => q.id === r.v), c = catAct && p.cats.find(c => c.nombre === catAct);
+      const etq = catAct && !c ? (p.fueraDeRubro ? "Fuera de su rubro: comisiona y no suma al objetivo" : "Sin objetivo en esta categoría") : (p.zona ? p.zona : p.tipo);
+      return btn(r.v, '<div class="nm"><b>' + esc(nombreZ(r.v)) + '<span class="go" aria-hidden="true">›</span></b><span>' + etq + "</span></div>" +
+        '<div class="r"><b>' + kilos(Math.round(r.t.kg)) + "</b></div>" + '<div class="r">' + ml("Proyección") + kilos(Math.round(r.t.kg * f)) + "</div>" +
+        '<div class="r">' + ml("Objetivo") + (c ? kilos(c.obj) : "—") + "</div>" + '<div class="r">' + ml("Avance") + (c ? pct(r.t.kg * f, c.obj) : "—") + "</div>" +
+        '<div class="r">' + ml("Clientes") + r.t.cli + (c && c.cliObj ? " de " + c.cliObj : "") + "</div>"); };
+  } else if (k === "cli") {
+    cols = "minmax(200px,1.6fr) 120px 100px 90px 120px minmax(130px,1fr)";
+    cab = "<span>Cliente</span><span class='r'>Vendido a la fecha</span><span class='r'>Unidades</span><span class='r'>Artículos</span><span>Últimos 4 meses</span><span>Estado</span>";
+    const filtroH = x => (!catAct || x.cat === catAct) && (!pAct || x.p === pAct) && (!d.find(s => s.k === "art") || x.art.id === d.find(s => s.k === "art").v);
+    fila = r => { const c = CLI[r.v], h = histKg(r.v, filtroH), e = estadoCli(c, r.t.kg, h), t = tipoDe(c);
+      return btn(r.v, '<div class="nm"><b>' + esc(c.nombre) + '<span class="go" aria-hidden="true">›</span></b><span>' + c.cod + ". " + (t || "Sin tipo todavía") + "</span></div>" +
+        '<div class="r"><b>' + kilos(Math.round(r.t.kg * 10) / 10) + "</b></div>" + '<div class="r">' + ml("Unidades") + _f0.format(r.t.und) + "</div>" + '<div class="r">' + ml("Artículos") + r.t.art + "</div>" +
+        "<div>" + mini(h, r.t.kg * f) + "</div><div>" + (e[1] ? '<span class="tag2 ' + (e[0] === "nv" ? "nv" : "") + '">' + e[1] + "</span>" : "") + "</div>"); };
+  } else {
+    if (modo === "articulos" && !d.length) {
+      cols = "minmax(220px,1.6fr) minmax(130px,1fr) 130px 100px 130px 80px";
+      cab = "<span>Artículo</span><span>Categoría</span><span class='r'>Vendido a la fecha</span><span class='r'>Unidades</span><span class='r'>Proyección al cierre</span><span class='r'>Clientes</span>";
+      fila = r => { const a = r.xs[0].art;
+        return btn(r.v, '<div class="nm"><b>' + esc(a.nombre) + (a.nuevo ? '<span class="tag2 nv">Nuevo</span>' : "") + '<span class="go" aria-hidden="true">›</span></b><span>' + a.cod + (a.marca ? ". Marca principal" : "") + "</span></div>" +
+          "<div>" + ml("Categoría") + esc(r.xs[0].cat) + "</div>" + '<div class="r"><b>' + kilos(Math.round(r.t.kg)) + "</b></div>" + '<div class="r">' + ml("Unidades") + _f0.format(r.t.und) + "</div>" +
+          '<div class="r">' + ml("Proyección") + kilos(Math.round(r.t.kg * f)) + "</div>" + '<div class="r">' + ml("Clientes") + r.t.cli + "</div>"); };
+    } else {
+      const cliAct = (d.find(s => s.k === "cli") || {}).v;
+      cols = "minmax(220px,1.6fr) 120px 100px repeat(3,90px)";
+      cab = "<span>Artículo</span><span class='r'>Vendido a la fecha</span><span class='r'>Unidades</span>" + MESES.slice(0, 3).map(m => "<span class='r'>" + m + "</span>").join("");
+      fila = r => { const a = r.xs[0].art, h = histKg(cliAct, x => x.art.id === a.id && (!pAct || x.p === pAct));
+        return btn(r.v, '<div class="nm"><b>' + esc(a.nombre) + "</b><span>" + a.cod + "</span></div>" + '<div class="r"><b>' + kilos(Math.round(r.t.kg * 10) / 10) + "</b></div>" +
+          '<div class="r">' + ml("Unidades") + _f0.format(r.t.und) + "</div>" + h.map((x, i) => '<div class="r">' + ml(MESES[i]) + (x ? kilos(Math.round(x * 10) / 10) : "—") + "</div>").join("")); };
+    }
+  }
+  $("x-cab").style.setProperty("--cols", cols);
+  $("x-cab").innerHTML = cab;
+  let html = "";
+  if (k === "cat") {
+    ["A", "B"].forEach(rs => { const fs = filas.filter(r => razonDe(r.v) === rs); if (fs.length) html += '<div class="xg">' + RAZONES[rs] + ", línea " + (rs === "A" ? "seca" : "fría") + "</div>" + fs.map(fila).join(""); });
+  } else html = filas.map(fila).join("");
+  $("x-lista").innerHTML = html || '<p class="vacio-x">No hay ventas con esos filtros.</p>';
+  $("x-lista").querySelectorAll(".xr").forEach(x => x.style.setProperty("--cols", cols));
+  const tt = sumar(filas.reduce((a, r) => a.concat(r.xs), []));
+  $("x-pie").innerHTML = "<span>" + filas.length + " " + { cat: "categorías", p: filas.length === 1 ? "persona" : "personas", cli: "clientes", art: "artículos" }[k] + (hoja ? (k === "cli" ? ". Tocá un cliente para ver todo lo que compra." : "") : ". Tocá una fila para ver el detalle.") + "</span><span>Total: <b>" + kilos(Math.round(tt.kg)) + "</b> a la fecha, " + kilos(Math.round(tt.kg * f)) + " proyectados al cierre, " + tt.cli + " clientes</span>";
 }
 
 /* ----- Avance por persona ----- */
@@ -1135,9 +1805,13 @@ function pintar() {
   $("persona").value = p.id;
   marcar("modo", estado.modo); marcar("orden", estado.orden);
 
-  $("a-crumb").textContent = p.tipo + (p.zona ? ", " + p.zona : "");
+  $("a-crumb").textContent = p.tipo + (p.zona ? ", " + p.zona + (p.zonaAdicional ? " (zona adicional)" : "") : "");
   $("a-nombre").textContent = p.nombre;
-  $("a-desc").textContent = "Esquema " + e.nombre + ". Se mide: " + e.mide.charAt(0).toLowerCase() + e.mide.slice(1) + ".";
+  $("a-desc").textContent = "Esquema " + e.nombre + ". Se mide: " + e.mide.charAt(0).toLowerCase() + e.mide.slice(1) + "." + (p.zonaAdicional ? " El básico lo cobra en su zona principal." : "");
+  $("persona").closest(".field").hidden = estado.rol === "vendedor";
+  $("a-zonas").hidden = !p.zonas;
+  if (p.zonas) $("a-zonas").innerHTML = "<span>Tiene " + p.zonas.length + " zonas, cada una con su liquidación:</span>" + p.zonas.map(id => { const z = PERSONAS.find(x => x.id === id);
+    return '<button type="button" data-a="ver-persona" data-id="' + id + '" aria-pressed="' + (id === p.id) + '">' + z.zona + (z.zonaAdicional ? "" : ", principal") + "</button>"; }).join("");
 
   $("c-pct").textContent = pct2(r.cumpl);
   $("c-cap").textContent = fin ? "con el mes completo" : cierre ? "proyectado al cierre del mes" : "con lo vendido hasta hoy";
@@ -1168,6 +1842,7 @@ function pintar() {
     return '<li class="' + (l.clave ? "clave" : "") + (l.estado === "no" ? " no" : "") + '"><span class="l">' + l.label + tag + '</span><span class="m">' + pesos(l.monto) + '</span><span class="d">' + l.detalle + "</span></li>";
   }).join("");
   $("l-total").innerHTML = pesosHtml(r.total);
+  $("l-neto").textContent = "Neto estimado después de la retención de ley (" + pct0(RECIBO.retencion) + "): " + pesos0(r.neto) + ".";
 
   $("h-push").textContent = fin ? "Lo que quedó más lejos del objetivo" : "Lo que más suma de acá al cierre";
   $("p-sub").textContent = (fin ? "Con el mes completo" : "Si llega al objetivo en cada categoría") + (r.cob ? ", con la cobertura actual" : "");
@@ -1192,6 +1867,15 @@ function pintar() {
   }).join("");
   $("k-nota").textContent = "La marca vertical es el objetivo. Cada categoría suma como máximo " + (e.topeCategoria === 2 ? "el doble de" : num1(e.topeCategoria) + " veces") + " su peso.";
   $("k-total").innerHTML = "Cumplimiento " + (fin ? "del mes" : cierre ? "proyectado" : "a la fecha") + ": <b>" + pct2(r.cumpl) + "</b>";
+  const ex = p.extras || [], kgEx = ex.reduce((s2, x) => s2 + x.vol, 0);
+  $("k-fuera").hidden = !ex.length;
+  if (ex.length) {
+    const com = e.comisiones.find(c => c.id === (p.fueraDeRubro ? "fuera" : "fria"));
+    $("k-fuera").innerHTML = (p.fueraDeRubro ? "<b>Fuera de su rubro:</b> vendió " : "<b>Línea fría:</b> además vendió ") + kilos(Math.round(kgEx)) + " de " + lista(ex.map(x => x.nombre.toLowerCase())) +
+      ". Comisiona" + (com ? " " + pctN(com.tasa) : "") + " y no suma al objetivo en kilos.";
+  }
+  if (estado.rol === "vendedor" && p.id !== ROL_VEND) { estado.persona = ROL_VEND; return pintar(); }
+  pintarClientes();
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $("c-tcierre").style.width = limT(r.cumplCierre, tope) + "%";
@@ -1210,6 +1894,62 @@ function mensaje() {
       : "Cumplimiento en kilos: " + pct2(h.cumpl) + " a la fecha, " + pct2(c.cumpl) + " proyectado al cierre.\n" +
         "A cobrar a la fecha: " + pesos(h.total) + "\nA cobrar proyectado: " + pesos(c.total) + "\n\n" +
         (top ? "Lo que más suma de acá al cierre:\n" + top + "\n\n" : "")) + "El detalle completo va en el PDF adjunto.";
+}
+
+/* ----- Clientes de la persona: quién compró, quién dejó de comprar y qué ----- */
+function pintarClientes() {
+  const p = persona(), E = VENTAS_EST[p.id], f = factorMes(), cat = estado.acat;
+  const cats = p.cats.map(c => c.nombre).concat((p.extras || []).map(x => x.nombre));
+  if (cat && !cats.includes(cat)) estado.acat = "";
+  $("cl-cat").innerHTML = '<option value="">Todas</option>' + cats.map(c => "<option" + (c === estado.acat ? " selected" : "") + ">" + c + "</option>").join("");
+  $("cl-tipo").innerHTML = selTipos(estado.atipo, "Todos");
+  $("cl-q").value = estado.aq;
+  marcar("clf", estado.aclf);
+  const ls = ventasMes().filter(x => x.p === p.id && (!estado.acat || x.cat === estado.acat)), porCli = agrupar(ls, x => x.cli);
+  const fH = x => x.p === p.id && (!estado.acat || x.cat === estado.acat);
+  let filas = E.clientes.filter(id => clienteVisible(CLI[id])).map(id => {
+    const c = CLI[id], xs = porCli.get(id) || [], t = sumar(xs), h = histKg(id, fH);
+    return { c, t, h, ncat: new Set(xs.map(x => x.cat)).size, e: estadoCli(c, t.kg, h) };
+  });
+  const compraron = filas.filter(r => r.t.kg > 0).length, dejaron = filas.filter(r => r.e[0] === "no").length, cobj = estado.acat && (p.cats.find(c => c.nombre === estado.acat) || {}).cliObj;
+  $("h-cli").textContent = estado.rol === "vendedor" ? "Mis clientes" : "Clientes de " + nombreZ(p.id);
+  $("cl-res").innerHTML = "<b>" + compraron + " de " + filas.length + "</b> clientes compraron" + (estado.acat ? " " + estado.acat.toLowerCase() : "") + " este mes" + (cobj ? " (el objetivo de cobertura es " + cobj + ")" : "") + ". " +
+    (dejaron ? "<b>" + dejaron + "</b> compraban y todavía no compraron: son los primeros a visitar." : "Todos los que compraban ya compraron.");
+  filas = filas.filter(r => (!estado.atipo || (estado.atipo === "sin" ? !tipoDe(r.c) : tipoDe(r.c) === estado.atipo)) &&
+    (estado.aclf === "todos" || (estado.aclf === "compraron" ? r.t.kg > 0 : r.t.kg <= 0)) && (!estado.aq || coincide(r.c.nombre + " " + r.c.cod, estado.aq)));
+  filas.sort((a, b) => (estado.aclf === "sin" ? (b.h[1] + b.h[2]) - (a.h[1] + a.h[2]) : b.t.kg - a.t.kg) || a.c.nombre.localeCompare(b.c.nombre, "es"));
+  const ml = t => '<span class="ml">' + t + ": </span>";
+  $("cl-lista").innerHTML = filas.slice(0, estado.alim).map(r => '<li><button type="button" class="xr" style="--cols:var(--cl-cols)" data-a="ficha" data-id="' + r.c.id + '">' +
+    '<div class="nm"><b>' + esc(r.c.nombre) + '<span class="go" aria-hidden="true">›</span></b><span>' + r.c.cod + ". " + (tipoDe(r.c) || "Sin tipo todavía") + "</span></div>" +
+    '<div class="r"><b>' + (r.t.kg > 0 ? kilos(Math.round(r.t.kg * 10) / 10) : "—") + "</b></div>" +
+    "<div>" + mini(r.h, r.t.kg * f) + "</div>" + '<div class="r cl-ncat">' + ml("Categorías") + (r.ncat || "—") + "</div>" +
+    "<div>" + (r.e[1] ? '<span class="tag2 ' + (r.e[0] === "nv" ? "nv" : "") + '">' + r.e[1] + "</span>" : "") + "</div></button></li>").join("") || '<li class="vacio-x">Ningún cliente con esos filtros.</li>';
+  $("cl-mas").innerHTML = filas.length > estado.alim ? '<div class="mas"><button type="button" class="btn s" data-a="cl-mas">Ver los ' + (filas.length - estado.alim) + " clientes restantes</button></div>" : "";
+}
+function abrirFicha(id) {
+  const c = CLI[id], f = factorMes(), ls = ventasMes().filter(x => x.cli === id), hs = HIST_CLI.get(id) || [];
+  const p = PERSONAS.find(x => x.id === c.persona), t = tipoDe(c);
+  $("fi-nom").textContent = c.nombre;
+  $("fi-sub").textContent = c.cod + ". " + (t || "Sin tipo todavía (cliente nuevo)") + ". Lo atiende " + nombreZ(p.id) + ".";
+  const mes = [0, 0, 0, 0]; hs.forEach(x => { mes[x.m] += x.kg; }); ls.forEach(x => { mes[3] += x.kg; });
+  $("fi-res").innerHTML = MESES.map((m, i) => '<div class="' + (i === 3 ? "act" : "") + '"><span>' + m + (i === 3 ? (completo() ? "" : ", a la fecha") : "") + "</span><b>" + kilos(Math.round(mes[i])) + "</b></div>").join("");
+  $("fi-q").value = "";
+  pintarFicha(id);
+  $("ficha").dataset.id = id;
+  $("ficha").showModal();
+}
+function pintarFicha(id) {
+  const ls = ventasMes().filter(x => x.cli === id), hs = HIST_CLI.get(id) || [], q = $("fi-q").value, m = new Map();
+  const fila = (x, i, kg) => { const k = x.art.id; const r = m.get(k) || m.set(k, { art: x.art, cat: x.cat, v: [0, 0, 0, 0] }).get(k); r.v[i] += kg; };
+  hs.forEach(x => fila(x, x.m, x.kg)); ls.forEach(x => fila(x, 3, x.kg));
+  let rs = [...m.values()].filter(r => !q || coincide(r.art.nombre + " " + r.art.cod, q));
+  const cats = [...new Set(rs.map(r => r.cat))].sort((a, b) => a.localeCompare(b, "es"));
+  const kg = x => x ? num1(Math.round(x * 10) / 10) : "—";
+  $("fi-tab").innerHTML = rs.length ? "<table><thead><tr><th>Artículo</th>" + MESES.map((mm, i) => "<th>" + mm + (i === 3 ? " (kg)" : "") + "</th>").join("") + "</tr></thead><tbody>" +
+    cats.map(cat => '<tr class="cg"><td colspan="5">' + esc(cat) + "</td></tr>" + rs.filter(r => r.cat === cat).sort((a, b) => (b.v[3] + b.v[2]) - (a.v[3] + a.v[2])).map(r => {
+      const dejo = !r.v[3] && (r.v[1] || r.v[2]);
+      return '<tr class="' + (dejo ? "dejo" : "") + '"><td>' + esc(r.art.nombre) + "<small>" + r.art.cod + (dejo ? ". Lo compraba y este mes todavía no" : "") + "</small></td>" + r.v.map(kg).map(x => "<td>" + x + "</td>").join("") + "</tr>";
+    }).join("")).join("") + "</tbody></table>" : '<p class="vacio-x">' + (q ? "Ningún artículo coincide con la búsqueda." : "Sin compras en los últimos cuatro meses.") + "</p>";
 }
 
 /* ----- Carga de ventas ----- */
@@ -1233,22 +1973,22 @@ function pintarCarga() {
     $("g-tabla").innerHTML = '<span class="h"></span>' + listos.map(a => '<span class="h r">' + a.sistema + "</span>").join("") + (dos ? '<span class="h r">Total</span>' : "") +
       filaN("Líneas leídas", "lineas") + filaN("Remitos descartados", "remitos", "duplican con las facturas") + filaN("Facturas", "facturas") + filaN("Notas de crédito", "notas", "restan de la venta") +
       '<span class="c">Vendedores reconocidos</span>' + listos.map(a => cel(a.vendedores)).join("") + (dos ? cel(de(0) + " de " + de(1), " t") : "") +
-      filaN("Artículos nuevos", "nuevos", "quedan para categorizar");
+      filaN("Artículos nuevos", "nuevos", "quedan para categorizar") + filaN("Clientes nuevos", "clientesNuevos", "quedan para darles tipo");
   }
 
   const ambos = A.every(a => est.archivos[a.id]);
   $("g-btn").hidden = est.carga;
   $("g-btn").disabled = !ambos || est.cerrado;
-  $("g-txt").textContent = est.carga ? "" : ambos ? "Al procesar se actualizan kilos, cobertura, avance y liquidación de las " + PERSONAS.length + " personas." : "Para procesar hacen falta los archivos de los dos sistemas.";
+  $("g-txt").textContent = est.carga ? "" : ambos ? "Al procesar se actualizan kilos, cobertura, clientes, avance y liquidación de las " + PERSONAS.length + " liquidaciones." : "Para procesar hacen falta los archivos de las dos razones sociales.";
   $("g-txt").hidden = est.carga;
   $("g-ok").hidden = !est.carga;
   if (est.carga) {
     const antes = totalMes({ ...est, carga: false }), ahora = PERSONAS.reduce((s, p) => s + liquidar(p, "cierre").total, 0);
-    const nuevos = articulosPendientes(est).length;
-    $("g-ok").innerHTML = "<p><b>Carga procesada.</b> " + PERIODO.mes + " quedó completo: día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ". Se actualizaron kilos, cobertura, avance y liquidación de las " + PERSONAS.length + " personas.</p>" +
+    const nuevos = articulosPendientes(est).length + clientesPendientes(est).length;
+    $("g-ok").innerHTML = "<p><b>Carga procesada.</b> " + PERIODO.mes + " quedó completo: día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab + ". Se actualizaron kilos, cobertura, clientes, avance y liquidación de las " + PERSONAS.length + " liquidaciones.</p>" +
       "<p>El total a cobrar del mes estaba proyectado en " + pesos0(antes) + " y con la venta completa da " + pesos0(ahora) + ".</p>" +
       '<div class="acc"><a class="btn pri" href="#tablero">Ver el tablero</a>' +
-      (nuevos ? '<a class="btn" href="#articulos">' + (nuevos === 1 ? "Categorizar 1 artículo pendiente" : "Categorizar los " + nuevos + " artículos pendientes") + "</a>" : "") +
+      (nuevos ? '<a class="btn" href="#altas">' + (nuevos === 1 ? "Ver 1 alta pendiente" : "Ver las " + nuevos + " altas pendientes") + "</a>" : "") +
       '<button type="button" class="btn" data-a="deshacer-carga"' + dis + ">Deshacer la carga de ejemplo</button></div>";
   }
   const hist = (est.carga ? [{ fecha: CARGA.corte, lineas: A.reduce((s, a) => s + a.lineas, 0), nuevos: A.reduce((s, a) => s + a.nuevos, 0), quien: "Administración" }] : []).concat(CARGAS_PREVIAS);
@@ -1258,15 +1998,28 @@ function pintarCarga() {
 /* ----- Artículos nuevos ----- */
 function borrador(a) { return borr[a.id] || (borr[a.id] = { seca: a.seca, fria: a.fria, kgUnidad: a.kgUnidad }); }
 function confirmar(id) { const b = borrador(ARTICULOS.find(a => a.id === id)); est.confirmados[id] = { seca: b.seca, fria: b.fria, kgUnidad: b.kgUnidad }; }
-function pintarArticulos() {
+function confirmarCli(id) { const c = CLI[id]; est.clientesConf[id] = borrCli[id] || c.sugerido; }
+function pintarAltas() {
   const vis = articulosVisibles(est), pend = vis.filter(a => !est.confirmados[a.id]), conf = vis.filter(a => est.confirmados[a.id]), dis = est.cerrado ? " disabled" : "";
+  const pc = clientesPendientes(est), cc = CLIENTES.filter(c => c.nuevo && clienteVisible(c) && est.clientesConf[c.id]);
   const quien = a => lista(a.ventas.map(v => nombreDe(v.persona)));
   const pie = a => a.codigo + ", " + a.sistema + ". Primera venta: " + a.visto + ".";
-  $("r-desc").textContent = pend.length
+  const nT = pend.length + pc.length;
+  $("r-desc").textContent = (pend.length
     ? (pend.length === 1 ? "Hay 1 artículo que el sistema todavía no conoce." : "Hay " + pend.length + " artículos que el sistema todavía no conoce.") + " Hasta que se confirman, sus ventas (" + kilos(pend.reduce((s, a) => s + kgDe(a), 0)) + ") no suman al avance de nadie."
-    : "Todos los artículos vendidos tienen categoría, así que todos los kilos están sumando.";
-  $("r-todos").hidden = !pend.length; $("r-todos").disabled = est.cerrado;
-  $("r-todos").textContent = pend.length === 1 ? "Confirmar la sugerencia" : "Confirmar las " + pend.length + " sugerencias";
+    : "Todos los artículos vendidos tienen categoría, así que todos los kilos están sumando.") +
+    (pc.length ? " " + (pc.length === 1 ? "Hay 1 cliente nuevo" : "Hay " + pc.length + " clientes nuevos") + " sin tipo: sus kilos suman, pero el informe para la marca los manda como consumidor final hasta que se confirme el tipo." : "");
+  $("r-todos").hidden = !nT; $("r-todos").disabled = est.cerrado;
+  $("r-todos").textContent = nT === 1 ? "Confirmar la sugerencia" : "Confirmar las " + nT + " sugerencias";
+  $("r-cpend").hidden = !pc.length; $("r-cvacio").hidden = !!pc.length;
+  $("r-clis").innerHTML = pc.map(c => {
+    const sel = borrCli[c.id] || c.sugerido, kg = ventasMes().filter(x => x.cli === c.id).reduce((s2, x) => s2 + x.kg, 0), d = ' data-id="' + c.id + '"' + dis;
+    return '<li class="artcl"><div class="a-nom"><b>' + esc(c.nombre) + "</b><span>" + c.cod + ". Cliente de " + esc(nombreZ(c.persona)) + ". Primera compra: " + c.visto + ".</span></div>" +
+      '<label class="a-f"><span>Tipo de cliente</span><select class="in" data-borrcli="1"' + d + ">" + TIPOS_CLIENTE.map(t => "<option" + (t === sel ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
+      '<div class="a-kg"><b>' + kilos(Math.round(kg * 10) / 10) + "</b><span>compró este mes</span></div>" +
+      '<button type="button" class="btn s" data-a="confirmar-cli"' + d + ">Confirmar</button>" +
+      '<p class="a-por">Sugerencia: ' + c.porque.charAt(0).toLowerCase() + c.porque.slice(1) + (c.duda ? " <b>" + c.duda + "</b>" : "") + "</p></li>";
+  }).join("");
   const ops = (cats, sel) => '<option value="">No aplica</option>' + cats.map(c => "<option" + (c === sel ? " selected" : "") + ">" + c + "</option>").join("");
   $("r-pend").hidden = !pend.length; $("r-vacio").hidden = !!pend.length;
   $("r-lista").innerHTML = pend.map(a => {
@@ -1279,8 +2032,10 @@ function pintarArticulos() {
       '<button type="button" class="btn s" data-a="confirmar"' + d + ">Confirmar</button>" +
       '<p class="a-por">Sugerencia: ' + a.porque.charAt(0).toLowerCase() + a.porque.slice(1) + (a.duda ? " <b>" + a.duda + "</b>" : "") + "</p></li>";
   }).join("");
-  $("r-confc").hidden = !conf.length;
-  $("r-conf").innerHTML = conf.map(a => {
+  $("r-confc").hidden = !conf.length && !cc.length;
+  $("r-conf").innerHTML = cc.map(c => '<li class="artc"><div class="a-nom"><b>' + esc(c.nombre) + "</b><span>" + c.cod + ". Cliente nuevo de " + esc(nombreZ(c.persona)) + ".</span></div>" +
+    '<div class="a-cat">Tipo: ' + est.clientesConf[c.id] + ". En el informe para la marca: " + (est.mapaTipos[est.clientesConf[c.id]] || "Consumidor final") + ".</div><div></div>" +
+    '<button type="button" class="btn s" data-a="deshacer-cli" data-id="' + c.id + '"' + dis + ">Deshacer</button></li>").join("") + conf.map(a => {
     const c = est.confirmados[a.id];
     return '<li class="artc"><div class="a-nom"><b>' + a.nombre + "</b><span>" + pie(a) + "</span></div>" +
       '<div class="a-cat">Línea seca: ' + (c.seca || "<span>no aplica</span>") + ". Línea fría: " + (c.fria || "<span>no aplica</span>") + ". " + num1(c.kgUnidad) + " kg por unidad.</div>" +
@@ -1291,28 +2046,30 @@ function pintarArticulos() {
 
 /* ----- Objetivos y reglas ----- */
 function pintarReglas(parcial) {
-  const k = estado.esq, e = ESQUEMAS[k], ps = PERSONAS.filter(p => p.esquema === k), dis = est.cerrado ? " disabled" : "";
+  const k = estado.esq, e = ESQUEMAS[k], ps = PERSONAS.filter(p => p.esquema === k), dis = est.cerrado ? " disabled" : "", disR = est.cerrado || estado.rol === "gerencia" ? " disabled" : "";
   marcar("esq", k);
   $("e-crumb").textContent = PERIODO.mes;
   if (!parcial) {
     $("e-tit").textContent = "Esquema: " + e.nombre.toLowerCase();
-    const num = (label, ayuda, attr, valor, unidad, paso) => '<div class="rf"><div><b>' + label + '</b><span class="h">' + ayuda + '</span></div><label class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + (paso || 1) + '" value="' + valor + '" ' + attr + ' aria-label="' + label + '"' + dis + "><i>" + unidad + "</i></label></div>";
+    const num = (label, ayuda, attr, valor, unidad, paso) => '<div class="rf"><div><b>' + label + '</b><span class="h">' + ayuda + '</span></div><label class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + (paso || 1) + '" value="' + valor + '" ' + attr + ' aria-label="' + label + '"' + disR + "><i>" + unidad + "</i></label></div>";
     $("e-campos").innerHTML =
       num("Básico", "Parte fija, sobre la base de cálculo (sueldo de referencia).", 'data-regla="basico"', +(e.basico * 100).toFixed(2), "%") +
       num("Parte variable", "Se paga según el cumplimiento del objetivo en kilos.", 'data-regla="variable"', +(e.variable * 100).toFixed(2), "%") +
       num("Tope por categoría", "Cada categoría suma como máximo tantas veces su peso.", 'data-regla="topeCategoria"', e.topeCategoria, "veces", 0.1) +
       num("Tope total", "Máximo de cumplimiento que se paga.", 'data-regla="topeTotal"', +(e.topeTotal * 100).toFixed(2), "%") +
-      '<div class="rf"><div><b>Cobertura de clientes</b><span class="h">Pondera cada categoría por clientes que compraron sobre clientes objetivo.</span></div><label class="sw"><input type="checkbox" data-regla="usaCobertura" aria-label="Ponderar por cobertura de clientes"' + (e.usaCobertura ? " checked" : "") + dis + "><i></i></label></div>" +
+      num("Mínimo para cobrar la parte variable", "Por debajo de este cumplimiento, el objetivo en kilos no paga.", 'data-regla="minimo"', +((e.minimo || 0) * 100).toFixed(2), "%") +
+      '<div class="rf"><div><b>Cobertura de clientes</b><span class="h">Pondera cada categoría por clientes que compraron sobre clientes objetivo.</span></div><label class="sw"><input type="checkbox" data-regla="usaCobertura" aria-label="Ponderar por cobertura de clientes"' + (e.usaCobertura ? " checked" : "") + disR + "><i></i></label></div>" +
       e.comisiones.map(c => num("Comisión sobre " + c.grupo.charAt(0).toLowerCase() + c.grupo.slice(1), "Sobre la venta neta en pesos.", 'data-tasa="' + c.id + '"', +(c.tasa * 100).toFixed(2), "%", 0.1)).join("");
-    $("e-cab").innerHTML = "<span>Categoría</span><span>Peso</span>" + ps.map(p => "<span>Objetivo de " + p.nombre + "</span>").join("");
-    const campo = (rot, valor, attr, unidad, paso, corto) => '<label class="pf"><span class="m">' + (corto || rot) + '</span><span class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + paso + '" value="' + valor + '" ' + attr + ' aria-label="' + rot + '"' + dis + "><i>" + unidad + "</i></span></label>";
+    const campo = (rot, valor, attr, unidad, paso, corto, nota) => '<label class="pf"><span class="m">' + (corto || rot) + '</span><span class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + paso + '" value="' + valor + '" ' + attr + ' aria-label="' + rot + '"' + disR + "><i>" + unidad + "</i></span>" + (nota ? '<span class="prom">' + nota + "</span>" : "") + "</label>";
+    $("e-cab").innerHTML = "<span>Categoría</span><span>Peso</span>" + ps.map(p => "<span>Objetivo de " + nombreZ(p.id) + "</span>").join("");
     $("e-cats").innerHTML = ps[0].cats.map((c, i) => '<li class="pe"><b>' + c.nombre + "</b>" +
       campo("Peso", +(c.peso * 100).toFixed(2), 'data-peso="' + esc(c.nombre) + '"', "%", 0.5) +
-      ps.map(p => campo("Objetivo de " + p.nombre, p.cats[i].obj, 'data-obj="' + p.id + "|" + esc(c.nombre) + '"', "kg", 1, p.nombre)).join("") + "</li>").join("");
+      ps.map(p => campo("Objetivo de " + nombreZ(p.id), p.cats[i].obj, 'data-obj="' + p.id + "|" + esc(c.nombre) + '"', "kg", 1, nombreZ(p.id), "Promedio de 3 meses: " + kilos(promedio3(p.id, c.nombre)))).join("") + "</li>").join("");
     $("e-exc").innerHTML = est.excepciones.length
       ? est.excepciones.map(x => "<li><div><b>" + esc(nombreDe(x.persona)) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase() + "</b><span>" + esc(punto(x.motivo)) + " Aprobó: " + esc(x.aprobo) + ", " + esc(x.fecha) + '.</span></div><button type="button" class="btn s" data-a="quitar-exc" data-id="' + esc(x.id) + '"' + dis + ">Quitar</button></li>").join("")
       : '<li class="vacio-p">No hay excepciones: todas las personas se liquidan con la regla de su esquema.</li>';
     document.querySelectorAll("#e-form .in, #x-btn").forEach(c => { c.disabled = est.cerrado; });
+    pintarZonasRecibo(disR);
   }
   const suma = ps[0].cats.reduce((s, c) => s + c.peso, 0) * 100, dif = Math.round((suma - 100) * 100) / 100;
   $("e-suma").innerHTML = Math.abs(dif) < 0.005 ? '<span class="st ok">Los pesos suman 100 %</span>'
@@ -1331,14 +2088,32 @@ function pintarReglas(parcial) {
   $("e-reset").disabled = est.cerrado || !reglasCambiadas();
 }
 
+function pintarZonasRecibo(disR) {
+  const cols = "minmax(150px,1.3fr) minmax(120px,1fr) minmax(110px,1fr) 80px";
+  $("pz-cab").style.setProperty("--cols", cols);
+  $("pz-cab").innerHTML = "<span>Persona</span><span>Zona</span><span>Rubro principal</span><span class='r'>Cartera</span>";
+  $("pz-lista").innerHTML = PERSONAS.map(p => '<div class="xr" style="--cols:' + cols + '"><div class="nm"><b>' + esc(p.nombre) + "</b><span>" + ESQUEMAS[p.esquema].nombre + "</span></div>" +
+    "<div>" + (p.zona ? p.zona + (p.zonaAdicional ? ", adicional" : p.zonas ? ", principal" : "") : "—") + "</div>" +
+    "<div>" + (p.esquema === "preventa" ? "Línea fría" : "Línea seca") + (p.fueraDeRubro ? '<span class="tag2">vende de las dos</span>' : "") + "</div>" +
+    '<div class="r">' + VENTAS_EST[p.id].clientes.filter(id => clienteVisible(CLI[id])).length + "</div></div>").join("");
+  $("pz-nota").textContent = "Una persona con varias zonas se liquida por zona, con su objetivo y su comisión; el básico va solo en la principal. Lo que vende fuera de su rubro comisiona y no suma al objetivo en kilos. El rubro lo fija el esquema.";
+  const num = (label, ayuda, attr, valor, unidad, paso) => '<div class="rf"><div><b>' + label + '</b><span class="h">' + ayuda + '</span></div><label class="num"><input class="in" type="number" inputmode="decimal" min="0" step="' + (paso || 1) + '" value="' + valor + '" ' + attr + ' aria-label="' + label + '"' + disR + "><i>" + unidad + "</i></label></div>";
+  $("e-recibo").innerHTML =
+    num("Adicional de vacaciones", "Por cada día de vacaciones, sobre la base.", 'data-recibo="vacDia"', +(RECIBO.vacDia * 100).toFixed(2), "% por día", 0.1) +
+    num("Suspensión", "Lo que se descuenta por cada día, sobre la base.", 'data-recibo="suspDia"', +(RECIBO.suspDia * 100).toFixed(2), "% por día", 0.1) +
+    '<div class="rf"><div><b>Aguinaldo (SAC) en este cierre</b><span class="h">Se prende en los cierres de junio y diciembre.</span></div><label class="sw"><input type="checkbox" data-recibo="sac" aria-label="Aguinaldo en este cierre"' + (RECIBO.sac ? " checked" : "") + disR + "><i></i></label></div>" +
+    num("Retención de ley", "Para el neto estimado. El total a cobrar se muestra antes de la retención.", 'data-recibo="retencion"', +(RECIBO.retencion * 100).toFixed(2), "%", 0.5);
+}
+
 /* ----- Cierre del mes ----- */
 function controles() {
-  const pend = articulosPendientes(est), dis = est.cerrado ? " disabled" : "", fin = completo();
+  const pend = articulosPendientes(est), pendC = clientesPendientes(est), dis = est.cerrado ? " disabled" : "", fin = completo();
   const cob = PERSONAS.filter(p => p.cobranza), ex = est.excepciones;
   const bot = (id, ok) => '<button type="button" class="btn s" data-a="check" data-id="' + id + '"' + dis + ">" + (ok ? "Desmarcar" : "Confirmar") + "</button>";
   return [
     { ok: fin, t: "Venta del mes completa", d: (fin ? "Cargados los " + PERIODO.diasHab + " días hábiles." : "Faltan " + (PERIODO.diasHab - PERIODO.diasTrab) + " días hábiles.") + " Último corte: " + PERIODO.corte + ".", a: fin ? "" : '<a class="lnk" href="#carga">Ir a la carga</a>' },
-    { ok: !pend.length, t: "Artículos categorizados", d: pend.length ? (pend.length === 1 ? "Queda 1 artículo sin categoría." : "Quedan " + pend.length + " artículos sin categoría.") : "Todos los artículos vendidos tienen categoría.", a: pend.length ? '<a class="lnk" href="#articulos">Categorizar</a>' : "" },
+    { ok: !pend.length && !pendC.length, t: "Altas confirmadas", d: pend.length || pendC.length ? "Quedan " + lista([pend.length ? (pend.length === 1 ? "1 artículo sin categoría" : pend.length + " artículos sin categoría") : "", pendC.length ? (pendC.length === 1 ? "1 cliente sin tipo" : pendC.length + " clientes sin tipo") : ""].filter(Boolean)) + "." : "Artículos con categoría y clientes nuevos con tipo.", a: pend.length || pendC.length ? '<a class="lnk" href="#altas">Ver las altas</a>' : "" },
+    { ok: !!est.checks.novedades, t: "Novedades cargadas", d: (() => { const n = PERSONAS.filter(p => !p.zonaAdicional && ((est.novedades[p.id] || {}).vac || (est.novedades[p.id] || {}).susp)).length; return (n ? (n === 1 ? "1 persona con" : n + " personas con") + " vacaciones o suspensiones este mes." : "Nadie con vacaciones ni suspensiones este mes.") + (RECIBO.sac ? " Este cierre lleva aguinaldo." : ""); })(), a: bot("novedades", est.checks.novedades) },
     { ok: !!est.checks.cobranza, t: "Cobranza confirmada", d: "Saldo en cuenta corriente: " + lista(cob.map(p => p.nombre + " " + pct0(p.cobranza.saldoCtaCte))) + ". El tope es " + pct0(cob[0].cobranza.tope) + ".", a: bot("cobranza", est.checks.cobranza) },
     { ok: !!est.checks.excepciones, t: "Excepciones revisadas", d: ex.length ? punto(ex.map(x => esc(nombreDe(x.persona)) + ": " + TIPOS_EXCEPCION[x.tipo].toLowerCase()).join(". ")) : "No hay excepciones vigentes.", a: bot("excepciones", est.checks.excepciones) }
   ];
@@ -1353,39 +2128,152 @@ function pintarCierre() {
   filas.forEach(x => { const g = grupos[x.p.tipo] || (grupos[x.p.tipo] = { n: 0, t: 0 }); g.n++; g.t += x.r.total; });
   $("h-z2").textContent = "Liquidación de " + mes;
   $("z-sub").textContent = est.cerrado ? "Cerrada. Quedó guardada con sus datos y sus reglas." : completo() ? "Con la venta completa del mes" : "Proyectada al cierre: todavía faltan días por cargar";
-  $("z-grupos").innerHTML = Object.keys(grupos).map(g => '<li><span class="l">' + g + '</span><span class="m">' + pesos(grupos[g].t) + '</span><span class="d">' + grupos[g].n + " personas</span></li>").join("");
+  $("z-grupos").innerHTML = Object.keys(grupos).map(g => '<li><span class="l">' + g + '</span><span class="m">' + pesos(grupos[g].t) + '</span><span class="d">' + grupos[g].n + " liquidaciones</span></li>").join("");
   $("z-total").innerHTML = pesosHtml(total);
-  $("z-pie").textContent = est.cerrado ? "Para cambiar algo hay que reabrir el mes." : todo ? "Todo listo. Al cerrar, la liquidación queda fija y pasa al historial." : "Para cerrar tienen que estar listos los cuatro controles.";
+  $("z-pie").textContent = est.cerrado ? "Para cambiar algo hay que reabrir el mes." : todo ? "Todo listo. Al cerrar, la liquidación queda fija y pasa al historial." : "Para cerrar tienen que estar listos los " + items.length + " controles.";
   const b = $("z-cerrar");
   b.textContent = (est.cerrado ? "Reabrir " : "Cerrar ") + mes; b.dataset.a = est.cerrado ? "reabrir" : "cerrar";
   b.disabled = !est.cerrado && !todo; b.className = !est.cerrado && todo ? "go" : "";
 
   $("z-tit").textContent = completo() ? "Liquidación por persona" : "Liquidación proyectada por persona";
-  const m = (rot, v, extra) => '<div class="x r"><span class="m-lab2">' + rot + "</span>" + pesos0(v) + (extra ? "<small>" + extra + "</small>" : "") + "</div>";
+  const m = (rot, v, extra) => '<div class="x r"><span class="m-lab2">' + rot + "</span>" + (v < 0 ? "− " + pesos0(-v) : pesos0(v)) + (extra ? "<small>" + extra + "</small>" : "") + "</div>";
   const sum = k => filas.reduce((s, x) => s + x.r.partes[k], 0);
-  $("z-lista").innerHTML = filas.map(x => '<li class="lt"><div class="n"><b>' + x.p.nombre + "</b><span>" + (x.p.zona ? x.p.zona + ". " : "") + "Esquema " + x.r.esquema.nombre.toLowerCase() + "</span></div>" +
-    m("Básico", x.r.partes.basico) + m("Objetivo en kilos", x.r.partes.objetivo, pct2(x.r.cumpl)) + m("Comisiones", x.r.partes.comision) + m("Cobranza e incentivos", x.r.partes.extra) +
-    '<div class="tt r">' + pesos(x.r.total) + "</div></li>").join("") +
-    '<li class="lt tot"><div class="n">Total</div>' + m("Básico", sum("basico")) + m("Objetivo en kilos", sum("objetivo")) + m("Comisiones", sum("comision")) + m("Cobranza e incentivos", sum("extra")) + '<div class="tt r">' + pesos(total) + "</div></li>";
+  $("z-lista").innerHTML = filas.map(x => '<li class="lt"><div class="n"><b>' + x.p.nombre + "</b><span>" + (x.p.zona ? x.p.zona + (x.p.zonaAdicional ? " (adicional)" : "") + ". " : "") + "Esquema " + x.r.esquema.nombre.toLowerCase() + "</span></div>" +
+    m("Básico", x.r.partes.basico) + m("Objetivo en kilos", x.r.partes.objetivo, x.r.habilita ? pct2(x.r.cumpl) : pct2(x.r.cumpl) + ", bajo el mínimo") + m("Comisiones", x.r.partes.comision) + m("Cobranza e incentivos", x.r.partes.extra) +
+    m("Novedades", x.r.partes.novedad) + '<div class="tt r">' + pesos(x.r.total) + "<small>Neto estimado " + pesos0(x.r.neto) + "</small></div></li>").join("") +
+    '<li class="lt tot"><div class="n">Total</div>' + m("Básico", sum("basico")) + m("Objetivo en kilos", sum("objetivo")) + m("Comisiones", sum("comision")) + m("Cobranza e incentivos", sum("extra")) + m("Novedades", sum("novedad")) + '<div class="tt r">' + pesos(total) + "</div></li>";
+  pintarNovedades();
 
   const hist = (est.cerrado ? [{ mes: PERIODO.mes, personas: PERSONAS.length, total, cerrado: "1/12" }] : []).concat(HISTORIAL);
-  $("z-hist").innerHTML = hist.map(h => "<li><b>" + h.mes + "</b><span>" + h.personas + " personas</span><span>" + pesos(h.total) + '</span><span class="st mid">Cerrado el ' + h.cerrado + "</span></li>").join("");
+  $("z-hist").innerHTML = hist.map(h => "<li><b>" + h.mes + "</b><span>" + h.personas + " liquidaciones</span><span>" + pesos(h.total) + '</span><span class="st mid">Cerrado el ' + h.cerrado + "</span></li>").join("");
+}
+function pintarNovedades() {
+  const cols = "minmax(160px,1.4fr) 150px 150px minmax(160px,1fr)", dis = est.cerrado ? " disabled" : "";
+  $("nv-cab").style.setProperty("--cols", cols);
+  $("nv-cab").innerHTML = "<span>Persona</span><span>Días de vacaciones</span><span>Días de suspensión</span><span class='r'>En el recibo</span>";
+  const inp = (pid, k, v, rot) => '<label class="num"><input class="in" type="number" inputmode="numeric" min="0" max="31" step="1" value="' + v + '" data-nov="' + pid + "|" + k + '" aria-label="' + rot + '"' + dis + "><i>días</i></label>";
+  $("nv-lista").innerHTML = PERSONAS.filter(p => !p.zonaAdicional).map(p => {
+    const nv = est.novedades[p.id] || {}, r = liquidar(p, "cierre");
+    return '<div class="xr" style="--cols:' + cols + '"><div class="nm"><b>' + esc(p.nombre) + "</b><span>Esquema " + ESQUEMAS[p.esquema].nombre.toLowerCase() + (p.zonas ? ", " + p.zonas.length + " zonas" : "") + "</span></div>" +
+      '<div><span class="ml nvl">Vacaciones</span>' + inp(p.id, "vac", nv.vac || 0, "Días de vacaciones de " + p.nombre) + '</div><div><span class="ml nvl">Suspensión</span>' + inp(p.id, "susp", nv.susp || 0, "Días de suspensión de " + p.nombre) + "</div>" +
+      '<div class="r">' + (r.partes.novedad ? "<b>" + (r.partes.novedad > 0 ? "+" : "−") + " " + pesos0(Math.abs(r.partes.novedad)) + "</b>" : '<span class="mute">Sin novedades</span>') + "</div></div>";
+  }).join("");
 }
 function csv() {
   const n = x => x.toFixed(2).replace(".", ",");
-  const filas = [["Persona", "Grupo", "Esquema", "Cumplimiento en kilos %", "Básico", "Objetivo en kilos", "Comisiones", "Cobranza e incentivos", "Total"]];
-  PERSONAS.forEach(p => { const r = liquidar(p, "cierre"); filas.push([p.nombre, p.tipo, r.esquema.nombre, n(r.cumpl * 100), n(r.partes.basico), n(r.partes.objetivo), n(r.partes.comision), n(r.partes.extra), n(r.total)]); });
+  const filas = [["Persona", "Zona", "Grupo", "Esquema", "Cumplimiento en kilos %", "Básico", "Objetivo en kilos", "Comisiones", "Cobranza e incentivos", "Días de vacaciones", "Días de suspensión", "Novedades", "Total", "Neto estimado"]];
+  PERSONAS.forEach(p => { const r = liquidar(p, "cierre"), nv = est.novedades[p.id] || {};
+    filas.push([p.nombre, (p.zona || "") + (p.zonaAdicional ? " (adicional)" : ""), p.tipo, r.esquema.nombre, n(r.cumpl * 100), n(r.partes.basico), n(r.partes.objetivo), n(r.partes.comision), n(r.partes.extra), nv.vac || 0, nv.susp || 0, n(r.partes.novedad), n(r.total), n(r.neto)]); });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
-  a.download = "liquidacion-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv";
+  bajar(filas, "liquidacion-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv");
+}
+function bajar(filas, nombre) {
+  const q = v => /[;"\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = nombre;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+/* ----- Informe para la marca principal ----- */
+// Mismo mes del año pasado, mes completo, en kilos de la marca (ejemplo)
+const ANT_MES = { "Lácteos": 2550, "Quesos": 1420, "Yogures y postres": 800, "Tapas y masas": 420 };
+const CATS_DE_MARCA = [...new Set(ARTS.filter(a => a.marca).map(a => a.cat))];
+let mkCache = null, mkVer = -1;
+function filasMarca() { if (mkVer !== VER_DATOS || !mkCache) { mkCache = informeMarca(est); mkVer = VER_DATOS; } return mkCache; }
+function invalidarMarca() { mkCache = null; }
+const nroMes = () => ({ enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 })[mesCorto()] || 11;
+const fechaDia = d => String(d).padStart(2, "0") + "/" + String(nroMes()).padStart(2, "0");
+const revisar = r => !r.explicada || !r.codMarca || !r.tipo;
+const motivoRev = r => [!r.codMarca ? "falta el código de la marca" : "", !r.tipo ? "cliente sin tipo: va como consumidor final" : "", !r.explicada ? "precio bajo la lista sin acción que lo explique" : ""].filter(Boolean);
+function descAccTxt(ac) {
+  const a = ac.arts && ac.arts.length ? ac.arts.map(c => (ARTS.find(x => x.cod === c) || {}).nombre || c).join(", ") : ac.cat ? ac.cat.toLowerCase() + " de la marca" : "todos los artículos de la marca";
+  const como = ac.tipo === "fecha" ? "del " + ac.desde + " al " + ac.hasta + " de " + mesCorto() : ac.tipo === "cliente" ? "para " + ((CLI[ac.cliente] || {}).nombre || "un cliente") : "desde " + ac.minKg + " kg en el mes";
+  return a.charAt(0).toUpperCase() + a.slice(1) + ", " + como + ".";
+}
+function pintarMarca() {
+  const fs = filasMarca(), dis = est.cerrado ? " disabled" : "", fin = completo(), f = factorMes();
+  $("mk-crumb").textContent = PERIODO.mes + ", día hábil " + PERIODO.diasTrab + " de " + PERIODO.diasHab;
+  // Avance semanal en volumen contra el año pasado
+  const kg = {}; fs.forEach(r => { kg[r.cat] = (kg[r.cat] || 0) + r.kg; });
+  const prop = PERIODO.diasTrab / PERIODO.diasHab;
+  let tA = 0, tB = 0;
+  const fila = (nom, a, b, neg) => { const v = b ? a / b - 1 : 0; return "<tr><td>" + (neg ? "<b>" + nom + "</b>" : nom) + "</td><td>" + kilos(Math.round(a)) + "</td><td>" + kilos(Math.round(b)) + '</td><td class="' + (v >= 0 ? "sube" : "baja") + '">' + (v >= 0 ? "+" : "−") + pct1(Math.abs(v)) + "</td><td>" + kilos(Math.round(a * f)) + "</td></tr>"; };
+  $("mk-sem").innerHTML = "<thead><tr><th>Categoría</th><th>A la fecha</th><th>Año pasado, a la misma fecha</th><th>Variación</th><th>" + (fin ? "Mes completo" : "Proyección al cierre") + "</th></tr></thead><tbody>" +
+    CATS_DE_MARCA.map(c => { const a = kg[c] || 0, b = (ANT_MES[c] || 0) * prop; tA += a; tB += b; return fila(c, a, b); }).join("") + fila("Total de la marca", tA, tB, true) + "</tbody>";
+  // Lista de control
+  const sinCod = [...new Set(fs.filter(r => !r.codMarca).map(r => r.art.id))], sinTipo = [...new Set(fs.filter(r => !r.tipo).map(r => r.cli))], sinAcc = fs.filter(r => !r.explicada);
+  const items = [
+    { ok: fin, t: "Venta del mes completa", d: fin ? "Cargados los " + PERIODO.diasHab + " días hábiles." : "Faltan " + (PERIODO.diasHab - PERIODO.diasTrab) + " días hábiles. Se puede revisar igual.", a: fin ? "" : '<a class="lnk" href="#carga">Ir a la carga</a>' },
+    { ok: !sinCod.length, t: "Códigos de la marca", d: sinCod.length ? (sinCod.length === 1 ? "1 artículo vendido no tiene" : sinCod.length + " artículos vendidos no tienen") + " el código de la marca." : "Todos los artículos vendidos tienen su código.", a: sinCod.length ? '<button type="button" class="lnk" data-a="mk-cods">Cargar</button>' : "" },
+    { ok: !sinTipo.length, t: "Clientes con categoría", d: sinTipo.length ? (sinTipo.length === 1 ? "1 cliente nuevo va" : sinTipo.length + " clientes nuevos van") + " como consumidor final hasta que tenga tipo." : "Todos los clientes tienen su categoría de la marca.", a: sinTipo.length ? '<a class="lnk" href="#altas">Ver las altas</a>' : "" },
+    { ok: !sinAcc.length, t: "Precios explicados", d: sinAcc.length ? (sinAcc.length === 1 ? "1 venta por debajo de la lista no tiene" : sinAcc.length + " ventas por debajo de la lista no tienen") + " una acción comercial que la explique." : "Cada precio por debajo de la lista tiene su acción comercial.", a: sinAcc.length ? '<button type="button" class="lnk" data-a="mk-rev">Ver cuáles</button>' : "" }
+  ];
+  $("mk-cuenta").textContent = items.filter(i => i.ok).length + " de " + items.length + " listos";
+  $("mk-checks").innerHTML = items.map(i => '<li class="' + (i.ok ? "ok" : "") + '"><i class="ic" role="img" aria-label="' + (i.ok ? "Listo" : "Pendiente") + '"></i><div><b>' + i.t + "</b><span>" + i.d + "</span></div>" + i.a + "</li>").join("");
+  // 1. Códigos
+  const vendidos = new Set(fs.map(r => r.art.id));
+  $("mk-cods").innerHTML = ARTS.filter(a => a.marca).map(a => '<li id="cod-' + a.id + '"><div><b>' + esc(a.nombre) + "</b><span>Código propio " + a.cod + ". " + a.cat + (vendidos.has(a.id) ? "" : ". Sin ventas este mes") + "</span></div>" +
+    (a.codMarca ? '<div class="ok-cod">' + a.codMarca + "</div>" : '<label><span class="vh">Código de la marca para ' + esc(a.nombre) + '</span><input class="in" data-codm="' + a.id + '" value="' + esc(est.codMarca[a.id] || "") + '" placeholder="Falta el código de la marca"' + dis + "></label>") + "</li>").join("");
+  // 2. Categorías de cliente
+  const nTipo = {}; CLIENTES.filter(c => clienteVisible(c)).forEach(c => { const t = tipoDe(c); if (t) nTipo[t] = (nTipo[t] || 0) + 1; });
+  $("mk-map").innerHTML = TIPOS_CLIENTE.map(t => '<li><div><b>' + t + "</b><span>" + (nTipo[t] || 0) + " clientes</span></div>" +
+    '<label><span class="vh">Categoría de la marca para ' + t + '</span><select class="in" data-mapa="' + t + '"' + dis + ">" + CATS_MARCA.map(c => "<option" + (c === (est.mapaTipos[t] || "Consumidor final") ? " selected" : "") + ">" + c + "</option>").join("") + "</select></label></li>").join("");
+  // 3. Acciones comerciales
+  $("mk-acc").innerHTML = est.acciones.length ? est.acciones.map(ac => { const n = fs.filter(r => r.accion && r.accion.id === ac.id).length;
+    return '<li><div><b>' + esc(ac.desc || "Acción comercial") + "</b><span>" + esc(descAccTxt(ac)) + " " + (n === 1 ? "1 línea del informe." : n + " líneas del informe.") + '</span></div><span class="pc">' + textoAccion(ac) + "</span>" +
+      '<button type="button" class="btn s" data-a="quitar-acc" data-id="' + ac.id + '"' + dis + ">Quitar</button></li>"; }).join("") : '<li class="vacio-x">Todavía no hay acciones cargadas este mes.</li>';
+  if (!$("ac-arts").options.length) {
+    $("ac-arts").innerHTML = '<option value="">Todos los de la marca</option><optgroup label="Por categoría">' + CATS_DE_MARCA.map(c => '<option value="cat:' + c + '">' + c + "</option>").join("") +
+      '</optgroup><optgroup label="Un artículo">' + ARTS.filter(a => a.marca).map(a => '<option value="' + a.cod + '">' + esc(a.nombre) + "</option>").join("") + "</optgroup>";
+  }
+  const clis = [...new Set(fs.map(r => r.cli))].map(id => CLI[id]).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+  const selCli = $("ac-cli").value;
+  $("ac-cli").innerHTML = clis.map(c => '<option value="' + c.id + '"' + (c.id === selCli ? " selected" : "") + ">" + esc(c.nombre) + " (" + c.cod + ")</option>").join("");
+  formAccion();
+  document.querySelectorAll("#ac-form .in, #ac-form button").forEach(x => { x.disabled = est.cerrado; });
+  // 4. Vista previa
+  marcar("mkf", estado.mkf);
+  const nRev = fs.filter(revisar).length, totKg = fs.reduce((t, r) => t + r.kg, 0), totP = fs.reduce((t, r) => t + r.vendido * r.und, 0);
+  $("mk-sub").textContent = fs.length + " líneas de la marca " + (fin ? "en el mes" : "a la fecha") + ". Las columnas grises son las que se mandan; las verdes quedan para el control interno.";
+  const vis = estado.mkf === "rev" ? fs.filter(revisar) : fs;
+  const G = ["Fecha", "Factura", "Cliente", "Código de cliente", "Categoría de cliente", "Código de la marca", "Artículo", "Unidades", "Kilos", "Precio de lista", "Precio vendido", "Descuento", "Acción comercial"];
+  const V = ["Código interno", "Vendedor", "Tipo interno", "Control"];
+  const n2 = x => _f2.format(x);
+  $("mk-tab").innerHTML = "<thead><tr>" + G.map((h, i) => '<th class="g' + (i >= 7 && i <= 11 ? " r" : "") + '">' + h + "</th>").join("") + V.map(h => '<th class="v">' + h + "</th>").join("") + "</tr></thead><tbody>" +
+    vis.slice(0, estado.mklim).map(r => '<tr class="' + (revisar(r) ? "rev" : "") + '"><td>' + fechaDia(r.dia) + "</td><td>" + r.factura + "</td><td>" + esc(r.cliente.nombre) + "</td><td>" + r.cliente.cod + "</td><td>" + r.catMarca + "</td><td>" + (r.codMarca || "—") + "</td><td>" + esc(r.art.nombre) + "</td>" +
+      '<td class="r">' + r.und + '</td><td class="r">' + num1(Math.round(r.kg * 10) / 10) + '</td><td class="r">' + n2(r.lista) + '</td><td class="r">' + n2(r.vendido) + '</td><td class="r">' + (r.desc > 0.004 ? pct1(r.desc) : "—") + "</td><td>" + (r.accion ? esc(textoAccion(r.accion) + ", " + (r.accion.desc || "")) : "—") + "</td>" +
+      '<td class="v">' + r.art.cod + '</td><td class="v">' + esc(nombreZ(r.persona)) + '</td><td class="v">' + (r.tipo || "Sin tipo") + '</td><td class="v">' + (revisar(r) ? "Revisar: " + motivoRev(r).join("; ") : "Listo") + "</td></tr>").join("") +
+    (vis.length ? "" : '<tr><td colspan="17" class="vacio-x">No hay líneas para revisar.</td></tr>') + "</tbody>";
+  $("mk-pie").innerHTML = (vis.length > estado.mklim ? '<button type="button" class="btn s" data-a="mk-mas">Ver ' + Math.min(100, vis.length - estado.mklim) + " líneas más</button> " : "") +
+    "Total: " + kilos(Math.round(totKg)) + ", " + pesos0(totP) + " vendidos. " + (nRev ? nRev + (nRev === 1 ? " línea para revisar." : " líneas para revisar.") : "Nada para revisar.");
+}
+function formAccion() {
+  const t = $("ac-tipo").value, fm = $("ac-form-t").value;
+  document.querySelectorAll("#ac-form .ac-fecha").forEach(x => { x.hidden = t !== "fecha"; });
+  document.querySelectorAll("#ac-form .ac-cliente").forEach(x => { x.hidden = t !== "cliente"; });
+  document.querySelectorAll("#ac-form .ac-volumen").forEach(x => { x.hidden = t !== "volumen"; });
+  document.querySelectorAll("#ac-form .ac-nm").forEach(x => { x.hidden = fm !== "nm"; });
+  document.querySelectorAll("#ac-form .ac-pct").forEach(x => { x.hidden = fm !== "pct"; });
+}
+function filasMarcaCsv(conCtrl) {
+  const n2 = x => x.toFixed(2).replace(".", ",");
+  const G = ["Fecha", "Factura", "Cliente", "Código de cliente", "Categoría de cliente", "Código de la marca", "Artículo", "Unidades", "Kilos", "Precio de lista", "Precio vendido", "Descuento %", "Acción comercial"];
+  const out = [conCtrl ? G.concat(["Código interno", "Vendedor", "Tipo interno", "Control"]) : G];
+  filasMarca().forEach(r => { const g = [fechaDia(r.dia), r.factura, r.cliente.nombre, r.cliente.cod, r.catMarca, r.codMarca, r.art.nombre, r.und, n2(r.kg), n2(r.lista), n2(r.vendido), n2(r.desc * 100), r.accion ? textoAccion(r.accion) + ", " + (r.accion.desc || "") : ""];
+    out.push(conCtrl ? g.concat([r.art.cod, nombreZ(r.persona), r.tipo || "Sin tipo", revisar(r) ? "Revisar: " + motivoRev(r).join("; ") : "Listo"]) : g); });
+  return out;
+}
+
 /* ----- Navegación y acciones ----- */
-const VISTAS = { tablero: pintarTablero, avance: pintar, carga: pintarCarga, articulos: pintarArticulos, reglas: pintarReglas, cierre: pintarCierre };
+const VISTAS = { tablero: pintarTablero, avance: pintar, carga: pintarCarga, altas: pintarAltas, reglas: pintarReglas, cierre: pintarCierre, marca: pintarMarca };
+const ALIAS = { articulos: "altas" };
 function ir() {
-  const v = (location.hash || "#tablero").slice(1);
+  let v = (location.hash || "#tablero").slice(1);
+  v = ALIAS[v] || v;
+  if (estado.rol === "vendedor" && v !== "avance") { history.replaceState(null, "", "#avance"); v = "avance"; }
+  if (estado.rol === "gerencia" && (v === "carga" || v === "altas")) { history.replaceState(null, "", "#tablero"); v = "tablero"; }
   actual = VISTAS[v] ? v : "tablero";
   document.querySelectorAll(".view").forEach(s => { s.hidden = s.id !== "v-" + actual; });
   document.querySelectorAll("#nav a").forEach(a => a.dataset.v === actual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -1398,7 +2286,7 @@ function menu(abrir) {
   $("menu").setAttribute("aria-expanded", String(abrir));
 }
 /* Después de cualquier cambio en el ejemplo: se rearman los datos y se vuelve a pintar lo que está a la vista. */
-function cambio() { reconstruir(est); estado.cob = !!persona().cobertura; pintarFijo(); VISTAS[actual](); }
+function cambio() { reconstruir(est); invalidarMarca(); estado.cob = !!persona().cobertura; pintarFijo(); VISTAS[actual](); }
 
 const acciones = {
   "ver-persona": b => { estado.persona = b.dataset.id; estado.cob = !!persona().cobertura; },
@@ -1406,7 +2294,21 @@ const acciones = {
   "procesar": () => { est.carga = true; est.checks.cobranza = false; cambio(); },
   "deshacer-carga": () => { est.carga = false; est.archivos = {}; est.checks.cobranza = false; ARTICULOS.filter(a => a.enCarga).forEach(a => { delete est.confirmados[a.id]; delete borr[a.id]; }); cambio(); },
   "confirmar": b => { confirmar(b.dataset.id); cambio(); },
-  "confirmar-todos": () => { articulosPendientes(est).forEach(a => confirmar(a.id)); cambio(); },
+  "confirmar-todos": () => { articulosPendientes(est).forEach(a => confirmar(a.id)); clientesPendientes(est).forEach(c => confirmarCli(c.id)); cambio(); },
+  "confirmar-cli": b => { confirmarCli(b.dataset.id); cambio(); },
+  "deshacer-cli": b => { delete est.clientesConf[b.dataset.id]; cambio(); },
+  "drill": b => { estado.drill = estado.drill.slice(0, +b.dataset.n); estado.tq = ""; pintarExplora(); },
+  "drill-in": b => { const k = NIVELES[estado.tver][estado.drill.length]; estado.drill = estado.drill.concat([{ k, v: b.dataset.v }]); estado.tq = ""; pintarExplora(); $("t-exp").scrollIntoView({ block: "start" }); },
+  "ficha": b => abrirFicha(b.dataset.id),
+  "cl-mas": () => { estado.alim += 50; pintarClientes(); },
+  "mk-mas": () => { estado.mklim += 100; pintarMarca(); },
+  "mk-rev": () => { estado.mkf = "rev"; pintarMarca(); $("mk-tab").scrollIntoView({ block: "center" }); },
+  "mk-cods": () => { const x = document.querySelector("#mk-cods input"); if (x) { x.scrollIntoView({ block: "center" }); x.focus(); } },
+  "quitar-acc": b => { est.acciones = est.acciones.filter(a => a.id !== b.dataset.id); invalidarMarca(); pintarMarca(); },
+  "csv-marca": () => bajar(filasMarcaCsv(false), "informe-marca-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv"),
+  "csv-marca-ctrl": () => bajar(filasMarcaCsv(true), "informe-marca-con-control-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv"),
+  "pdf-avance": () => window.print(),
+  "rol-admin": () => { ponerRol("admin"); },
   "deshacer-art": b => { delete est.confirmados[b.dataset.id]; cambio(); },
   "quitar-exc": b => { est.excepciones = est.excepciones.filter(x => x.id !== b.dataset.id); est.checks.excepciones = false; cambio(); },
   "reset-reglas": () => { ponerReglas(ESQUEMAS_INI); est.pesos = {}; est.objetivos = {}; cambio(); },
@@ -1415,9 +2317,16 @@ const acciones = {
   "reabrir": () => { est.cerrado = false; cambio(); },
   "csv": csv,
   "pdf": () => window.print(),
-  "reiniciar": () => { est = estadoInicial(); borr = {}; ponerReglas(ESQUEMAS_INI); Object.assign(estado, INICIO); $("x-msg").textContent = ""; cambio(); }
+  "reiniciar": () => { est = estadoInicial(); borr = {}; for (const k in borrCli) delete borrCli[k]; Object.assign(RECIBO, RECIBO_INI); ponerReglas(ESQUEMAS_INI); Object.assign(estado, INICIO, { drill: [] }); $("x-msg").textContent = ""; $("ac-msg").textContent = ""; cambio(); }
 };
-const LIBRES = ["ver-persona", "reabrir", "csv", "pdf", "reiniciar"];   // lo que se puede hacer con el mes cerrado
+const LIBRES = ["ver-persona", "reabrir", "csv", "pdf", "reiniciar", "drill", "drill-in", "ficha", "cl-mas", "mk-mas", "mk-rev", "mk-cods", "csv-marca", "csv-marca-ctrl", "pdf-avance", "rol-admin"];   // lo que se puede hacer con el mes cerrado
+function ponerRol(r) {
+  estado.rol = r;
+  if (r === "vendedor") { estado.persona = ROL_VEND; estado.cob = !!persona().cobertura; }
+  pintarFijo();
+  const h = r === "vendedor" ? "#avance" : (location.hash || "#tablero");
+  if (location.hash !== h) location.hash = h; else ir();
+}
 document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-a]");
   if (!b || b.disabled) return;
@@ -1431,7 +2340,12 @@ document.addEventListener("change", ev => {
     borrador(a)[d.borr] = d.borr === "kgUnidad" ? (parseFloat(t.value) > 0 ? parseFloat(t.value) : a.kgUnidad) : t.value;
     return;
   }
-  if (!(d.regla || d.tasa || d.peso || d.obj) || est.cerrado) return;
+  if (d.borrcli) { borrCli[d.id] = t.value; return; }
+  if (d.nov && !est.cerrado) { const [pid, k] = d.nov.split("|"), v = Math.max(0, Math.min(31, Math.round(parseFloat(t.value) || 0))); est.novedades[pid] = est.novedades[pid] || { vac: 0, susp: 0 }; est.novedades[pid][k] = v; est.checks.novedades = false; cambio(); return; }
+  if (d.recibo && !est.cerrado && estado.rol !== "gerencia") { const v = parseFloat(String(t.value).replace(",", ".")); if (d.recibo === "sac") RECIBO.sac = t.checked; else if (v >= 0) RECIBO[d.recibo] = v / 100; est.checks.novedades = false; cambio(); return; }
+  if (d.codm && !est.cerrado) { const v = t.value.trim().toUpperCase(); if (v) est.codMarca[d.codm] = v; else delete est.codMarca[d.codm]; invalidarMarca(); pintarMarca(); return; }
+  if (d.mapa && !est.cerrado) { est.mapaTipos[d.mapa] = t.value; invalidarMarca(); pintarMarca(); return; }
+  if (!(d.regla || d.tasa || d.peso || d.obj) || est.cerrado || estado.rol === "gerencia") return;
   const e = ESQUEMAS[estado.esq], v = parseFloat(String(t.value).replace(",", "."));
   if (d.regla === "usaCobertura") e.usaCobertura = t.checked;
   else if (!(v >= 0)) return pintarReglas();
@@ -1442,7 +2356,43 @@ document.addEventListener("change", ev => {
   reconstruir(est); estado.cob = !!persona().cobertura; pintarFijo(); pintarReglas(true);
 });
 
-$("persona").addEventListener("change", e => { estado.persona = e.target.value; estado.cob = !!persona().cobertura; pintar(); });
+$("persona").addEventListener("change", e => { estado.persona = e.target.value; estado.cob = !!persona().cobertura; estado.alim = 25; pintar(); });
+$("rol").addEventListener("change", e => ponerRol(e.target.value));
+document.querySelectorAll("[data-tver]").forEach(b => b.addEventListener("click", () => { estado.tver = b.dataset.tver; estado.drill = []; estado.tq = ""; pintarTablero(); }));
+document.querySelectorAll("[data-trs]").forEach(b => b.addEventListener("click", () => { estado.trs = b.dataset.trs; pintarExplora(); }));
+document.querySelectorAll("[data-clf]").forEach(b => b.addEventListener("click", () => { estado.aclf = b.dataset.clf; estado.alim = 25; pintarClientes(); }));
+document.querySelectorAll("[data-mkf]").forEach(b => b.addEventListener("click", () => { estado.mkf = b.dataset.mkf; estado.mklim = 25; pintarMarca(); }));
+$("xt-tipo").addEventListener("change", e => { estado.ttipo = e.target.value; pintarExplora(); });
+$("cl-tipo").addEventListener("change", e => { estado.atipo = e.target.value; estado.alim = 25; pintarClientes(); });
+$("cl-cat").addEventListener("change", e => { estado.acat = e.target.value; estado.alim = 25; pintarClientes(); });
+const demorar = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const conFoco = (id, fn) => { const el = $(id), pos = el.selectionStart; fn(); el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) { /* sin cursor */ } };
+$("x-q").addEventListener("input", demorar(e => { estado.tq = e.target.value; conFoco("x-q", pintarExplora); }, 160));
+$("cl-q").addEventListener("input", demorar(e => { estado.aq = e.target.value; estado.alim = 25; conFoco("cl-q", pintarClientes); }, 160));
+$("fi-q").addEventListener("input", demorar(() => pintarFicha($("ficha").dataset.id), 120));
+$("fi-x").addEventListener("click", () => $("ficha").close());
+$("ficha").addEventListener("click", e => { if (e.target === $("ficha")) $("ficha").close(); });
+$("ac-tipo").addEventListener("change", formAccion);
+$("ac-form-t").addEventListener("change", formAccion);
+$("ac-form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (est.cerrado) return;
+  const msg = t => { $("ac-msg").textContent = t; };
+  const tipo = $("ac-tipo").value, fm = $("ac-form-t").value, sel = $("ac-arts").value, ent = id => parseInt($(id).value, 10);
+  const ac = { id: "ac" + Date.now(), tipo, desc: $("ac-desc").value.trim(), formato: fm };
+  if (sel.startsWith("cat:")) ac.cat = sel.slice(4); else if (sel) ac.arts = [sel];
+  if (tipo === "fecha") { ac.desde = ent("ac-desde"); ac.hasta = ent("ac-hasta"); if (!(ac.desde >= 1 && ac.hasta >= ac.desde && ac.hasta <= 31)) return msg("Revisá las fechas: el día de inicio tiene que ser anterior o igual al del final."); }
+  if (tipo === "cliente") { ac.cliente = $("ac-cli").value; if (!ac.cliente) return msg("Elegí el cliente."); }
+  if (tipo === "volumen") { ac.minKg = ent("ac-min"); if (!(ac.minKg > 0)) return msg("Poné desde cuántos kilos se aplica."); }
+  if (fm === "nm") { ac.n = ent("ac-n"); ac.m = ent("ac-m"); if (!(ac.n > 0 && ac.m > 0)) return msg("Completá cuántas lleva y cuántas bonifica."); }
+  else { ac.valor = parseFloat($("ac-v").value); if (!(ac.valor > 0 && ac.valor < 100)) return msg("El descuento tiene que estar entre 0 y 100 %."); }
+  if (!ac.desc) ac.desc = (tipo === "fecha" ? "Acción por fecha" : tipo === "cliente" ? "Precio especial" : "Acción por volumen");
+  est.acciones.push(ac); invalidarMarca();
+  const n = filasMarca().filter(r => r.accion && r.accion.id === ac.id).length;
+  $("ac-desc").value = "";
+  pintarMarca();
+  msg("Acción cargada: " + (n === 1 ? "aparece en 1 línea del informe." : n ? "aparece en " + n + " líneas del informe." : "por ahora no coincide con ninguna venta del mes."));
+});
 document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => { estado.modo = b.dataset.modo; VISTAS[actual](); }));
 document.querySelectorAll("[data-orden]").forEach(b => b.addEventListener("click", () => { estado.orden = b.dataset.orden; pintar(); }));
 document.querySelectorAll("[data-torden]").forEach(b => b.addEventListener("click", () => { estado.torden = b.dataset.torden; pintarTablero(); }));
