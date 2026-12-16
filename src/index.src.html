@@ -1636,10 +1636,15 @@ function csv() {
   const a = document.createElement("a");
   bajar(filas, "liquidacion-" + PERIODO.mes.toLowerCase().replace(/\s+/g, "-") + "-ejemplo.csv");
 }
+/* Dentro de Claude la descarga pasa por la capacidad «downloads»; en el sitio, por un enlace común. */
+let DESCARGAS = null;
+try { if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(n => { DESCARGAS = n; }, () => {}); } catch (err) { /* sin Claude */ }
 function bajar(filas, nombre) {
   const q = v => /[;"\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  const texto = "﻿" + filas.map(f => f.map(q).join(";")).join("\r\n");
+  if (DESCARGAS) { DESCARGAS.save({ filename: nombre, data: texto }).catch(() => {}); return; }
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.href = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
   a.download = nombre;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
